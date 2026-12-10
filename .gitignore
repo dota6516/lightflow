@@ -28,3 +28,4 @@ lightflow_state_*/
 .idea/
 .vscode/
 .DS_Store
+logs/
