@@ -1,54 +1,50 @@
-# Lightflow Integration Guide for Coding Agents (`AGENTS.md`)
+# 面向编码代理的 Lightflow 集成指南（`AGENTS.md`）
 
-When orchestrating multi-step workflows with side effects (e.g., database
-migrations, API batch modifications, code deployments, or multi-stage reports),
-use **Lightflow** to guarantee topological execution order, atomic state
-checkpoints, and human-in-the-loop approval gates.
+编排有副作用的多步骤工作流（如数据库迁移、API 批量修改、代码部署或分阶段生成报告）时，
+使用 **Lightflow** 确保按拓扑顺序执行、以原子方式保存状态检查点，并支持人工审批关卡。
 
 ## 语言说明
 
 中文是本项目的第一语言。与用户沟通、汇报进度和解释变更时，默认使用中文。
 用户明确指定其他语言时，遵循用户的要求。引用命令、代码标识符和原始报错时，保留原文。
 
-## CLI Commands
+## 命令行用法
 
-When working via a shell/bash tool (`python3 -m lightflow` is equivalent to
-`lightflow` whenever the console script is not on `PATH`):
+通过 shell 或 Bash 工具执行命令时，如果 `PATH` 中没有 `lightflow` 命令，
+可用等效的 `python3 -m lightflow` 执行。
 
 ```bash
-# 1. Validate manifest
+# 1. 验证工作流清单
 lightflow dry_run --lightflow=lightflow.yaml
 
-# 2. Start run (supports --payload='{...}', --payload=@file.json, or --payload_file=file.json)
+# 2. 启动运行（支持 --payload='{...}'、--payload=@file.json 或 --payload_file=file.json）
 lightflow start --lightflow=lightflow.yaml --log_id=my_run --payload='{}'
 
-# 3. Check status (exit 0 done, 1 failed, 2 paused, 3 no state, 4 running, 5 waiting on a poll;
-#    prints Passport path + per-stage lines with failure/pending progress messages;
-#    add --verbose for payload, per-key provenance + Mermaid). --lightflow is
-#    optional for runs started by this version. `lightflow list` shows all runs.
+# 3. 查询状态。退出码 0 表示完成，1 表示失败，2 表示暂停，3 表示无状态，
+#    4 表示运行中，5 表示等待轮询。输出 Passport 路径及各阶段的失败或等待进度信息。
+#    加上 --verbose 可查看载荷、各键的数据来源及 Mermaid 图。
+#    查询由此版本启动的运行时，--lightflow 可省略。`lightflow list` 列出所有运行。
 lightflow status --log_id=my_run
 
-# 4. Resume paused gate after user approval (--resolution=APPROVE sets
-#    approved=true automatically; --payload only needs the keys the gate's
-#    json_schema requires; --lightflow optional as for status)
+# 4. 用户批准后，从暂停的审批关卡恢复运行（--resolution=APPROVE 自动设置
+#    approved=true。--payload 只需包含关卡的 json_schema 要求的键。
+#    与查询状态时一样，--lightflow 可省略。）
 lightflow resume --log_id=my_run \
   --stage=approve --resolution=APPROVE --payload='{}'
 ```
 
-## Guardrail Rules for Agents
+## 编码代理操作规则
 
--   **Scaffolding new workflows (`create_lightflow`)**: When asked to build a
-    new Lightflow workflow, run the `create_lightflow` meta-workflow that ships
-    in the Lightflow repository to step through design alignment, AST + unit
-    test verification, and `dry_run` + `visualizer.html` proof. Run it from a
-    clone of `github.com/google/lightflow`, or pass the absolute path to
-    `examples/create_lightflow` in your clone: `lightflow start
+-   **搭建新工作流（`create_lightflow`）**：收到新建 Lightflow 工作流的请求时，
+    运行 Lightflow 仓库自带的 `create_lightflow` 元工作流，
+    依次确认设计、进行 AST 检查和单元测试验证，并通过 `dry_run` 和 `visualizer.html` 提供验证结果。
+    从 `github.com/google/lightflow` 的本地克隆运行，或传入克隆中
+    `examples/create_lightflow` 的绝对路径：`lightflow start
     --lightflow=/path/to/lightflow/examples/create_lightflow
-    --log_id=scaffold_<name>`.
--   **Follow `operator_action` gates**: If a workflow exits with code `2`
-    (`SUSPENDED`), follow the stage's `instructions`, then `resume` with a
-    payload matching its `json_schema`. The resume stamp records who decided and
-    from which session.
--   **Prefer `resume` over `start --force` after failures**: Lightflow's
-    append-only `Passport` preserves completed stages so side effects are never
-    duplicated. Fix the failing action and call `resume`.
+    --log_id=scaffold_<name>`。
+-   **遵循 `operator_action` 关卡要求**：如果工作流以退出码 `2`（`SUSPENDED`）退出，
+    按该阶段的 `instructions` 操作，再使用符合其 `json_schema` 的载荷执行 `resume`。
+    恢复记录会注明由谁作出决定，以及决定来自哪个会话。
+-   **失败后优先使用 `resume`，而非 `start --force`**：
+    Lightflow 的 `Passport` 仅追加记录，并保留已完成阶段的状态，以避免重复执行有副作用的操作。
+    修复失败的操作后，执行 `resume`。
