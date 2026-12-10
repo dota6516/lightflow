@@ -1,247 +1,154 @@
 #!/usr/bin/env bash
-#
-# sync_upstream.sh —— 在本地定制分支上同步上游 google/lightflow 的更新
-#
-# 工作流：
-#   upstream/main  --fetch-->  upstream-sync(镜像)  --rebase-->  local-patches(定制)
-#
-# 用法：
-#   ./scripts/sync_upstream.sh                # 执行同步（含测试与 dry run）
-#   ./scripts/sync_upstream.sh --skip-tests   # 跳过测试
-#   ./scripts/sync_upstream.sh --continue     # 手动解决冲突后继续 rebase 并验证
-#   ./scripts/sync_upstream.sh --abort        # 回滚到上次同步前的状态
-#   ./scripts/sync_upstream.sh -h             # 帮助
-#
-# 可用环境变量覆盖默认配置（见下方 CONFIG 区）。
-
 set -euo pipefail
 
-# ============================== CONFIG ==============================
-UPSTREAM_REMOTE="${UPSTREAM_REMOTE:-upstream}"
-UPSTREAM_BRANCH="${UPSTREAM_BRANCH:-main}"
-MIRROR_BRANCH="${MIRROR_BRANCH:-upstream-sync}"
-PATCHES_BRANCH="${PATCHES_BRANCH:-local-patches}"
-ORIGIN_REMOTE="${ORIGIN_REMOTE:-origin}"
+upstream_remote="${UPSTREAM_REMOTE:-upstream}"
+upstream_branch="${UPSTREAM_BRANCH:-main}"
+mirror_branch="${MIRROR_BRANCH:-upstream-sync}"
+patches_branch="${PATCHES_BRANCH:-local-patches}"
+backup_branch="${BACKUP_BRANCH:-pre-sync-backup}"
+python="${PYTHON:-python3}"
+run_tests="${RUN_TESTS:-1}"
+manifest="${DRY_RUN_MANIFEST:-}"
 
-# 同步前的安全备份分支（每次同步会被覆盖）
-BACKUP_BRANCH="${BACKUP_BRANCH:-pre-sync-backup}"
-
-# 验证
-RUN_TESTS="${RUN_TESTS:-1}"
-TEST_CMD="${TEST_CMD:-PYTHONPATH=. python -m pytest -q tests/}"
-# 典型的定制工作流 manifest，用于 dry_run 校验；留空则跳过
-DRY_RUN_MANIFEST="${DRY_RUN_MANIFEST:-}"
-
-# 日志
-LOG_DIR="${LOG_DIR:-logs}"
-LOG_FILE="${LOG_FILE:-$LOG_DIR/sync-upstream-$(date +%Y%m%d-%H%M%S).log}"
-
-# ============================== OUTPUT ==============================
-if [[ -t 1 ]]; then
-  C_RED=$'\033[31m'; C_GRN=$'\033[32m'; C_YEL=$'\033[33m'
-  C_BLU=$'\033[34m'; C_BLD=$'\033[1m';  C_RST=$'\033[0m'
-else
-  C_RED=''; C_GRN=''; C_YEL=''; C_BLU=''; C_BLD=''; C_RST=''
-fi
-
-info() { printf '%s[sync]%s %s\n' "$C_BLU" "$C_RST" "$*"; }
-ok()   { printf '%s[ ok ]%s %s\n' "$C_GRN" "$C_RST" "$*"; }
-warn() { printf '%s[warn]%s %s\n' "$C_YEL" "$C_RST" "$*" >&2; }
-err()  { printf '%s[err ]%s %s\n' "$C_RED" "$C_RST" "$*" >&2; }
-die()  { err "$*"; exit 1; }
-
-# ============================== ARGS ==============================
-MODE="sync"
-while [[ $# -gt 0 ]]; do
-  case "$1" in
-    --skip-tests) RUN_TESTS=0 ;;
-    --continue)   MODE="continue" ;;
-    --abort)      MODE="abort" ;;
-    -h|--help)    sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
-    *)            die "未知参数: $1（使用 -h 查看帮助）" ;;
-  esac
-  shift
-done
-
-# ============================== HELPERS ==============================
-in_repo() { git rev-parse --is-inside-work-tree >/dev/null 2>&1; }
-
-rebase_in_progress() {
-  [[ -d "$(git rev-parse --git-path rebase-merge)" ]] || \
-  [[ -d "$(git rev-parse --git-path rebase-apply)" ]]
+die() {
+  printf '%s\n' "$*" >&2
+  exit 1
 }
 
-worktree_clean() { [[ -z "$(git status --porcelain)" ]]; }
+mode=sync
+for arg in "$@"; do
+  case "$arg" in
+    --skip-tests) run_tests=0 ;;
+    --continue|--abort)
+      [[ "$mode" == sync ]] || die "只能指定一种恢复操作"
+      mode="${arg#--}"
+      ;;
+    -h|--help)
+      printf '%s\n' '用法：sync_upstream.sh [--skip-tests] [--continue | --abort]'
+      exit 0
+      ;;
+    *) die "未知参数：$arg" ;;
+  esac
+done
 
-current_branch() { git rev-parse --abbrev-ref HEAD; }
+cd "$(git rev-parse --show-toplevel)"
+for branch in "$mirror_branch" "$patches_branch" "$backup_branch"; do
+  git check-ref-format --branch "$branch" >/dev/null || die "无效的分支名：$branch"
+done
+[[ "$mirror_branch" != "$patches_branch" && "$backup_branch" != "$patches_branch" &&
+   "$backup_branch" != "$mirror_branch" ]] || die "镜像、定制和备份分支必须互不相同"
+git check-ref-format "refs/heads/$upstream_branch" || die "无效的上游分支名"
 
-branch_exists() { git show-ref --verify --quiet "refs/heads/$1"; }
+# 日志和恢复标记放在当前工作树对应的 Git 目录下，避免污染工作区。
+sync_state="$(git rev-parse --git-path lightflow-sync)"
+rebase_merge="$(git rev-parse --git-path rebase-merge)"
+rebase_apply="$(git rev-parse --git-path rebase-apply)"
 
-unmerged_files() {
-  git diff --name-only --diff-filter=U 2>/dev/null || true
+rebase_in_progress() {
+  [[ -d "$rebase_merge" || -d "$rebase_apply" ]]
+}
+
+require_sync_rebase() {
+  local rebase_dir="$rebase_merge"
+  [[ -d "$rebase_dir" ]] || rebase_dir="$rebase_apply"
+  [[ -f "$sync_state/pending" && -f "$rebase_dir/head-name" &&
+     -f "$rebase_dir/orig-head" && -f "$rebase_dir/onto" ]] ||
+    die "当前没有可恢复的同步变基"
+  local recorded actual
+  recorded="$(cat "$sync_state/pending")"
+  actual="$(cat "$rebase_dir/head-name" "$rebase_dir/orig-head" "$rebase_dir/onto")"
+  [[ "$recorded" == "$actual" && "$(cat "$rebase_dir/head-name")" == "refs/heads/$patches_branch" ]] ||
+    die "当前变基与同步记录不匹配"
 }
 
 run_logged() {
-  # 记录输出到日志，同时打印到终端
-  "$@" 2>&1 | tee -a "$LOG_FILE"
-  return "${PIPESTATUS[0]}"
+  "$@" 2>&1 | tee -a "$log_file"
 }
 
-# ============================== PREFLIGHT ==============================
-in_repo || die "当前目录不是 git 仓库，请先 cd 到 lightflow 仓库根目录"
-
-mkdir -p "$LOG_DIR"
-: > "$LOG_FILE"
-info "日志文件: $LOG_FILE"
-
-if ! git remote get-url "$UPSTREAM_REMOTE" >/dev/null 2>&1; then
-  die "未找到远程 '$UPSTREAM_REMOTE'。请先执行：
-    git remote add $UPSTREAM_REMOTE https://github.com/google/lightflow.git"
-fi
-ok "上游远程 '$UPSTREAM_REMOTE' 已配置"
-
-# ============================== ABORT ==============================
-if [[ "$MODE" == "abort" ]]; then
+run_rebase() {
+  if run_logged git -c rebase.autoStash=false -c rebase.updateRefs=false rebase "$@"; then
+    rm -f "$sync_state/pending"
+    return
+  fi
   if rebase_in_progress; then
-    info "检测到进行中的 rebase，执行 --abort"
-    git rebase --abort || true
+    printf '%s\n' '变基已暂停。解决冲突并 git add 后执行 make sync-upstream-continue。' \
+      '放弃本次变基请执行 make sync-upstream-abort。' >&2
+    exit 2
   fi
-  branch_exists "$BACKUP_BRANCH" || die "没有找到备份分支 '$BACKUP_BRANCH'，无法回滚"
-  git checkout "$PATCHES_BRANCH" 2>/dev/null || git checkout -b "$PATCHES_BRANCH" "$BACKUP_BRANCH"
-  git reset --hard "$BACKUP_BRANCH"
-  ok "已回滚 '$PATCHES_BRANCH' 到 '$BACKUP_BRANCH'"
-  warn "上游镜像分支 '$MIRROR_BRANCH' 未回滚；如需一并恢复请手动处理。"
-  exit 0
-fi
+  rm -f "$sync_state/pending"
+  die "变基失败"
+}
 
-# ============================== CONTINUE ==============================
-if [[ "$MODE" == "continue" ]]; then
-  rebase_in_progress || die "当前没有进行中的 rebase，无需 --continue"
-  conflicts="$(unmerged_files)"
-  if [[ -n "$conflicts" ]]; then
-    err "仍有未解决的冲突文件："
-    printf '  %s\n' $conflicts >&2
-    die "请解决冲突并 git add 后，再运行 --continue"
-  fi
-  info "继续 rebase..."
-  if ! run_logged git rebase --continue; then
-    die "rebase --continue 失败。检查冲突后重试，或用 --abort 回滚"
-  fi
-  ok "rebase 完成"
-  VERIFY_ONLY=1
-fi
-
-# ============================== SYNC ==============================
-if [[ "${VERIFY_ONLY:-0}" != "1" ]]; then
-  # 1. 工作区必须干净（rebase 要求，也避免误伤未提交改动）
-  if ! worktree_clean; then
-    err "工作区有未提交的改动："
-    git status --short >&2
-    die "请先 commit 或 stash（git stash push -m 'pre-sync'）后重试"
-  fi
-  ok "工作区干净"
-
-  # 2. 备份定制分支
-  if branch_exists "$PATCHES_BRANCH"; then
-    git branch -f "$BACKUP_BRANCH" "$PATCHES_BRANCH"
-    ok "已备份 '$PATCHES_BRANCH' -> '$BACKUP_BRANCH'"
-  fi
-
-  # 3. 同步上游镜像分支
-  info "拉取上游 $UPSTREAM_REMOTE/$UPSTREAM_BRANCH ..."
-  run_logged git fetch --prune "$UPSTREAM_REMOTE" || die "fetch 失败（检查网络或远程配置）"
-
-  if ! branch_exists "$MIRROR_BRANCH"; then
-    info "创建镜像分支 '$MIRROR_BRANCH'（首次同步）"
-    git branch "$MIRROR_BRANCH" "$UPSTREAM_REMOTE/$UPSTREAM_BRANCH"
-  fi
-
-  git checkout "$MIRROR_BRANCH"
-  # 强制对齐上游，保证镜像纯净
-  git reset --hard "$UPSTREAM_REMOTE/$UPSTREAM_BRANCH"
-  UPSTREAM_SHA="$(git rev-parse --short "$UPSTREAM_REMOTE/$UPSTREAM_BRANCH")"
-  ok "镜像分支已对齐到 $UPSTREAM_SHA"
-
-  # 4. 首次创建定制分支
-  if ! branch_exists "$PATCHES_BRANCH"; then
-    info "创建定制分支 '$PATCHES_BRANCH'（首次）"
-    git checkout -b "$PATCHES_BRANCH" "$MIRROR_BRANCH"
-    ok "定制分支已创建，本次同步无需 rebase"
-  else
-    # 5. rebase 定制提交到最新上游
-    git checkout "$PATCHES_BRANCH"
-    BEFORE_SHA="$(git rev-parse --short HEAD)"
-    info "rebase '$PATCHES_BRANCH' ($BEFORE_SHA) -> '$MIRROR_BRANCH' ..."
-
-    if ! git rebase "$MIRROR_BRANCH" 2>&1 | tee -a "$LOG_FILE"; then
-      echo
-      err "rebase 遇到冲突，已暂停。"
-      echo "  冲突文件："
-      unmerged_files | sed 's/^/    /' >&2
-      cat >&2 <<EOF
-
-  处理方式：
-    1) 编辑冲突文件，按“优先适配上游”原则解决
-    2) git add <文件>
-    3) 运行: $0 --continue
-    —— 或放弃本次同步 ——
-       $0 --abort
-
-  提示：查看上游改了什么：
-    git log --oneline $BEFORE_SHA..$MIRROR_BRANCH
-    git diff $UPSTREAM_REMOTE/$UPSTREAM_BRANCH...$MIRROR_BRANCH
-EOF
-      exit 2
-    fi
-    ok "rebase 完成：$BEFORE_SHA -> $(git rev-parse --short HEAD)"
-  fi
-fi
-
-# ============================== VERIFY ==============================
-FAILED=0
-
-if [[ "$RUN_TESTS" == "1" ]]; then
-  info "运行测试: $TEST_CMD"
-  if bash -c "$TEST_CMD" 2>&1 | tee -a "$LOG_FILE"; then
-    ok "测试通过"
-  else
-    err "测试失败"
-    FAILED=1
-  fi
+if [[ "$mode" == sync ]]; then
+  for operation in MERGE_HEAD CHERRY_PICK_HEAD REVERT_HEAD sequencer; do
+    [[ ! -e "$(git rev-parse --git-path "$operation")" ]] || die "请先结束当前 Git 操作"
+  done
+  ! rebase_in_progress || die "请先结束当前变基"
+  status="$(git status --porcelain)"
+  [[ -z "$status" ]] || die "工作区有未提交的改动，请先提交或暂存后重试"
+  git remote get-url "$upstream_remote" >/dev/null ||
+    die "请先配置远程：git remote add $upstream_remote https://github.com/google/lightflow.git"
 else
-  warn "已跳过测试 (RUN_TESTS=0)"
+  require_sync_rebase
 fi
 
-if [[ -n "$DRY_RUN_MANIFEST" ]]; then
-  if [[ ! -f "$DRY_RUN_MANIFEST" ]]; then
-    warn "dry_run manifest 不存在: $DRY_RUN_MANIFEST（跳过）"
-  elif ! command -v lightflow >/dev/null 2>&1; then
-    warn "未找到 lightflow 命令（跳过 dry run）"
-  else
-    info "dry run: $DRY_RUN_MANIFEST"
-    if lightflow dry_run --lightflow="$DRY_RUN_MANIFEST" 2>&1 | tee -a "$LOG_FILE"; then
-      ok "dry run 通过"
+log_dir="${LOG_DIR:-$sync_state/logs}"
+mkdir -p "$log_dir"
+log_file="${LOG_FILE:-}"
+if [[ -z "$log_file" ]]; then
+  log_file="$(mktemp "$log_dir/sync-upstream-$(date +%Y%m%d-%H%M%S).XXXXXX")"
+fi
+: >> "$log_file"
+printf '同步日志：%s\n' "$log_file"
+
+case "$mode" in
+  abort)
+    run_logged git rebase --abort
+    rm -f "$sync_state/pending"
+    printf '已恢复 %s 到变基前的提交。\n' "$patches_branch"
+    exit 0
+    ;;
+  continue)
+    run_rebase --continue
+    ;;
+  sync)
+    upstream_ref="refs/remotes/$upstream_remote/$upstream_branch"
+    run_logged git fetch -- "$upstream_remote" "refs/heads/$upstream_branch:$upstream_ref"
+    upstream_tip="$(git rev-parse --verify "$upstream_ref^{commit}")"
+    if git show-ref --verify --quiet "refs/heads/$mirror_branch"; then
+      git merge-base --is-ancestor "refs/heads/$mirror_branch" "$upstream_tip" ||
+        die "镜像分支无法快进到上游，请检查两边的提交历史"
+      git switch "$mirror_branch"
+      run_logged git merge --ff-only "$upstream_tip"
     else
-      err "dry run 失败"
-      FAILED=1
+      git branch "$mirror_branch" "$upstream_tip"
     fi
+
+    if git show-ref --verify --quiet "refs/heads/$patches_branch"; then
+      git switch "$patches_branch"
+      patches_tip="$(git rev-parse HEAD)"
+      if ! git merge-base --is-ancestor "$upstream_tip" "$patches_tip"; then
+        git branch --force "$backup_branch" "$patches_tip"
+        mkdir -p "$sync_state"
+        printf '%s\n' "refs/heads/$patches_branch" "$patches_tip" "$upstream_tip" > "$sync_state/pending"
+        run_rebase --no-fork-point "$upstream_tip"
+      fi
+    else
+      git switch --create "$patches_branch" "$upstream_tip"
+    fi
+    ;;
+esac
+
+failed=0
+if [[ "$run_tests" == 1 ]]; then
+  if [[ -n "${TEST_CMD:-}" ]]; then
+    run_logged bash -c "$TEST_CMD" || failed=1
+  else
+    run_logged make test || failed=1
   fi
-else
-  warn "未设置 DRY_RUN_MANIFEST，跳过 dry run"
 fi
-
-# ============================== DONE ==============================
-echo
-if [[ "$FAILED" != "0" ]]; then
-  err "同步完成但验证失败。请检查后修复；如需回滚：$0 --abort"
-  exit 1
+if [[ -n "$manifest" ]]; then
+  run_logged "$python" -m lightflow dry_run --lightflow="$manifest" || failed=1
 fi
-
-ok "同步完成 ✅"
-echo "  定制分支: $PATCHES_BRANCH @ $(git rev-parse --short HEAD)"
-echo "  备份分支: $BACKUP_BRANCH"
-echo
-echo "  如需推送到你的 fork："
-echo "    git push $ORIGIN_REMOTE $PATCHES_BRANCH --force-with-lease"
-echo "  如确认无误，可删除备份："
-echo "    git branch -D $BACKUP_BRANCH"
+[[ "$failed" == 0 ]] || die "同步已完成，验证失败。请查看日志：$log_file"
+printf '同步完成：%s @ %s\n' "$patches_branch" "$(git rev-parse --short HEAD)"
