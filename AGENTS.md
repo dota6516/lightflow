@@ -5,6 +5,11 @@ migrations, API batch modifications, code deployments, or multi-stage reports),
 use **Lightflow** to guarantee topological execution order, atomic state
 checkpoints, and human-in-the-loop approval gates.
 
+## 语言说明
+
+中文是本项目的第一语言。与用户沟通、汇报进度和解释变更时，默认使用中文。
+用户明确指定其他语言时，遵循用户的要求。引用命令、代码标识符和原始报错时，保留原文。
+
 ## CLI Commands
 
 When working via a shell/bash tool (`python3 -m lightflow` is equivalent to
