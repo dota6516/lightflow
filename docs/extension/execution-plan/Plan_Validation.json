@@ -1,0 +1,17 @@
+{
+  "task_count": 38,
+  "core_count": 34,
+  "optional_count": 4,
+  "requirements": 45,
+  "p0_functional": 30,
+  "nfr": 10,
+  "tests": 25,
+  "deferred": [
+    "DYN-05"
+  ],
+  "dag_acyclic": true,
+  "links_verified": true,
+  "baseline_copies_verified": true,
+  "gates": 5,
+  "validation_scope": "static plan only, no code executed"
+}

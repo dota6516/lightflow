@@ -1,0 +1,1543 @@
+{
+  "schema_version": 1,
+  "kind": "engineering_task_plan",
+  "status": "PROPOSED",
+  "baseline_sha256": {
+    "Lightflow_Extension_Requirements_V1.0.md": "c0b979e4bc1917b4c12bffeee4a06459de9a7ad4e447bae98bcaf914092f53ec",
+    "Lightflow_Extension_Design_V1.0.md": "d128773de7a7cb82dfc46515332ab6025c6f33f0b82d578a0c8b88fc1b4053c7"
+  },
+  "execution_mode": "serial_by_default",
+  "tasks": [
+    {
+      "id": "LF-001",
+      "title": "锁定上游与原生回归基线",
+      "file": "tasks/LF-001.md",
+      "milestone": "M0",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [],
+      "requires_gates": [],
+      "requires_explicit_authorization": true,
+      "requirements": [
+        "GOV-04",
+        "GOV-05",
+        "NFR-03",
+        "NFR-07",
+        "NFR-09"
+      ],
+      "components": [
+        "C11",
+        "C12"
+      ],
+      "tests": [
+        "T23"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-002",
+      "title": "原生执行与状态契约逆向分析",
+      "file": "tasks/LF-002.md",
+      "milestone": "M0",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-001"
+      ],
+      "requires_gates": [],
+      "requires_explicit_authorization": true,
+      "requirements": [
+        "COM-07",
+        "RUN-01",
+        "RUN-03",
+        "GOV-04",
+        "NFR-07"
+      ],
+      "components": [
+        "C11",
+        "C13"
+      ],
+      "tests": [
+        "T07",
+        "T08",
+        "T09",
+        "T23"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-003",
+      "title": "嵌套暂停恢复与审批部署原型",
+      "file": "tasks/LF-003.md",
+      "milestone": "M0",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-002"
+      ],
+      "requires_gates": [],
+      "requires_explicit_authorization": true,
+      "requirements": [
+        "COM-05",
+        "RUN-01",
+        "RUN-03",
+        "RUN-05",
+        "GOV-03",
+        "GOV-04",
+        "NFR-02",
+        "NFR-10"
+      ],
+      "components": [
+        "C02",
+        "C04",
+        "C09",
+        "C10",
+        "C11",
+        "C13"
+      ],
+      "tests": [
+        "T05",
+        "T08",
+        "T09",
+        "T11",
+        "T22",
+        "T23"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-004",
+      "title": "扩展 Manifest 与公共合同",
+      "file": "tasks/LF-004.md",
+      "milestone": "M1",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-003"
+      ],
+      "requires_gates": [
+        "G0"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "COM-01",
+        "COM-03",
+        "COM-04",
+        "PLN-01",
+        "GOV-04",
+        "NFR-09"
+      ],
+      "components": [
+        "C01",
+        "C05",
+        "C06",
+        "C09",
+        "C11"
+      ],
+      "tests": [
+        "T01",
+        "T03",
+        "T04",
+        "T14",
+        "T23"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-005",
+      "title": "定义快照与静态依赖闭包",
+      "file": "tasks/LF-005.md",
+      "milestone": "M1",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-004"
+      ],
+      "requires_gates": [
+        "G0"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "COM-01",
+        "COM-06",
+        "GOV-01",
+        "GOV-02",
+        "NFR-10"
+      ],
+      "components": [
+        "C01",
+        "C09"
+      ],
+      "tests": [
+        "T01",
+        "T06",
+        "T21"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-006",
+      "title": "根状态存储、互斥与审计意图",
+      "file": "tasks/LF-006.md",
+      "milestone": "M1",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-004"
+      ],
+      "requires_gates": [
+        "G0"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "COM-05",
+        "RUN-05",
+        "GOV-02",
+        "NFR-02",
+        "NFR-06",
+        "NFR-10"
+      ],
+      "components": [
+        "C09",
+        "C13"
+      ],
+      "tests": [
+        "T05",
+        "T11",
+        "T13",
+        "T21"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-007",
+      "title": "最小权限策略与审批接口合同",
+      "file": "tasks/LF-007.md",
+      "milestone": "M1",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-004"
+      ],
+      "requires_gates": [
+        "G0"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "COM-03",
+        "GOV-03",
+        "RUN-06",
+        "PLN-06",
+        "NFR-05"
+      ],
+      "components": [
+        "C10"
+      ],
+      "tests": [
+        "T03",
+        "T12",
+        "T16",
+        "T22"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-008",
+      "title": "输入输出映射与命名空间隔离",
+      "file": "tasks/LF-008.md",
+      "milestone": "M1",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-004",
+        "LF-007"
+      ],
+      "requires_gates": [
+        "G0"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "COM-03",
+        "COM-04",
+        "PLN-03",
+        "GOV-03",
+        "NFR-05"
+      ],
+      "components": [
+        "C05",
+        "C07",
+        "C10"
+      ],
+      "tests": [
+        "T03",
+        "T04",
+        "T15",
+        "T22"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-009",
+      "title": "实例管理、调用幂等与资源预算",
+      "file": "tasks/LF-009.md",
+      "milestone": "M1",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-005",
+        "LF-006",
+        "LF-007"
+      ],
+      "requires_gates": [
+        "G0"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "COM-02",
+        "COM-05",
+        "COM-06",
+        "NFR-02",
+        "NFR-08"
+      ],
+      "components": [
+        "C03",
+        "C09",
+        "C13"
+      ],
+      "tests": [
+        "T02",
+        "T05",
+        "T06",
+        "T11"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-010",
+      "title": "上游适配器与 workflow_action 分派",
+      "file": "tasks/LF-010.md",
+      "milestone": "M1",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-004",
+        "LF-006",
+        "LF-003"
+      ],
+      "requires_gates": [
+        "G0"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "COM-01",
+        "COM-07",
+        "RUN-01",
+        "GOV-04",
+        "NFR-01",
+        "NFR-07"
+      ],
+      "components": [
+        "C11",
+        "C13"
+      ],
+      "tests": [
+        "T01",
+        "T07",
+        "T08",
+        "T23"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-011",
+      "title": "静态子工作流执行与结果提交",
+      "file": "tasks/LF-011.md",
+      "milestone": "M1",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-005",
+        "LF-008",
+        "LF-009",
+        "LF-010"
+      ],
+      "requires_gates": [
+        "G0"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "COM-01",
+        "COM-02",
+        "COM-03",
+        "COM-04",
+        "COM-05",
+        "COM-07",
+        "RUN-01",
+        "NFR-01"
+      ],
+      "components": [
+        "C01",
+        "C02",
+        "C03",
+        "C05",
+        "C09",
+        "C11",
+        "C13"
+      ],
+      "tests": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T07"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-012",
+      "title": "层次化等待与检查点路由",
+      "file": "tasks/LF-012.md",
+      "milestone": "M1",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-011",
+        "LF-007"
+      ],
+      "requires_gates": [
+        "G0"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "RUN-01",
+        "RUN-02",
+        "RUN-03",
+        "RUN-07",
+        "NFR-01",
+        "NFR-06"
+      ],
+      "components": [
+        "C02",
+        "C04",
+        "C09",
+        "C10",
+        "C11",
+        "C13"
+      ],
+      "tests": [
+        "T08",
+        "T09",
+        "T13"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-013",
+      "title": "失败、重试、拒绝和终止语义",
+      "file": "tasks/LF-013.md",
+      "milestone": "M1",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-012"
+      ],
+      "requires_gates": [
+        "G0"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "RUN-04",
+        "RUN-05",
+        "RUN-06",
+        "NFR-01",
+        "NFR-02"
+      ],
+      "components": [
+        "C02",
+        "C03",
+        "C04",
+        "C10",
+        "C11",
+        "C13"
+      ],
+      "tests": [
+        "T10",
+        "T11",
+        "T12"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-014",
+      "title": "跨 Passport/sidecar 对账与崩溃恢复",
+      "file": "tasks/LF-014.md",
+      "milestone": "M1",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-013",
+        "LF-006",
+        "LF-009"
+      ],
+      "requires_gates": [
+        "G0"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "COM-05",
+        "RUN-03",
+        "RUN-05",
+        "GOV-01",
+        "NFR-02",
+        "NFR-10"
+      ],
+      "components": [
+        "C03",
+        "C09",
+        "C11",
+        "C13"
+      ],
+      "tests": [
+        "T05",
+        "T09",
+        "T11",
+        "T21"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-015",
+      "title": "静态组合阶段集成验收",
+      "file": "tasks/LF-015.md",
+      "milestone": "M1",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-014"
+      ],
+      "requires_gates": [
+        "G0"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "COM-01",
+        "COM-02",
+        "COM-03",
+        "COM-04",
+        "COM-05",
+        "COM-06",
+        "COM-07",
+        "RUN-01",
+        "RUN-02",
+        "RUN-03",
+        "RUN-04",
+        "RUN-05",
+        "RUN-06",
+        "NFR-01",
+        "NFR-02",
+        "NFR-10"
+      ],
+      "components": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C09",
+        "C10",
+        "C11",
+        "C13"
+      ],
+      "tests": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-016",
+      "title": "能力注册表与可信执行 wrapper",
+      "file": "tasks/LF-016.md",
+      "milestone": "M2",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-004",
+        "LF-007",
+        "LF-008"
+      ],
+      "requires_gates": [
+        "G0"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "PLN-02",
+        "PLN-03",
+        "GOV-01",
+        "GOV-03",
+        "NFR-05"
+      ],
+      "components": [
+        "C07",
+        "C10",
+        "C11"
+      ],
+      "tests": [
+        "T14",
+        "T15",
+        "T21",
+        "T22"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-017",
+      "title": "WorkflowPlan IR 解析与规范化",
+      "file": "tasks/LF-017.md",
+      "milestone": "M2",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-004"
+      ],
+      "requires_gates": [
+        "G0"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "PLN-01",
+        "NFR-08",
+        "NFR-09"
+      ],
+      "components": [
+        "C06",
+        "C07"
+      ],
+      "tests": [
+        "T14",
+        "T15",
+        "T25"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-018",
+      "title": "图、绑定、能力与策略校验器",
+      "file": "tasks/LF-018.md",
+      "milestone": "M2",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-016",
+        "LF-017",
+        "LF-008"
+      ],
+      "requires_gates": [
+        "G0"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "PLN-02",
+        "PLN-03",
+        "PLN-05",
+        "DYN-04",
+        "GOV-03",
+        "NFR-05",
+        "NFR-08"
+      ],
+      "components": [
+        "C06",
+        "C07",
+        "C10"
+      ],
+      "tests": [
+        "T15",
+        "T25"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-019",
+      "title": "确定性 Plan 编译器与定义冻结",
+      "file": "tasks/LF-019.md",
+      "milestone": "M2",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-018",
+        "LF-005",
+        "LF-010"
+      ],
+      "requires_gates": [
+        "G0"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "PLN-04",
+        "PLN-05",
+        "GOV-01",
+        "GOV-02",
+        "NFR-04"
+      ],
+      "components": [
+        "C06",
+        "C08",
+        "C09",
+        "C11"
+      ],
+      "tests": [
+        "T14",
+        "T15",
+        "T21",
+        "T25"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-020",
+      "title": "PlanService 与审查预览",
+      "file": "tasks/LF-020.md",
+      "milestone": "M2",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-019",
+        "LF-007"
+      ],
+      "requires_gates": [
+        "G0"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "PLN-01",
+        "PLN-04",
+        "PLN-05",
+        "PLN-06",
+        "PLN-07",
+        "GOV-02"
+      ],
+      "components": [
+        "C06",
+        "C08",
+        "C09",
+        "C10",
+        "C12"
+      ],
+      "tests": [
+        "T14",
+        "T15",
+        "T16"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-021",
+      "title": "规划编译阶段集成验收",
+      "file": "tasks/LF-021.md",
+      "milestone": "M2",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-020"
+      ],
+      "requires_gates": [
+        "G0"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "PLN-01",
+        "PLN-02",
+        "PLN-03",
+        "PLN-04",
+        "PLN-05",
+        "PLN-06",
+        "PLN-07",
+        "NFR-09"
+      ],
+      "components": [
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11"
+      ],
+      "tests": [
+        "T14",
+        "T15",
+        "T16"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-022",
+      "title": "可信人工审批与一次性授权消费",
+      "file": "tasks/LF-022.md",
+      "milestone": "M3",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-015",
+        "LF-021",
+        "LF-007"
+      ],
+      "requires_gates": [
+        "G1",
+        "G2"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "PLN-06",
+        "PLN-07",
+        "DYN-04",
+        "RUN-03",
+        "RUN-06",
+        "GOV-02",
+        "GOV-03",
+        "NFR-05"
+      ],
+      "components": [
+        "C04",
+        "C09",
+        "C10",
+        "C13"
+      ],
+      "tests": [
+        "T09",
+        "T11",
+        "T12",
+        "T16",
+        "T22"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-023",
+      "title": "独立 Agent 生成工作流启动",
+      "file": "tasks/LF-023.md",
+      "milestone": "M3",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-022",
+        "LF-020",
+        "LF-014"
+      ],
+      "requires_gates": [
+        "G1",
+        "G2"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "PLN-06",
+        "PLN-07",
+        "GOV-01",
+        "GOV-02",
+        "GOV-03"
+      ],
+      "components": [
+        "C06",
+        "C09",
+        "C10",
+        "C11",
+        "C13"
+      ],
+      "tests": [
+        "T14",
+        "T16",
+        "T21"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-024",
+      "title": "动态句柄解析及可信规划节点",
+      "file": "tasks/LF-024.md",
+      "milestone": "M3",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-023",
+        "LF-019",
+        "LF-011"
+      ],
+      "requires_gates": [
+        "G1",
+        "G2"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "DYN-01",
+        "DYN-03",
+        "DYN-04",
+        "PLN-05",
+        "GOV-01",
+        "GOV-03"
+      ],
+      "components": [
+        "C01",
+        "C06",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "tests": [
+        "T15",
+        "T16",
+        "T17",
+        "T21"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-025",
+      "title": "动态子工作流执行与端到端样例",
+      "file": "tasks/LF-025.md",
+      "milestone": "M3",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-024",
+        "LF-022",
+        "LF-014"
+      ],
+      "requires_gates": [
+        "G1",
+        "G2"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "DYN-01",
+        "DYN-02",
+        "DYN-03",
+        "DYN-04",
+        "COM-06",
+        "RUN-03",
+        "GOV-03",
+        "NFR-08"
+      ],
+      "components": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C10",
+        "C13"
+      ],
+      "tests": [
+        "T06",
+        "T15",
+        "T16",
+        "T17"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-026",
+      "title": "动态编排与可信审批阶段验收",
+      "file": "tasks/LF-026.md",
+      "milestone": "M3",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-025",
+        "LF-023"
+      ],
+      "requires_gates": [
+        "G1",
+        "G2"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "DYN-01",
+        "DYN-02",
+        "DYN-03",
+        "DYN-04",
+        "PLN-06",
+        "PLN-07",
+        "GOV-03"
+      ],
+      "components": [
+        "C01",
+        "C02",
+        "C06",
+        "C08",
+        "C10",
+        "C13"
+      ],
+      "tests": [
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T22"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-027",
+      "title": "CLI 命令组与原生入口保护",
+      "file": "tasks/LF-027.md",
+      "milestone": "M4",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-026"
+      ],
+      "requires_gates": [
+        "G3"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "RUN-03",
+        "RUN-06",
+        "RUN-07",
+        "PLN-07",
+        "GOV-04",
+        "GOV-05",
+        "NFR-06"
+      ],
+      "components": [
+        "C12",
+        "C13",
+        "C11"
+      ],
+      "tests": [
+        "T09",
+        "T12",
+        "T13",
+        "T14",
+        "T16",
+        "T23"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-028",
+      "title": "层次状态树、审计追溯与脱敏",
+      "file": "tasks/LF-028.md",
+      "milestone": "M4",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-027",
+        "LF-006",
+        "LF-012"
+      ],
+      "requires_gates": [
+        "G3"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "RUN-02",
+        "RUN-07",
+        "GOV-02",
+        "GOV-03",
+        "NFR-05",
+        "NFR-06"
+      ],
+      "components": [
+        "C09",
+        "C12",
+        "C13"
+      ],
+      "tests": [
+        "T13",
+        "T21",
+        "T22"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-029",
+      "title": "Agent Skill、示例与使用指南",
+      "file": "tasks/LF-029.md",
+      "milestone": "M4",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-027",
+        "LF-028"
+      ],
+      "requires_gates": [
+        "G3"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "PLN-07",
+        "RUN-02",
+        "RUN-03",
+        "RUN-07",
+        "GOV-05",
+        "NFR-03",
+        "NFR-09"
+      ],
+      "components": [
+        "C06",
+        "C12",
+        "C13"
+      ],
+      "tests": [
+        "T08",
+        "T09",
+        "T13",
+        "T14",
+        "T16",
+        "T17",
+        "T23"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-030",
+      "title": "全链路故障注入与状态一致性验收",
+      "file": "tasks/LF-030.md",
+      "milestone": "M4",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-028",
+        "LF-029",
+        "LF-014",
+        "LF-022"
+      ],
+      "requires_gates": [
+        "G3"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "COM-05",
+        "RUN-03",
+        "RUN-04",
+        "RUN-05",
+        "GOV-01",
+        "NFR-02",
+        "NFR-09",
+        "NFR-10"
+      ],
+      "components": [
+        "C02",
+        "C03",
+        "C04",
+        "C09",
+        "C10",
+        "C11",
+        "C13"
+      ],
+      "tests": [
+        "T05",
+        "T09",
+        "T10",
+        "T11",
+        "T21"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-031",
+      "title": "安全与授权边界专项验收",
+      "file": "tasks/LF-031.md",
+      "milestone": "M4",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-028",
+        "LF-029",
+        "LF-022",
+        "LF-025"
+      ],
+      "requires_gates": [
+        "G3"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "COM-03",
+        "PLN-02",
+        "PLN-03",
+        "PLN-05",
+        "PLN-06",
+        "DYN-04",
+        "GOV-03",
+        "NFR-05",
+        "NFR-09"
+      ],
+      "components": [
+        "C01",
+        "C05",
+        "C07",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13"
+      ],
+      "tests": [
+        "T03",
+        "T15",
+        "T16",
+        "T17",
+        "T22"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-032",
+      "title": "性能、限额与上游兼容验收",
+      "file": "tasks/LF-032.md",
+      "milestone": "M4",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-027",
+        "LF-029",
+        "LF-025"
+      ],
+      "requires_gates": [
+        "G3"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "COM-06",
+        "GOV-04",
+        "GOV-05",
+        "NFR-03",
+        "NFR-04",
+        "NFR-07",
+        "NFR-08",
+        "NFR-09"
+      ],
+      "components": [
+        "C03",
+        "C06",
+        "C07",
+        "C08",
+        "C11",
+        "C12"
+      ],
+      "tests": [
+        "T06",
+        "T23",
+        "T25"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-033",
+      "title": "全量验收与需求追溯闭环",
+      "file": "tasks/LF-033.md",
+      "milestone": "M4",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-030",
+        "LF-031",
+        "LF-032"
+      ],
+      "requires_gates": [
+        "G3"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "COM-01",
+        "COM-02",
+        "COM-03",
+        "COM-04",
+        "COM-05",
+        "COM-06",
+        "COM-07",
+        "RUN-01",
+        "RUN-02",
+        "RUN-03",
+        "RUN-04",
+        "RUN-05",
+        "RUN-06",
+        "RUN-07",
+        "PLN-01",
+        "PLN-02",
+        "PLN-03",
+        "PLN-04",
+        "PLN-05",
+        "PLN-06",
+        "PLN-07",
+        "DYN-01",
+        "DYN-02",
+        "DYN-03",
+        "DYN-04",
+        "GOV-01",
+        "GOV-02",
+        "GOV-03",
+        "GOV-04",
+        "GOV-05",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-04",
+        "NFR-05",
+        "NFR-06",
+        "NFR-07",
+        "NFR-08",
+        "NFR-09",
+        "NFR-10"
+      ],
+      "components": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13"
+      ],
+      "tests": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T21",
+        "T22",
+        "T23",
+        "T25"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-034",
+      "title": "发布候选、Fork 维护及最终评审",
+      "file": "tasks/LF-034.md",
+      "milestone": "M4",
+      "priority": "P0",
+      "enabled_by_default": true,
+      "depends_on": [
+        "LF-033"
+      ],
+      "requires_gates": [
+        "G3"
+      ],
+      "requires_explicit_authorization": false,
+      "requirements": [
+        "GOV-01",
+        "GOV-02",
+        "GOV-04",
+        "GOV-05",
+        "NFR-03",
+        "NFR-07",
+        "NFR-09"
+      ],
+      "components": [
+        "C09",
+        "C11",
+        "C12",
+        "C13"
+      ],
+      "tests": [
+        "T21",
+        "T23"
+      ],
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "LF-035",
+      "title": "静态子工作流编译展开",
+      "file": "tasks/LF-035.md",
+      "milestone": "M5",
+      "priority": "P1",
+      "enabled_by_default": false,
+      "depends_on": [
+        "LF-034"
+      ],
+      "requires_gates": [
+        "G4"
+      ],
+      "requires_explicit_authorization": true,
+      "requirements": [
+        "COM-08"
+      ],
+      "components": [
+        "C01",
+        "C05",
+        "C08",
+        "C11"
+      ],
+      "tests": [
+        "T18"
+      ],
+      "initial_status": "DEFERRED"
+    },
+    {
+      "id": "LF-036",
+      "title": "层次化 HTML 与批量调用便利语法",
+      "file": "tasks/LF-036.md",
+      "milestone": "M5",
+      "priority": "P1",
+      "enabled_by_default": false,
+      "depends_on": [
+        "LF-034"
+      ],
+      "requires_gates": [
+        "G4"
+      ],
+      "requires_explicit_authorization": true,
+      "requirements": [
+        "RUN-08"
+      ],
+      "components": [
+        "C02",
+        "C03",
+        "C12",
+        "C13"
+      ],
+      "tests": [
+        "T19"
+      ],
+      "initial_status": "DEFERRED"
+    },
+    {
+      "id": "LF-037",
+      "title": "版本化参数化 WorkflowPlan 模板",
+      "file": "tasks/LF-037.md",
+      "milestone": "M5",
+      "priority": "P1",
+      "enabled_by_default": false,
+      "depends_on": [
+        "LF-034"
+      ],
+      "requires_gates": [
+        "G4"
+      ],
+      "requires_explicit_authorization": true,
+      "requirements": [
+        "PLN-08"
+      ],
+      "components": [
+        "C06",
+        "C07",
+        "C08",
+        "C09"
+      ],
+      "tests": [
+        "T20"
+      ],
+      "initial_status": "DEFERRED"
+    },
+    {
+      "id": "LF-038",
+      "title": "共享定义目录与版本发布检索",
+      "file": "tasks/LF-038.md",
+      "milestone": "M5",
+      "priority": "P1",
+      "enabled_by_default": false,
+      "depends_on": [
+        "LF-034"
+      ],
+      "requires_gates": [
+        "G4"
+      ],
+      "requires_explicit_authorization": true,
+      "requirements": [
+        "GOV-06"
+      ],
+      "components": [
+        "C01",
+        "C09",
+        "C12"
+      ],
+      "tests": [
+        "T24"
+      ],
+      "initial_status": "DEFERRED"
+    }
+  ],
+  "gates": [
+    {
+      "id": "G0",
+      "m": "M0",
+      "after": [
+        "LF-003"
+      ],
+      "unlocks": [
+        "M1",
+        "M2"
+      ],
+      "kind": "human_review",
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "G1",
+      "m": "M1",
+      "after": [
+        "LF-015"
+      ],
+      "unlocks": [
+        "M3"
+      ],
+      "kind": "human_review",
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "G2",
+      "m": "M2",
+      "after": [
+        "LF-021"
+      ],
+      "unlocks": [
+        "M3"
+      ],
+      "kind": "human_review",
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "G3",
+      "m": "M3",
+      "after": [
+        "LF-026"
+      ],
+      "unlocks": [
+        "M4"
+      ],
+      "kind": "human_review",
+      "initial_status": "PENDING"
+    },
+    {
+      "id": "G4",
+      "m": "M4",
+      "after": [
+        "LF-034"
+      ],
+      "unlocks": [
+        "M5"
+      ],
+      "kind": "human_review",
+      "initial_status": "PENDING"
+    }
+  ]
+}
