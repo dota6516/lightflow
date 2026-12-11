@@ -1,0 +1,61 @@
+{
+  "passport_version": 1,
+  "payload": {
+    "_lf003_binding": {
+      "root_id": "lf003-root",
+      "instance_id": "lf003-130cc0a49ef72f169112",
+      "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd",
+      "definition_digest": "23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699"
+    },
+    "operator": "lf003-fixture",
+    "note": "fixture only",
+    "approval_note": "lf003-85f53d036c29d23d66135f947f20c058d6a952d9af25c7d0fefcb23eacdd9c2b",
+    "approved": true,
+    "resolution": "APPROVE",
+    "outputs": {
+      "review": {
+        "note": "fixture only",
+        "approved": true,
+        "resolution": "APPROVE",
+        "comment": "lf003-85f53d036c29d23d66135f947f20c058d6a952d9af25c7d0fefcb23eacdd9c2b"
+      },
+      "produce": {
+        "value": "fixture only"
+      }
+    },
+    "value": "fixture only"
+  },
+  "stamps": [
+    {
+      "stage_name": "review",
+      "status": "PENDING",
+      "timestamp": "2026-12-10T14:12:49.397635Z"
+    },
+    {
+      "stage_name": "review",
+      "status": "PAUSED",
+      "timestamp": "2026-12-10T14:12:49.398206Z",
+      "message": "Suspended waiting for operator action: Synthetic fixture approval only through the root probe.",
+      "instructions": "Synthetic fixture approval only through the root probe.",
+      "resume_command": "lightflow resume --log_id=lf003-130cc0a49ef72f169112 --stage=review --resolution=APPROVE --payload='{\"note\": \"<string>\"}'"
+    },
+    {
+      "stage_name": "review",
+      "status": "COMPLETED",
+      "timestamp": "2026-12-10T14:12:51.432667Z",
+      "message": "Resumed and approved by lf003-fixture. Note: lf003-85f53d036c29d23d66135f947f20c058d6a952d9af25c7d0fefcb23eacdd9c2b"
+    },
+    {
+      "stage_name": "produce",
+      "status": "PENDING",
+      "timestamp": "2026-12-10T14:12:51.433318Z"
+    },
+    {
+      "stage_name": "produce",
+      "status": "COMPLETED",
+      "timestamp": "2026-12-10T14:12:51.434196Z"
+    }
+  ],
+  "lightflow_name": "lf003_leaf",
+  "lightflow_path": "/private/tmp/lf003-_77kj6_j/definitions/23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699.json"
+}

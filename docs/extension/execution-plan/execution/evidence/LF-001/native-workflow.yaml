@@ -1,0 +1,26 @@
+name: lf001_native_smoke
+strict_expressions: true
+actions:
+  - id: prepare
+    python_import: native_actions.prepare
+  - id: finish
+    python_import: native_actions.finish
+stages:
+  - name: prepare
+    python_action:
+      action_id: prepare
+  - name: review
+    run_after: [prepare]
+    operator_action:
+      instructions: "'Fixture only: acknowledge the synthetic result with note=fixture.'"
+      json_schema:
+        type: object
+        properties:
+          approved: {type: boolean}
+          note: {type: string}
+        required: [approved, note]
+  - name: finish
+    run_after: [review]
+    run_if: "payload.outputs.review.approved == true"
+    python_action:
+      action_id: finish

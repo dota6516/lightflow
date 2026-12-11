@@ -1,0 +1,23 @@
+command: [wheel_check]
+WARNING: The directory '/Users/niko/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing /var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf005-tests.duVIBSIP/build-source
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: lightflow-dag
+  Building wheel for lightflow-dag (pyproject.toml): started
+  Building wheel for lightflow-dag (pyproject.toml): finished with status 'done'
+  Created wheel for lightflow-dag: filename=lightflow_dag-0.7.5-py3-none-any.whl size=148850 sha256=dbb0bc0172639a0fd6ccadd58158f678dce19cf1c8e73cd36ec01ce691ae6e71
+  Stored in directory: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/pip-ephem-wheel-cache-wb6h__j9/wheels/1b/3e/e9/b1c42a974974c0fe96b6f27c626f6b82a7202e8289f2b2a6bb
+Successfully built lightflow-dag
+WARNING: The directory '/Users/niko/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing /var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf005-tests.duVIBSIP/wheel/lightflow_dag-0.7.5-py3-none-any.whl
+Installing collected packages: lightflow-dag
+Successfully installed lightflow-dag-0.7.5
+wheel_source=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf005-tests.duVIBSIP/installed/lightflow/extensions/composition/resolver.py
+wheel_source=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf005-tests.duVIBSIP/installed/lightflow/extensions/storage/definition_store.py
+wheel_source=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf005-tests.duVIBSIP/installed/lightflow/extensions/storage/fingerprint.py
+parent snapshot=sha256:54e227fce7290e2da4bc6373a240bc32b54f74e22da05c4a2c821a61f8eac625
+child snapshot=sha256:fcad7ec1d773cb66d5356133beff417ec52c4320697df78518b8a4cc24fe16c7
+PASS: installed wheel froze and restored an offline static closure after source removal
+
+process_exit_code=0

@@ -1,0 +1,163 @@
+command: [/tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python] [-B] [/Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-004/../LF-002/check_native_contracts.py]
+test_gate_responses_across_processes_and_same_id_lock (__main__.NativeContractsTest.test_gate_responses_across_processes_and_same_id_lock) ... [LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-w2vipwhw/state] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow start --log_id=sample --lightflow=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-w2vipwhw/lightflow.json
+Starting execution of lightflow 'lf002_contract'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-w2vipwhw/state/lightflow_state_sample/passport.json
+
+Lightflow execution suspended at operator action 'one'.
+
+Instructions: Native test fixture only: return a text note.
+
+Payload Schema:
+{"type": "object", "properties": {"note": {"type": "string"}}, "required": ["note"], "additionalProperties": false}
+
+Resume with:
+python3 -m lightflow resume --log_id=sample --stage=one --resolution=APPROVE --payload='{"note": "<string>"}'
+  (--resolution=APPROVE records approved=true for you; --payload only needs: note. To decline: --resolution=REJECT --comment="<reason>".)
+
+Operator action: follow the Instructions above, then resume with a payload matching the Payload Schema.
+exit_code=2 expected=2
+latest_stamps={"one": "PAUSED"}
+[LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-w2vipwhw/state] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow status --log_id=sample
+Lightflow 'lf002_contract' (log ID: sample): RUNNING
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-w2vipwhw/state/lightflow_state_sample/passport.json
+  ⏸️ one: paused
+  ⬜ two: not started
+
+Paused at operator action 'one':
+  Instructions: Native test fixture only: return a text note.
+  Payload Schema: {"type": "object", "properties": {"note": {"type": "string"}}, "required": ["note"], "additionalProperties": false}
+  Resume with: python3 -m lightflow resume --log_id=sample --stage=one --resolution=APPROVE --payload='{"note": "<string>"}'
+    (--resolution=APPROVE records approved=true for you; --payload only needs: note. To decline: --resolution=REJECT --comment="<reason>".)
+
+Lightflow is running in another process. Wait for it to finish and check 'status' again; do not run 'resume' or 'start' meanwhile.
+exit_code=4 expected=4
+[LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-w2vipwhw/state] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow resume --log_id=sample --stage=one '--payload={"note":"fixture"}'
+
+Could not acquire lock on workflow 'sample'. Another process is running this workflow; wait for it to finish (check with 'status'), then retry.
+exit_code=4 expected=4
+[LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-w2vipwhw/state] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow resume --log_id=sample
+
+Lightflow is paused at operator action(s) one. Answer with 'resume --stage=one --resolution=APPROVE|REJECT'.
+exit_code=2 expected=2
+[LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-w2vipwhw/state] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow resume --log_id=sample --stage=missing '--payload={"note":"fixture"}'
+Error: Unknown stage 'missing'. Stages in this lightflow: ['one', 'two'].
+exit_code=1 expected=1
+[LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-w2vipwhw/state] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow resume --log_id=sample --stage=one '--payload={"note":42}'
+Error: Operator action resume payload failed JSON schema validation: 42 is not of type 'string'
+
+Failed validating 'type' in schema['properties']['note']:
+    {'type': 'string'}
+
+On instance['note']:
+    42
+exit_code=1 expected=1
+[LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-w2vipwhw/state] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow resume --log_id=sample --stage=one '--payload={"note":"fixture"}'
+Resuming execution of lightflow starting at stage 'one'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-w2vipwhw/state/lightflow_state_sample/passport.json
+
+Lightflow execution suspended at operator action 'two'.
+
+Instructions: Native test fixture only: return a text note.
+
+Payload Schema:
+{"type": "object", "properties": {"note": {"type": "string"}}, "required": ["note"], "additionalProperties": false}
+
+Resume with:
+python3 -m lightflow resume --log_id=sample --stage=two --resolution=APPROVE --payload='{"note": "<string>"}'
+  (--resolution=APPROVE records approved=true for you; --payload only needs: note. To decline: --resolution=REJECT --comment="<reason>".)
+
+Operator action: follow the Instructions above, then resume with a payload matching the Payload Schema.
+exit_code=2 expected=2
+latest_stamps={"one": "COMPLETED", "two": "PAUSED"}
+[LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-w2vipwhw/state] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow resume --log_id=sample --stage=one '--payload={"note":"stale fixture"}'
+
+Lightflow is paused at operator action(s) two. Answer with 'resume --stage=two --resolution=APPROVE|REJECT'.
+exit_code=2 expected=2
+[LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-w2vipwhw/state] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow resume --log_id=sample --stage=two '--payload={"note":"fixture"}'
+Resuming execution of lightflow starting at stage 'two'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-w2vipwhw/state/lightflow_state_sample/passport.json
+
+Lightflow completed successfully!
+exit_code=0 expected=0
+latest_stamps={"one": "COMPLETED", "two": "COMPLETED"}
+[LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-w2vipwhw/state] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow resume --log_id=sample --stage=two '--payload={"note":"duplicate fixture"}'
+
+Lightflow has already completed successfully. Use 'start --force' to restart.
+exit_code=0 expected=0
+ok
+test_load_and_compile_skip_import_but_dry_run_imports_and_simulates (__main__.NativeContractsTest.test_load_and_compile_skip_import_but_dry_run_imports_and_simulates) ... engine.load_lightflow -> LightflowEngine.compile
+[LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-ul0yqc7k/state] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow dry_run --log_id=sample --lightflow=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-ul0yqc7k/lightflow.json
+=== DRY RUN: lf002_contract ===
+Initial Payload: {}
+
+Simulated Execution Trace:
+Stage: simulated
+  Action: [RUN] executes python_action 'simulate'
+    Dry-Run Output: [DRY RUN] Action 'simulate' simulated.
+
+Stage: import_only
+  Action: [RUN] executes python_action 'plain'
+    Dry-Run Output: [NOT SIMULATED (action does not accept dry_run, or its simulation raised)]
+
+Summary: 2 stages · 2 would run (1 simulated, 1 not simulated) · 0 operator gate(s) · 0 deferred to runtime · 0 skipped
+exit_code=0 expected=0
+ok
+test_native_loader_rejects_extension_fields (__main__.NativeContractsTest.test_native_loader_rejects_extension_fields) ... compile markers: none; dry_run markers: import,simulate / import; no Passport
+[LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-ubc_worc/state] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow start --log_id=sample --lightflow=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-ubc_worc/lightflow.json
+Error: Unknown field 'extension_version' in Lightflow. Allowed fields: actions, description, metadata, name, runner_target, secret_keys, stages, strict_expressions.
+exit_code=1 expected=1
+[LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-ubc_worc/state] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow start --log_id=sample --lightflow=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-ubc_worc/lightflow.json
+Error: Unknown field 'workflow_action' in Stage 'call'. Did you mean 'rollback_action'? Allowed fields: description, metadata, name, operator_action, polling_policy, python_action, retry_policy, rollback_action, run_after, run_if, timeout_seconds, trigger_rule.
+exit_code=1 expected=1
+ok
+test_pause_blocks_dependents_and_preserves_native_trigger_rules (__main__.NativeContractsTest.test_pause_blocks_dependents_and_preserves_native_trigger_rules) ... [LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-ewqw4zc3/state] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow start --log_id=sample --lightflow=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-ewqw4zc3/lightflow.json
+Starting execution of lightflow 'lf002_contract'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-ewqw4zc3/state/lightflow_state_sample/passport.json
+  ⏭️ [disabled] skipped: run_if is false (false)
+  ⏭️ [success_only] skipped: Upstream dependency was skipped.
+
+Lightflow execution suspended at operator action 'review'.
+
+Instructions: Native test fixture only: return a text note.
+
+Payload Schema:
+{"type": "object", "properties": {"note": {"type": "string"}}, "required": ["note"], "additionalProperties": false}
+
+Resume with:
+python3 -m lightflow resume --log_id=sample --stage=review --resolution=APPROVE --payload='{"note": "<string>"}'
+  (--resolution=APPROVE records approved=true for you; --payload only needs: note. To decline: --resolution=REJECT --comment="<reason>".)
+
+Operator action: follow the Instructions above, then resume with a payload matching the Payload Schema.
+exit_code=2 expected=2
+latest_stamps={"disabled": "SKIPPED", "join": "COMPLETED", "review": "PAUSED", "success_only": "SKIPPED"}
+ok
+test_pending_checkpoint_and_failed_stage_rearm (__main__.NativeContractsTest.test_pending_checkpoint_and_failed_stage_rearm) ...   ❌ [work] Failed after 1 attempt. Last error: synthetic failure
+execute_stage callback sees PENDING before action, caller sees FAILED
+[LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-9xv_uvbi/state] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow start --log_id=sample --lightflow=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-9xv_uvbi/lightflow.json
+Starting execution of lightflow 'lf002_contract'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-9xv_uvbi/state/lightflow_state_sample/passport.json
+  ❌ [work] Failed after 1 attempt. Last error: synthetic failure
+
+Lightflow failed. Root failure(s): work
+❌ Root failure(s):
+  - work: Failed after 1 attempt. Last error: synthetic failure
+
+Resume after fixing the root cause (preserves completed stages):
+  python3 -m lightflow resume --log_id=sample
+exit_code=1 expected=1
+[LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-9xv_uvbi/state] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow resume --log_id=sample --stage=work '--payload={"repaired":true}'
+Re-armed failed stage(s): work
+Resuming execution of lightflow 'lf002_contract'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-9xv_uvbi/state/lightflow_state_sample/passport.json
+
+Lightflow completed successfully!
+exit_code=0 expected=0
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.218s
+
+OK
+failed Passport re-arm appends PENDING, then execution appends PENDING/COMPLETED
+
+process_exit_code=0

@@ -1,0 +1,22 @@
+command: [/tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python] [-B] [-m] [unittest] [discover] [-s] [tests] [-p] [test_definition_snapshots.py] [-v]
+test_canonical_digest_and_frozen_transitive_closure (test_definition_snapshots.DefinitionSnapshotTest.test_canonical_digest_and_frozen_transitive_closure) ... ok
+test_concurrent_writers_observe_one_complete_snapshot (test_definition_snapshots.DefinitionSnapshotTest.test_concurrent_writers_observe_one_complete_snapshot) ... ok
+test_cycle_by_id_including_memoized_different_versions (test_definition_snapshots.DefinitionSnapshotTest.test_cycle_by_id_including_memoized_different_versions) ... ok
+test_environment_capture_detects_actual_installed_byte_change (test_definition_snapshots.DefinitionSnapshotTest.test_environment_capture_detects_actual_installed_byte_change) ... ok
+test_existing_invalid_target_is_preserved (test_definition_snapshots.DefinitionSnapshotTest.test_existing_invalid_target_is_preserved) ... ok
+test_explicit_root_freeze_binds_plan_source (test_definition_snapshots.DefinitionSnapshotTest.test_explicit_root_freeze_binds_plan_source) ... ok
+test_manifest_metadata_and_descendant_tampering_fail_closed (test_definition_snapshots.DefinitionSnapshotTest.test_manifest_metadata_and_descendant_tampering_fail_closed) ... ok
+test_open_rejects_replaced_snapshot_file_symlink (test_definition_snapshots.DefinitionSnapshotTest.test_open_rejects_replaced_snapshot_file_symlink) ... ok
+test_rename_failure_leaves_no_published_snapshot_and_retry_is_safe (test_definition_snapshots.DefinitionSnapshotTest.test_rename_failure_leaves_no_published_snapshot_and_retry_is_safe) ... ok
+test_resource_limits_are_checked_before_root_publish (test_definition_snapshots.DefinitionSnapshotTest.test_resource_limits_are_checked_before_root_publish) ... ok
+test_resume_requires_matching_environment_registry_policy_and_capability (test_definition_snapshots.DefinitionSnapshotTest.test_resume_requires_matching_environment_registry_policy_and_capability) ... ok
+test_sibling_reuse_and_independent_child_snapshot (test_definition_snapshots.DefinitionSnapshotTest.test_sibling_reuse_and_independent_child_snapshot) ... ok
+test_subprocess_killed_before_rename_never_publishes_partial_snapshot (test_definition_snapshots.DefinitionSnapshotTest.test_subprocess_killed_before_rename_never_publishes_partial_snapshot) ... ok
+test_unknown_exact_version_and_catalog_escape_rejected (test_definition_snapshots.DefinitionSnapshotTest.test_unknown_exact_version_and_catalog_escape_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.135s
+
+OK
+
+process_exit_code=0

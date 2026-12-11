@@ -1,0 +1,114 @@
+commit: 53a757ac1bf677782c9392d403d1e7fffc07e8a8
+命令: PYTHONPATH=/tmp/lf-m0-lf001.8QK6AdEu/upstream-075 /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-002/check_native_contracts.py
+Python 3.12.14
+/tmp/lf-m0-lf001.8QK6AdEu/upstream-075/lightflow/__init__.py
+test_gate_responses_across_processes_and_same_id_lock (__main__.NativeContractsTest.test_gate_responses_across_processes_and_same_id_lock) ... [LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-_ny0nn11/state] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow start --log_id=sample --lightflow=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-_ny0nn11/lightflow.json
+Starting execution of lightflow 'lf002_contract'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-_ny0nn11/state/lightflow_state_sample/passport.json
+
+Lightflow execution suspended at operator action 'one'.
+
+Instructions: Native test fixture only: return a text note.
+
+Payload Schema:
+{"type": "object", "properties": {"note": {"type": "string"}}, "required": ["note"], "additionalProperties": false}
+
+Resume with:
+python3 -m lightflow resume --log_id=sample --stage=one --resolution=APPROVE --payload='{"note": "<string>"}'
+  (--resolution=APPROVE records approved=true for you; --payload only needs: note. To decline: --resolution=REJECT --comment="<reason>".)
+
+Operator action: follow the Instructions above, then resume with a payload matching the Payload Schema.
+exit_code=2 expected=2
+latest_stamps={"one": "PAUSED"}
+ERROR
+test_load_and_compile_skip_import_but_dry_run_imports_and_simulates (__main__.NativeContractsTest.test_load_and_compile_skip_import_but_dry_run_imports_and_simulates) ... engine.load_lightflow -> LightflowEngine.compile
+[LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-i_ztkdv8/state] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow dry_run --log_id=sample --lightflow=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-i_ztkdv8/lightflow.json
+=== DRY RUN: lf002_contract ===
+Initial Payload: {}
+
+Simulated Execution Trace:
+Stage: simulated
+  Action: [RUN] executes python_action 'simulate'
+    Dry-Run Output: [DRY RUN] Action 'simulate' simulated.
+
+Stage: import_only
+  Action: [RUN] executes python_action 'plain'
+    Dry-Run Output: [NOT SIMULATED (action does not accept dry_run, or its simulation raised)]
+
+Summary: 2 stages · 2 would run (1 simulated, 1 not simulated) · 0 operator gate(s) · 0 deferred to runtime · 0 skipped
+exit_code=0 expected=0
+ok
+test_native_loader_rejects_extension_fields (__main__.NativeContractsTest.test_native_loader_rejects_extension_fields) ... compile markers: none; dry_run markers: import,simulate / import; no Passport
+[LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-27buby7d/state] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow start --log_id=sample --lightflow=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-27buby7d/lightflow.json
+Error: Unknown field 'extension_version' in Lightflow. Allowed fields: actions, description, metadata, name, runner_target, secret_keys, stages, strict_expressions.
+exit_code=1 expected=1
+[LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-27buby7d/state] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow start --log_id=sample --lightflow=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-27buby7d/lightflow.json
+Error: Unknown field 'workflow_action' in Stage 'call'. Did you mean 'rollback_action'? Allowed fields: description, metadata, name, operator_action, polling_policy, python_action, retry_policy, rollback_action, run_after, run_if, timeout_seconds, trigger_rule.
+exit_code=1 expected=1
+ok
+test_pause_blocks_dependents_and_preserves_native_trigger_rules (__main__.NativeContractsTest.test_pause_blocks_dependents_and_preserves_native_trigger_rules) ... [LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-6um8qfae/state] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow start --log_id=sample --lightflow=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-6um8qfae/lightflow.json
+Starting execution of lightflow 'lf002_contract'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-6um8qfae/state/lightflow_state_sample/passport.json
+  ⏭️ [disabled] skipped: run_if is false (false)
+  ⏭️ [success_only] skipped: Upstream dependency was skipped.
+
+Lightflow execution suspended at operator action 'review'.
+
+Instructions: Native test fixture only: return a text note.
+
+Payload Schema:
+{"type": "object", "properties": {"note": {"type": "string"}}, "required": ["note"], "additionalProperties": false}
+
+Resume with:
+python3 -m lightflow resume --log_id=sample --stage=review --resolution=APPROVE --payload='{"note": "<string>"}'
+  (--resolution=APPROVE records approved=true for you; --payload only needs: note. To decline: --resolution=REJECT --comment="<reason>".)
+
+Operator action: follow the Instructions above, then resume with a payload matching the Payload Schema.
+exit_code=2 expected=2
+latest_stamps={"disabled": "SKIPPED", "join": "COMPLETED", "review": "PAUSED", "success_only": "SKIPPED"}
+ok
+test_pending_checkpoint_and_failed_stage_rearm (__main__.NativeContractsTest.test_pending_checkpoint_and_failed_stage_rearm) ...   ❌ [work] Failed after 1 attempt. Last error: synthetic failure
+execute_stage callback sees PENDING before action, caller sees FAILED
+[LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-qk9rmd1d/state] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow start --log_id=sample --lightflow=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-qk9rmd1d/lightflow.json
+Starting execution of lightflow 'lf002_contract'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-qk9rmd1d/state/lightflow_state_sample/passport.json
+  ❌ [work] Failed after 1 attempt. Last error: synthetic failure
+
+Lightflow failed. Root failure(s): work
+❌ Root failure(s):
+  - work: Failed after 1 attempt. Last error: synthetic failure
+
+Resume after fixing the root cause (preserves completed stages):
+  python3 -m lightflow resume --log_id=sample
+exit_code=1 expected=1
+[LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-qk9rmd1d/state] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow resume --log_id=sample --stage=work '--payload={"repaired":true}'
+Re-armed failed stage(s): work
+Resuming execution of lightflow 'lf002_contract'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf002-contract-qk9rmd1d/state/lightflow_state_sample/passport.json
+
+Lightflow completed successfully!
+exit_code=0 expected=0
+ok
+
+======================================================================
+ERROR: test_gate_responses_across_processes_and_same_id_lock (__main__.NativeContractsTest.test_gate_responses_across_processes_and_same_id_lock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-002/check_native_contracts.py", line 170, in test_gate_responses_across_processes_and_same_id_lock
+    with lib.PassportManager("sample", state_root=str(self.state)).lock():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/niko/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/lf-m0-lf001.8QK6AdEu/upstream-075/lightflow/state.py", line 243, in lock
+    os.makedirs(parent_dir, mode=0o700, exist_ok=True)
+  File "<frozen os>", line 225, in makedirs
+PermissionError: [Errno 1] Operation not permitted: '/Users/niko/.lightflow'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.649s
+
+FAILED (errors=1)
+failed Passport re-arm appends PENDING, then execution appends PENDING/COMPLETED
+
+exit_code=1

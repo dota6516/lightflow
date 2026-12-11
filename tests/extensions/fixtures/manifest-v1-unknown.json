@@ -1,0 +1,13 @@
+{
+  "name": "project_design",
+  "extension_version": 1,
+  "stages": [
+    {
+      "name": "requirements",
+      "workflow_action": {
+        "workflow": {"id": "requirements_analysis", "version": "1.0.0"},
+        "input_mappings": {}
+      }
+    }
+  ]
+}

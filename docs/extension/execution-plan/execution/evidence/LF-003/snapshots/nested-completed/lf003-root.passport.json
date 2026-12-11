@@ -1,0 +1,57 @@
+{
+  "passport_version": 1,
+  "payload": {
+    "_lf003_binding": {
+      "root_id": "lf003-root",
+      "instance_id": "lf003-root",
+      "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd",
+      "definition_digest": "2927b7941cf0573e523d048ccb7b92856f28badd0deafe677ed46c3a21974c1b"
+    },
+    "outputs": {
+      "call": {
+        "invocation": {
+          "child": "lf003-fa7584fac29866671988",
+          "result_digest": "4aa1f29574a8a3c88038f6b40815e8a036960d0e9440cc85d535b09b65445ac9"
+        },
+        "result": {
+          "value": "fixture only"
+        }
+      },
+      "after": {
+        "value": "fixture only"
+      }
+    },
+    "value": "fixture only"
+  },
+  "stamps": [
+    {
+      "stage_name": "call",
+      "status": "PENDING",
+      "timestamp": "2026-12-10T14:12:49.357997Z"
+    },
+    {
+      "stage_name": "call",
+      "status": "PAUSED",
+      "timestamp": "2026-12-10T14:12:49.358365Z",
+      "message": "LF-003 WAITING_CHILD"
+    },
+    {
+      "stage_name": "call",
+      "status": "COMPLETED",
+      "timestamp": "2026-12-10T14:12:51.437609Z",
+      "message": "LF-003 committed child output"
+    },
+    {
+      "stage_name": "after",
+      "status": "PENDING",
+      "timestamp": "2026-12-10T14:12:51.438072Z"
+    },
+    {
+      "stage_name": "after",
+      "status": "COMPLETED",
+      "timestamp": "2026-12-10T14:12:51.438590Z"
+    }
+  ],
+  "lightflow_name": "lf003_root",
+  "lightflow_path": "/private/tmp/lf003-_77kj6_j/definitions/2927b7941cf0573e523d048ccb7b92856f28badd0deafe677ed46c3a21974c1b.json"
+}

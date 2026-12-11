@@ -1,0 +1,20 @@
+command: [wheel_check]
+WARNING: The directory '/Users/niko/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing /var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf004-tests.uCM7VBb3/build-source
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: lightflow-dag
+  Building wheel for lightflow-dag (pyproject.toml): started
+  Building wheel for lightflow-dag (pyproject.toml): finished with status 'done'
+  Created wheel for lightflow-dag: filename=lightflow_dag-0.7.5-py3-none-any.whl size=138851 sha256=da2f65fc7c0c1067a79cedb1222bcb39c092fd8b78660d4f62a70738cb8b12d1
+  Stored in directory: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/pip-ephem-wheel-cache-d26akir_/wheels/f7/56/2f/a48e63c7c776b9bf462fa832526703375fc39e00b17158e1e1
+Successfully built lightflow-dag
+WARNING: The directory '/Users/niko/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing /var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf004-tests.uCM7VBb3/wheel/lightflow_dag-0.7.5-py3-none-any.whl
+Installing collected packages: lightflow-dag
+Successfully installed lightflow-dag-0.7.5
+/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf004-tests.uCM7VBb3/installed/lightflow/extensions/manifest.py
+/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf004-tests.uCM7VBb3/installed/lightflow/extensions/contracts/plan.py
+PASS: installed wheel includes and loads extension contracts and schemas
+
+process_exit_code=0

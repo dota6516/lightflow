@@ -284,6 +284,14 @@ class CompilerMixin:
         )
       stage_names.add(stage.name)
 
+  def _has_stage_action(self, stage: schema.Stage) -> bool:
+    """Whether this compiler recognizes a primary action for the stage."""
+    return (
+        stage.HasField("python_action")
+        or stage.HasField("operator_action")
+        or stage.HasField("polling_policy")
+    )
+
   def _validate_stage(
       self,
       stage: schema.Stage,
@@ -326,11 +334,7 @@ class CompilerMixin:
             f" '{action_id}'. Defined actions:"
             f" {list(self._action_imports.keys())}"
         )
-    if (
-        not stage.HasField("python_action")
-        and not stage.HasField("operator_action")
-        and not stage.HasField("polling_policy")
-    ):
+    if not self._has_stage_action(stage):
       raise EngineError(
           f"Stage '{stage.name}' has no defined action (specify"
           " python_action, operator_action, or polling_policy)."

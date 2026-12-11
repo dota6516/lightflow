@@ -1,0 +1,70 @@
++zsh:11> /Users/niko/.local/share/uv/python/cpython-3.12-macos-aarch64-none/bin/python3.12 -m venv /tmp/lf-m0-lf001.8QK6AdEu/python312
++zsh:12> /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -m pip install /Users/niko/.cache/uv/archive-v0/LEXyIJ9PRX9y9vPw/virtualenv/seed/wheels/embed/setuptools-83.0.0-py3-none-any.whl
+WARNING: The directory '/Users/niko/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing /Users/niko/.cache/uv/archive-v0/LEXyIJ9PRX9y9vPw/virtualenv/seed/wheels/embed/setuptools-83.0.0-py3-none-any.whl
+Installing collected packages: setuptools
+Successfully installed setuptools-83.0.0
++zsh:13> lf_package=attr
++zsh:14> cp -R /Users/niko/.cache/uv/archive-v0/0O4rUO5rYskqktVu/lib/python3.12/site-packages/attr /tmp/lf-m0-lf001.8QK6AdEu/python312/lib/python3.12/site-packages/
++zsh:13> lf_package=attrs
++zsh:14> cp -R /Users/niko/.cache/uv/archive-v0/0O4rUO5rYskqktVu/lib/python3.12/site-packages/attrs /tmp/lf-m0-lf001.8QK6AdEu/python312/lib/python3.12/site-packages/
++zsh:13> lf_package=attrs-26.1.0.dist-info
++zsh:14> cp -R /Users/niko/.cache/uv/archive-v0/0O4rUO5rYskqktVu/lib/python3.12/site-packages/attrs-26.1.0.dist-info /tmp/lf-m0-lf001.8QK6AdEu/python312/lib/python3.12/site-packages/
++zsh:13> lf_package=jsonschema
++zsh:14> cp -R /Users/niko/.cache/uv/archive-v0/0O4rUO5rYskqktVu/lib/python3.12/site-packages/jsonschema /tmp/lf-m0-lf001.8QK6AdEu/python312/lib/python3.12/site-packages/
++zsh:13> lf_package=jsonschema-4.26.0.dist-info
++zsh:14> cp -R /Users/niko/.cache/uv/archive-v0/0O4rUO5rYskqktVu/lib/python3.12/site-packages/jsonschema-4.26.0.dist-info /tmp/lf-m0-lf001.8QK6AdEu/python312/lib/python3.12/site-packages/
++zsh:13> lf_package=jsonschema_specifications
++zsh:14> cp -R /Users/niko/.cache/uv/archive-v0/0O4rUO5rYskqktVu/lib/python3.12/site-packages/jsonschema_specifications /tmp/lf-m0-lf001.8QK6AdEu/python312/lib/python3.12/site-packages/
++zsh:13> lf_package=jsonschema_specifications-2025.9.1.dist-info
++zsh:14> cp -R /Users/niko/.cache/uv/archive-v0/0O4rUO5rYskqktVu/lib/python3.12/site-packages/jsonschema_specifications-2025.9.1.dist-info /tmp/lf-m0-lf001.8QK6AdEu/python312/lib/python3.12/site-packages/
++zsh:13> lf_package=yaml
++zsh:14> cp -R /Users/niko/.cache/uv/archive-v0/0O4rUO5rYskqktVu/lib/python3.12/site-packages/yaml /tmp/lf-m0-lf001.8QK6AdEu/python312/lib/python3.12/site-packages/
++zsh:13> lf_package=_yaml
++zsh:14> cp -R /Users/niko/.cache/uv/archive-v0/0O4rUO5rYskqktVu/lib/python3.12/site-packages/_yaml /tmp/lf-m0-lf001.8QK6AdEu/python312/lib/python3.12/site-packages/
++zsh:13> lf_package=pyyaml-6.0.3.dist-info
++zsh:14> cp -R /Users/niko/.cache/uv/archive-v0/0O4rUO5rYskqktVu/lib/python3.12/site-packages/pyyaml-6.0.3.dist-info /tmp/lf-m0-lf001.8QK6AdEu/python312/lib/python3.12/site-packages/
++zsh:13> lf_package=referencing
++zsh:14> cp -R /Users/niko/.cache/uv/archive-v0/0O4rUO5rYskqktVu/lib/python3.12/site-packages/referencing /tmp/lf-m0-lf001.8QK6AdEu/python312/lib/python3.12/site-packages/
++zsh:13> lf_package=referencing-0.37.0.dist-info
++zsh:14> cp -R /Users/niko/.cache/uv/archive-v0/0O4rUO5rYskqktVu/lib/python3.12/site-packages/referencing-0.37.0.dist-info /tmp/lf-m0-lf001.8QK6AdEu/python312/lib/python3.12/site-packages/
++zsh:13> lf_package=rpds
++zsh:14> cp -R /Users/niko/.cache/uv/archive-v0/0O4rUO5rYskqktVu/lib/python3.12/site-packages/rpds /tmp/lf-m0-lf001.8QK6AdEu/python312/lib/python3.12/site-packages/
++zsh:13> lf_package=rpds_py-2026.9.1.dist-info
++zsh:14> cp -R /Users/niko/.cache/uv/archive-v0/0O4rUO5rYskqktVu/lib/python3.12/site-packages/rpds_py-2026.9.1.dist-info /tmp/lf-m0-lf001.8QK6AdEu/python312/lib/python3.12/site-packages/
++zsh:13> lf_package=typing_extensions.py
++zsh:14> cp -R /Users/niko/.cache/uv/archive-v0/0O4rUO5rYskqktVu/lib/python3.12/site-packages/typing_extensions.py /tmp/lf-m0-lf001.8QK6AdEu/python312/lib/python3.12/site-packages/
++zsh:13> lf_package=typing_extensions-4.16.0.dist-info
++zsh:14> cp -R /Users/niko/.cache/uv/archive-v0/0O4rUO5rYskqktVu/lib/python3.12/site-packages/typing_extensions-4.16.0.dist-info /tmp/lf-m0-lf001.8QK6AdEu/python312/lib/python3.12/site-packages/
++zsh:16> /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -m pip install --no-build-isolation --no-deps /tmp/lf-m0-lf001.8QK6AdEu/upstream-075
+WARNING: The directory '/Users/niko/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing /tmp/lf-m0-lf001.8QK6AdEu/upstream-075
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: lightflow-dag
+  Building wheel for lightflow-dag (pyproject.toml): started
+  Building wheel for lightflow-dag (pyproject.toml): finished with status 'done'
+  Created wheel for lightflow-dag: filename=lightflow_dag-0.7.5-py3-none-any.whl size=124367 sha256=c50d493912aff72211e9e303cfa0bb6b06c6264691b1487ea2a51d3ff736ac4b
+  Stored in directory: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/pip-ephem-wheel-cache-3cy4vi5w/wheels/b0/a3/40/1dd906c136629bfd1181c1a834e481aab13298f0978e9a3227
+Successfully built lightflow-dag
+Installing collected packages: lightflow-dag
+Successfully installed lightflow-dag-0.7.5
++zsh:17> /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -m pip check
+WARNING: The directory '/Users/niko/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+No broken requirements found.
++zsh:18> /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -V
+Python 3.12.14
++zsh:19> /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -m pip list '--format=freeze'
+WARNING: The directory '/Users/niko/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+attrs==26.1.0
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+lightflow-dag==0.7.5
+pip==25.0.1
+PyYAML==6.0.3
+referencing==0.37.0
+rpds-py==2026.9.1
+setuptools==83.0.0
+typing_extensions==4.16.0
++zsh:20> /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -c 'import lightflow, sys; print(sys.executable, lightflow.__file__)'
+/tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python /tmp/lf-m0-lf001.8QK6AdEu/python312/lib/python3.12/site-packages/lightflow/__init__.py

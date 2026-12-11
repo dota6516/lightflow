@@ -1,0 +1,7 @@
+First combined reproduction run, shortly before the final replay.
+The prototype subprocess completed with exit 0 and 11 passing tests.
+The launcher was edited while the shell was still consuming its source. Subsequent
+suites did not run in this invocation. Observed launcher diagnostic:
+docs/extension/execution-plan/execution/evidence/LF-003/reproduce.sh: line 74: unexpected EOF while looking for matching `"'
+A fresh invocation of the finalized, syntax-checked launcher produced prototype.log,
+native-contracts.log, native-cli.log, and upstream-unittest.log.

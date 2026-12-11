@@ -1,0 +1,1652 @@
+diff --git a/lightflow/compiler.py b/lightflow/compiler.py
+index 872914b..074fa76 100644
+--- a/lightflow/compiler.py
++++ b/lightflow/compiler.py
+@@ -284,6 +284,14 @@ class CompilerMixin:
+         )
+       stage_names.add(stage.name)
+ 
++  def _has_stage_action(self, stage: schema.Stage) -> bool:
++    """Whether this compiler recognizes a primary action for the stage."""
++    return (
++        stage.HasField("python_action")
++        or stage.HasField("operator_action")
++        or stage.HasField("polling_policy")
++    )
++
+   def _validate_stage(
+       self,
+       stage: schema.Stage,
+@@ -326,11 +334,7 @@ class CompilerMixin:
+             f" '{action_id}'. Defined actions:"
+             f" {list(self._action_imports.keys())}"
+         )
+-    if (
+-        not stage.HasField("python_action")
+-        and not stage.HasField("operator_action")
+-        and not stage.HasField("polling_policy")
+-    ):
++    if not self._has_stage_action(stage):
+       raise EngineError(
+           f"Stage '{stage.name}' has no defined action (specify"
+           " python_action, operator_action, or polling_policy)."
+diff --git a/pyproject.toml b/pyproject.toml
+index dcb5862..59abc1e 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -50,7 +50,12 @@ dev = [
+ lightflow = "lightflow.runner:run_cli"
+ 
+ [tool.setuptools]
+-packages = ["lightflow"]
++packages = [
++    "lightflow",
++    "lightflow.extensions",
++    "lightflow.extensions.contracts",
++    "lightflow.extensions.schemas",
++]
+ 
+ [tool.setuptools.package-data]
+ lightflow = ["visualizer.html"]
+diff --git a/lightflow/extensions/__init__.py b/lightflow/extensions/__init__.py
+new file mode 100644
+index 0000000..76f5737
+--- /dev/null
++++ b/lightflow/extensions/__init__.py
+@@ -0,0 +1 @@
++"""Versioned contracts and structural validation for Lightflow extensions."""
+diff --git a/lightflow/extensions/contracts/__init__.py b/lightflow/extensions/contracts/__init__.py
+new file mode 100644
+index 0000000..4ae8df0
+--- /dev/null
++++ b/lightflow/extensions/contracts/__init__.py
+@@ -0,0 +1,37 @@
++"""Public data contracts shared by extension components."""
++
++from ..errors import Diagnostic, ErrorCode
++from .definition import (
++    Binding, BindingSource, DefinitionHandle, Manifest, ManifestStage, Review,
++    WorkflowAction, WorkflowReference,
++)
++from .state import (
++    Checkpoint, CheckpointRecord, CheckpointResponse, DiagnosticEnvelope,
++    ExecutionContext, InvocationKey, InvocationPhase, InvocationRecord,
++    OutcomeKind, RunOutcome, RunState, WorkflowInstance,
++)
++
++__all__ = [
++    "Binding",
++    "BindingSource",
++    "Checkpoint",
++    "CheckpointRecord",
++    "CheckpointResponse",
++    "DefinitionHandle",
++    "Diagnostic",
++    "DiagnosticEnvelope",
++    "ErrorCode",
++    "ExecutionContext",
++    "InvocationKey",
++    "InvocationPhase",
++    "InvocationRecord",
++    "Manifest",
++    "ManifestStage",
++    "OutcomeKind",
++    "Review",
++    "RunOutcome",
++    "RunState",
++    "WorkflowAction",
++    "WorkflowInstance",
++    "WorkflowReference",
++]
+diff --git a/lightflow/extensions/contracts/definition.py b/lightflow/extensions/contracts/definition.py
+new file mode 100644
+index 0000000..78afd62
+--- /dev/null
++++ b/lightflow/extensions/contracts/definition.py
+@@ -0,0 +1,137 @@
++"""Definitions and references carried between extension components."""
++
++from __future__ import annotations
++
++from dataclasses import dataclass, field
++import json
++import re
++from typing import Any, Literal, Mapping
++
++from ..errors import ContractError, pointer
++
++_LOGICAL_ID = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}")
++_DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
++# Permit pinned release, prerelease and build identifiers. Ranges and paths
++# contain syntax outside this grammar.
++_EXACT_VERSION = re.compile(
++    r"[0-9]+(?:\.[0-9]+)*(?:-[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*)?"
++    r"(?:\+[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*)?"
++)
++
++
++def exact_version(value: object, path: str) -> str:
++  if not isinstance(value, str) or len(value) > 128 or not _EXACT_VERSION.fullmatch(value):
++    raise ContractError(path, "Expected an exact version.")
++  return value
++
++
++def logical_id(value: object, path: str) -> str:
++  if not isinstance(value, str) or not _LOGICAL_ID.fullmatch(value):
++    raise ContractError(path, "Expected a logical identifier of at most 64 ASCII characters.")
++  return value
++
++
++@dataclass(frozen=True)
++class WorkflowReference:
++  id: str
++  version: str
++
++
++BindingSource = Literal["literal", "input", "stage_output", "child_output"]
++
++
++@dataclass(frozen=True)
++class Binding:
++  source: BindingSource
++  key: str | None = None
++  stage: str | None = None
++  value: Any = None
++
++
++@dataclass(frozen=True)
++class WorkflowAction:
++  workflow: WorkflowReference | None
++  workflow_ref: Binding | None
++  input_mapping: Mapping[str, Binding]
++  output_mapping: Mapping[str, Binding]
++
++
++@dataclass(frozen=True)
++class Review:
++  role: Literal["human", "agent"]
++  scope: str | None = None
++
++
++@dataclass(frozen=True)
++class ManifestStage:
++  name: str
++  run_after: tuple[str, ...]
++  workflow_action: WorkflowAction | None = None
++  review: Review | None = None
++
++
++@dataclass(frozen=True)
++class Manifest:
++  """A validated extension definition with the original data and DAG order."""
++
++  name: str
++  stages: tuple[ManifestStage, ...]
++  execution_order: tuple[str, ...]
++  output_mapping: Mapping[str, Binding]
++  _document: str = field(repr=False)
++  extension_version: Literal[1] = field(default=1, init=False)
++
++  def to_dict(self) -> dict:
++    """Return an independent copy for freezing or upstream adaptation."""
++    return json.loads(self._document)
++
++  @property
++  def input_schema(self) -> dict | None:
++    return self.to_dict().get("input_schema")
++
++  @property
++  def output_schema(self) -> dict | None:
++    return self.to_dict().get("output_schema")
++
++
++@dataclass(frozen=True)
++class DefinitionHandle:
++  """Content identity. Approval and trusted storage lookup are separate."""
++
++  definition_id: str
++  definition_digest: str
++  manifest_digest: str
++  registry_digest: str
++  policy_digest: str
++  compiler_version: str
++  source_plan_digest: str | None = None
++  handle_version: Literal[1] = field(default=1, init=False)
++
++  @classmethod
++  def from_dict(cls, data: object, *, path: str = "") -> DefinitionHandle:
++    required = (
++        "handle_version", "definition_id", "definition_digest", "manifest_digest",
++        "registry_digest", "policy_digest", "compiler_version",
++    )
++    if not isinstance(data, dict):
++      raise ContractError(path, "Expected a definition handle object.")
++    for key in data:
++      if key not in (*required, "source_plan_digest"):
++        raise ContractError(pointer(path, key), "Unknown definition handle field.")
++    for key in required:
++      if key not in data:
++        raise ContractError(pointer(path, key), "Required field is missing.")
++    if type(data["handle_version"]) is not int or data["handle_version"] != 1:
++      raise ContractError(pointer(path, "handle_version"), "Expected handle version 1.")
++    logical_id(data["definition_id"], pointer(path, "definition_id"))
++    exact_version(data["compiler_version"], pointer(path, "compiler_version"))
++    for name in (*required[2:6], "source_plan_digest"):
++      if name in data:
++        digest = data[name]
++        if not isinstance(digest, str) or not _DIGEST.fullmatch(digest):
++          raise ContractError(pointer(path, name), "Expected a sha256: content digest.")
++    return cls(**{key: value for key, value in data.items() if key != "handle_version"})
++
++  def to_dict(self) -> dict:
++    result = vars(self) | {"handle_version": self.handle_version}
++    return {key: value for key, value in result.items() if value is not None}
+diff --git a/lightflow/extensions/contracts/plan.py b/lightflow/extensions/contracts/plan.py
+new file mode 100644
+index 0000000..deae823
+--- /dev/null
++++ b/lightflow/extensions/contracts/plan.py
+@@ -0,0 +1,37 @@
++"""WorkflowPlan IR v1 wire contract shared with the planning layer.
++
++This module declares the shape. Plan parsing, normalization and semantic
++validation are performed by the planning layer.
++"""
++
++from typing import Any, Literal, TypedDict
++
++
++LiteralBinding = TypedDict("LiteralBinding", {"from": Literal["literal"], "value": Any})
++InputBinding = TypedDict("InputBinding", {"from": Literal["input"], "key": str})
++StageOutputBinding = TypedDict(
++    "StageOutputBinding", {"from": Literal["stage_output"], "stage": str, "key": str}
++)
++PlanBinding = LiteralBinding | InputBinding | StageOutputBinding
++
++
++class CapabilityReference(TypedDict):
++  id: str
++  version: str
++
++
++class PlanTask(TypedDict):
++  id: str
++  capability: CapabilityReference
++  depends_on: list[str]
++  inputs: dict[str, PlanBinding]
++
++
++class WorkflowPlanV1(TypedDict):
++  schema_version: Literal[1]
++  plan_id: str
++  goal: str
++  input_schema: dict[str, Any]
++  tasks: list[PlanTask]
++  output_schema: dict[str, Any]
++  outputs: dict[str, PlanBinding]
+diff --git a/lightflow/extensions/contracts/state.py b/lightflow/extensions/contracts/state.py
+new file mode 100644
+index 0000000..2cb7a3c
+--- /dev/null
++++ b/lightflow/extensions/contracts/state.py
+@@ -0,0 +1,175 @@
++"""Shared runtime, persistence and diagnostic records."""
++
++from dataclasses import dataclass
++from enum import Enum
++from typing import Any, Literal, Mapping
++
++from ..errors import Diagnostic
++
++
++class RunState(str, Enum):
++  PREPARED = "PREPARED"
++  RUNNING = "RUNNING"
++  WAITING_GATE = "WAITING_GATE"
++  WAITING_CHILD = "WAITING_CHILD"
++  COMPLETED = "COMPLETED"
++  FAILED = "FAILED"
++  ABORTED = "ABORTED"
++  NEEDS_RECONCILIATION = "NEEDS_RECONCILIATION"
++
++
++class InvocationPhase(str, Enum):
++  PREPARED = "PREPARED"
++  WAITING = "WAITING"
++  RESULT_READY = "RESULT_READY"
++  PARENT_COMMITTED = "PARENT_COMMITTED"
++
++
++class OutcomeKind(str, Enum):
++  COMPLETED = "COMPLETED"
++  WAITING = "WAITING"
++  FAILED = "FAILED"
++  ABORTED = "ABORTED"
++  NEEDS_RECONCILIATION = "NEEDS_RECONCILIATION"
++
++
++@dataclass(frozen=True)
++class ExecutionContext:
++  """Control-plane context for a request. An empty scope grants no permission."""
++
++  actor: str | None = None
++  permissions: frozenset[str] = frozenset()
++  root_id: str | None = None
++  instance_id: str | None = None
++  stage_id: str | None = None
++  protected: bool = True
++
++
++@dataclass(frozen=True)
++class Checkpoint:
++  checkpoint_id: str
++  root_instance_id: str
++  instance_id: str
++  stage_id: str
++  path: tuple[str, ...]
++  revision: int
++  kind: Literal["agent", "human", "poll"]
++  definition_digest: str
++  instructions: str
++  payload_schema: Mapping[str, Any]
++  required_scope: str | None
++  allowed_resolutions: tuple[str, ...]
++
++
++@dataclass(frozen=True)
++class CheckpointResponse:
++  root_id: str
++  checkpoint_id: str
++  expected_revision: int
++  resolution: str
++  payload: Mapping[str, Any]
++  response_id: str
++  approval_ref: str | None = None
++
++
++@dataclass(frozen=True)
++class InvocationKey:
++  parent_id: str
++  stage_id: str
++  generation: int
++
++
++@dataclass(frozen=True)
++class WorkflowInstance:
++  instance_id: str
++  root_id: str
++  definition_digest: str
++  input_digest: str
++  passport_locator: str
++  state: RunState
++  state_revision: int
++  created_at: str
++  parent_invocation: InvocationKey | None = None
++
++
++@dataclass(frozen=True)
++class InvocationRecord:
++  key: InvocationKey
++  child_id: str
++  definition_digest: str
++  input_digest: str
++  permissions: frozenset[str]
++  phase: InvocationPhase
++  result_digest: str | None = None
++  error_ref: str | None = None
++
++
++@dataclass(frozen=True)
++class CheckpointRecord:
++  checkpoint: Checkpoint
++  status: Literal["OPEN", "CONSUMED", "CANCELLED"]
++  consumed_response_id: str | None = None
++
++
++@dataclass(frozen=True)
++class RunOutcome:
++  kind: OutcomeKind
++  instance_id: str
++  state_revision: int
++  native_state_ref: str | None = None
++  diagnostics: tuple[Diagnostic, ...] = ()
++  outputs: Mapping[str, Any] | None = None
++  checkpoint: Checkpoint | None = None
++  error: Diagnostic | None = None
++  reason: str | None = None
++
++  def __post_init__(self):
++    if not isinstance(self.kind, OutcomeKind):
++      raise ValueError("Expected a RunOutcome kind.")
++    fields_for_kind = {
++        OutcomeKind.COMPLETED: "outputs",
++        OutcomeKind.WAITING: "checkpoint",
++        OutcomeKind.FAILED: "error",
++        OutcomeKind.ABORTED: "reason",
++        OutcomeKind.NEEDS_RECONCILIATION: "error",
++    }
++    present = {
++        name for name in ("outputs", "checkpoint", "error", "reason")
++        if getattr(self, name) is not None
++    }
++    expected = fields_for_kind[self.kind]
++    if present != {expected}:
++      raise ValueError(f"{self.kind.value} requires exactly {expected}.")
++
++
++@dataclass(frozen=True)
++class DiagnosticEnvelope:
++  operation: str
++  status: str
++  root_id: str | None = None
++  active_path: tuple[str, ...] = ()
++  revision: int | None = None
++  checkpoint: Checkpoint | None = None
++  next_operation: str | None = None
++  diagnostics: tuple[Diagnostic, ...] = ()
++
++  def to_dict(self) -> dict:
++    result = {
++        "schema_version": 1,
++        "operation": self.operation,
++        "status": self.status,
++        "active_path": list(self.active_path),
++        "diagnostics": [item.to_dict() for item in self.diagnostics],
++    }
++    for name in ("root_id", "revision", "next_operation"):
++      value = getattr(self, name)
++      if value is not None:
++        result[name] = value
++    if self.checkpoint is not None:
++      result["checkpoint"] = {
++          "id": self.checkpoint.checkpoint_id,
++          "kind": self.checkpoint.kind,
++          "instance_id": self.checkpoint.instance_id,
++          "stage_id": self.checkpoint.stage_id,
++      }
++    return result
+diff --git a/lightflow/extensions/errors.py b/lightflow/extensions/errors.py
+new file mode 100644
+index 0000000..83bbde6
+--- /dev/null
++++ b/lightflow/extensions/errors.py
+@@ -0,0 +1,63 @@
++"""Stable, JSON-ready diagnostics for extension API boundaries."""
++
++from dataclasses import asdict, dataclass
++from enum import Enum
++
++
++class ErrorCode(str, Enum):
++  SCHEMA_INVALID = "LF_SCHEMA_INVALID"
++  GRAPH_CYCLE = "LF_GRAPH_CYCLE"
++  CAPABILITY_UNKNOWN = "LF_CAPABILITY_UNKNOWN"
++  BINDING_INVALID = "LF_BINDING_INVALID"
++  PERMISSION_DENIED = "LF_PERMISSION_DENIED"
++  APPROVAL_REQUIRED = "LF_APPROVAL_REQUIRED"
++  CHECKPOINT_STALE = "LF_CHECKPOINT_STALE"
++  DIGEST_MISMATCH = "LF_DIGEST_MISMATCH"
++  RESOURCE_LIMIT = "LF_RESOURCE_LIMIT"
++  CHILD_FAILED = "LF_CHILD_FAILED"
++  OUTPUT_INVALID = "LF_OUTPUT_INVALID"
++  STATE_CONFLICT = "LF_STATE_CONFLICT"
++  EFFECT_UNKNOWN = "LF_EFFECT_UNKNOWN"
++  COMPILE_FAILED = "LF_COMPILE_FAILED"
++  STATE_CORRUPT = "LF_STATE_CORRUPT"
++
++
++def pointer(base: str, *tokens: str | int) -> str:
++  """Append RFC 6901 tokens to a JSON Pointer."""
++  return base + "".join(
++      "/" + str(token).replace("~", "~0").replace("/", "~1")
++      for token in tokens
++  )
++
++
++@dataclass(frozen=True)
++class Diagnostic:
++  code: ErrorCode
++  message: str
++  severity: str = "error"
++  retriable: bool = False
++  root_id: str | None = None
++  instance_id: str | None = None
++  stage_id: str | None = None
++  task_id: str | None = None
++  json_pointer: str | None = None
++  cause_ref: str | None = None
++  next_operation: str | None = None
++
++  def to_dict(self) -> dict:
++    result = {key: value for key, value in asdict(self).items() if value is not None}
++    result["code"] = self.code.value
++    return result
++
++
++class ContractError(ValueError):
++  """A structural failure with a diagnostic safe to return to the caller."""
++
++  def __init__(
++      self,
++      path: str,
++      message: str,
++      code: ErrorCode = ErrorCode.SCHEMA_INVALID,
++  ):
++    self.diagnostic = Diagnostic(code, message, json_pointer=path)
++    super().__init__(f"{code.value} at {path or '/'}: {message}")
+diff --git a/lightflow/extensions/manifest.py b/lightflow/extensions/manifest.py
+new file mode 100644
+index 0000000..03fbe83
+--- /dev/null
++++ b/lightflow/extensions/manifest.py
+@@ -0,0 +1,369 @@
++"""Pure Manifest parsing with an explicit version boundary."""
++
++from __future__ import annotations
++
++from dataclasses import fields
++from graphlib import CycleError
++import json
++import math
++import os
++import re
++from types import MappingProxyType
++from typing import Any
++
++from lightflow import schema as native
++from lightflow.engine import EngineError, LightflowEngine
++
++from .contracts import (
++    Binding, Manifest, ManifestStage, Review, WorkflowAction, WorkflowReference,
++)
++from .contracts.definition import exact_version, logical_id
++from .errors import ContractError, ErrorCode, pointer
++from .schemas import MAX_DOCUMENT_BYTES, parse_document, validate_schema
++from .schemas.document import document_text
++from .schemas.restricted import MAX_SCHEMA_BYTES
++
++MAX_STAGES = 100
++MAX_DEPENDENCY_EDGES = 500
++_ROOT_EXTENSIONS = {"extension_version", "input_schema", "output_schema", "output_mapping"}
++_STAGE_EXTENSIONS = {"workflow_action", "x_review"}
++_BINDING_FIELDS = {
++    "literal": {"value"},
++    "input": {"key"},
++    "stage_output": {"stage", "key"},
++    "child_output": {"key"},
++}
++_FORMATS = {
++    ".json": "json", ".yaml": "yaml", ".yml": "yaml",
++    ".textproto": "textproto", ".txtpb": "textproto", ".pbtxt": "textproto",
++}
++
++
++def _object(
++    value: Any,
++    path: str,
++    allowed: set[str] | None = None,
++    *,
++    required: set[str] | None = None,
++    code: ErrorCode = ErrorCode.SCHEMA_INVALID,
++) -> dict:
++  if not isinstance(value, dict):
++    raise ContractError(path, "Expected an object.", code)
++  for key in value:
++    if allowed is not None and key not in allowed:
++      raise ContractError(pointer(path, key), "Unknown field.", code)
++  for key in sorted(required or ()):
++    if key not in value:
++      raise ContractError(pointer(path, key), "Required field is missing.", code)
++  return value
++
++
++def _native_fields(model: type) -> set[str]:
++  return {field.name for field in fields(model)}
++
++
++def _field_key(value: Any, path: str) -> str:
++  if not isinstance(value, str) or not value.strip() or re.search(r"[.\[\]]", value):
++    raise ContractError(path, "Expected one field key without traversal.", ErrorCode.BINDING_INVALID)
++  return value
++
++
++def _binding(raw: Any, path: str, sources: set[str]) -> Binding:
++  data = _object(raw, path, code=ErrorCode.BINDING_INVALID)
++  source = data.get("from")
++  if not isinstance(source, str) or source not in sources:
++    raise ContractError(
++        pointer(path, "from"), "Binding source is unavailable in this mapping.",
++        ErrorCode.BINDING_INVALID,
++    )
++  keys = _BINDING_FIELDS[source] | {"from"}
++  _object(data, path, keys, required=keys, code=ErrorCode.BINDING_INVALID)
++  if source == "literal":
++    return Binding(source, value=data["value"])
++  key = _field_key(data["key"], pointer(path, "key"))
++  stage = data.get("stage")
++  if source == "stage_output" and (not isinstance(stage, str) or not stage.isidentifier()):
++    raise ContractError(pointer(path, "stage"), "Expected a stage identifier.",
++                        ErrorCode.BINDING_INVALID)
++  return Binding(source, key=key, stage=stage)
++
++
++def _mapping(raw: Any, path: str, sources: set[str]) -> MappingProxyType:
++  result = {}
++  for key, value in _object(raw, path, code=ErrorCode.BINDING_INVALID).items():
++    position = pointer(path, key)
++    _field_key(key, position)
++    result[key] = _binding(value, position, sources)
++  return MappingProxyType(result)
++
++
++def _workflow_action(raw: Any, path: str) -> WorkflowAction:
++  data = _object(raw, path, {"workflow", "workflow_ref", "input_mapping", "output_mapping"})
++  if ("workflow" in data) == ("workflow_ref" in data):
++    raise ContractError(path, "Specify exactly one of workflow and workflow_ref.")
++  reference = None
++  dynamic = None
++  if "workflow" in data:
++    position = pointer(path, "workflow")
++    ref = _object(data["workflow"], position, {"id", "version"}, required={"id", "version"})
++    reference = WorkflowReference(
++        logical_id(ref["id"], pointer(position, "id")),
++        exact_version(ref["version"], pointer(position, "version")),
++    )
++  else:
++    dynamic = _binding(data["workflow_ref"], pointer(path, "workflow_ref"), {"stage_output"})
++  return WorkflowAction(
++      workflow=reference,
++      workflow_ref=dynamic,
++      input_mapping=_mapping(data.get("input_mapping", {}), pointer(path, "input_mapping"),
++                             {"literal", "input", "stage_output"}),
++      output_mapping=_mapping(data.get("output_mapping", {}), pointer(path, "output_mapping"),
++                              {"child_output"}),
++  )
++
++
++def _review(raw: Any, path: str) -> Review:
++  data = _object(raw, path, {"role", "scope"}, required={"role"})
++  role = data["role"]
++  if role not in ("agent", "human"):
++    raise ContractError(pointer(path, "role"), "Expected agent or human.")
++  scope = data.get("scope")
++  if "scope" in data and (not isinstance(scope, str) or not scope.strip()):
++    raise ContractError(pointer(path, "scope"), "Expected a non-empty scope.")
++  return Review(role, scope)
++
++
++def _python_action(value: Any, path: str) -> None:
++  if isinstance(value, str):
++    if not value.strip():
++      raise ContractError(path, "Expected a non-empty action identifier.")
++    return
++  action = _object(value, path, _native_fields(native.PythonAction), required={"action_id"})
++  if not isinstance(action["action_id"], str) or not action["action_id"].strip():
++    raise ContractError(pointer(path, "action_id"), "Expected a non-empty action identifier.")
++  if "static_kwargs" in action:
++    _object(action["static_kwargs"], pointer(path, "static_kwargs"))
++
++
++def _gate(value: Any, path: str) -> None:
++  data = _object(value, path, _native_fields(native.OperatorAction))
++  if data.get("json_schema", "") == "":
++    return
++  position = pointer(path, "json_schema")
++  contract = data["json_schema"]
++  if isinstance(contract, str):
++    contract = parse_document(contract, "json", path=position, max_bytes=MAX_SCHEMA_BYTES)
++  validate_schema(contract, path=position)
++
++
++def _dependencies(stage: dict, path: str) -> tuple[str, ...]:
++  value = stage.get("run_after", [])
++  if isinstance(value, str):
++    return (value,)
++  if not isinstance(value, list):
++    raise ContractError(path, "Expected an array of stage identifiers or one identifier.")
++  for index, parent in enumerate(value):
++    if not isinstance(parent, str):
++      raise ContractError(pointer(path, index), "Expected a stage identifier.")
++  return tuple(value)
++
++
++def _stage(raw: Any, path: str) -> ManifestStage:
++  data = _object(raw, path, _native_fields(native.Stage) | _STAGE_EXTENSIONS, required={"name"})
++  name = data["name"]
++  if not isinstance(name, str) or not name:
++    raise ContractError(pointer(path, "name"), "Expected a non-empty stage name.")
++  action_fields = ("python_action", "operator_action", "workflow_action")
++  if sum(key in data for key in action_fields) > 1:
++    conflict = next(key for key in reversed(action_fields) if key in data)
++    raise ContractError(pointer(path, conflict), "Stage action types are mutually exclusive.")
++  if "python_action" in data:
++    _python_action(data["python_action"], pointer(path, "python_action"))
++  if "operator_action" in data:
++    _gate(data["operator_action"], pointer(path, "operator_action"))
++  if "rollback_action" in data:
++    _python_action(data["rollback_action"], pointer(path, "rollback_action"))
++  if "retry_policy" in data:
++    position = pointer(path, "retry_policy")
++    retry = _object(data["retry_policy"], position, _native_fields(native.RetryPolicy))
++    multiplier = retry.get("backoff_multiplier")
++    if multiplier is not None:
++      try:
++        finite = math.isfinite(float(multiplier))
++      except (ValueError, TypeError, OverflowError):
++        finite = False
++      if not finite:
++        raise ContractError(pointer(position, "backoff_multiplier"), "Expected a finite number.")
++  if "polling_policy" in data:
++    position = pointer(path, "polling_policy")
++    poll = _object(data["polling_policy"], position, _native_fields(native.PollingPolicy))
++    if "poll_tick_action" in poll:
++      _python_action(poll["poll_tick_action"], pointer(position, "poll_tick_action"))
++    if "operator_action" in data or "workflow_action" in data:
++      raise ContractError(position, "Polling requires its own Python execution action.")
++  if "metadata" in data:
++    _object(data["metadata"], pointer(path, "metadata"))
++
++  action = None
++  review = None
++  if "workflow_action" in data:
++    action = _workflow_action(data["workflow_action"], pointer(path, "workflow_action"))
++  if "x_review" in data:
++    if "operator_action" not in data:
++      raise ContractError(pointer(path, "x_review"), "Review metadata requires operator_action.")
++    review = _review(data["x_review"], pointer(path, "x_review"))
++  return ManifestStage(name, _dependencies(data, pointer(path, "run_after")), action, review)
++
++
++def _check_actions(raw: Any) -> None:
++  if isinstance(raw, dict):
++    for action_id, action in raw.items():
++      if not isinstance(action, str):
++        path = pointer("/actions", action_id)
++        _object(action, path, {"python_import"}, required={"python_import"})
++        if not isinstance(action["python_import"], str):
++          raise ContractError(pointer(path, "python_import"), "Expected an import string.")
++    return
++  if not isinstance(raw, list):
++    raise ContractError("/actions", "Expected an action array or registry object.")
++  for index, item in enumerate(raw):
++    path = pointer("/actions", index)
++    names = _native_fields(native.ActionDefinition)
++    action = _object(item, path, names, required=names)
++    for name in names:
++      if not isinstance(action[name], str):
++        raise ContractError(pointer(path, name), "Expected a string.")
++
++
++class _ManifestCompiler(LightflowEngine):
++  """Use the native compiler without returning an executable native projection."""
++
++  def __init__(self, workflow: native.Lightflow, stages: tuple[ManifestStage, ...]):
++    super().__init__(workflow, allowed_import_prefixes=())
++    self._workflow_actions = {stage.name for stage in stages if stage.workflow_action}
++
++  def _has_stage_action(self, stage: native.Stage) -> bool:
++    return stage.name in self._workflow_actions or super()._has_stage_action(stage)
++
++
++def _compile(data: dict, stages: tuple[ManifestStage, ...]) -> tuple[str, ...]:
++  base = {key: item for key, item in data.items() if key not in _ROOT_EXTENSIONS}
++  base["stages"] = []
++  for index, stage in enumerate(data["stages"]):
++    item = {key: value for key, value in stage.items() if key not in _STAGE_EXTENSIONS}
++    try:
++      base["stages"].append(native.Stage.from_dict(item))
++    except (ValueError, TypeError, AttributeError, OverflowError) as exc:
++      raise ContractError(pointer("/stages", index), "Invalid native stage fields.") from exc
++  try:
++    workflow = native.Lightflow.from_dict(base)
++    return tuple(_ManifestCompiler(workflow, stages).compile())
++  except EngineError as exc:
++    if isinstance(exc.__cause__, CycleError):
++      raise ContractError("/stages", "Workflow dependencies are cyclic.", ErrorCode.GRAPH_CYCLE) from exc
++    message = str(exc)
++    for index, stage in enumerate(stages):
++      if message.startswith(f"Stage '{stage.name}'"):
++        path = pointer("/stages", index)
++        if "depends on non-existent" in message:
++          path = pointer(path, "run_after")
++        elif "(run_if)" in message or ": run_if " in message:
++          path = pointer(path, "run_if")
++        raise ContractError(path, "Stage failed native structural validation.",
++                            ErrorCode.COMPILE_FAILED) from exc
++    raise ContractError("/stages", "Workflow failed native structural validation.",
++                        ErrorCode.COMPILE_FAILED) from exc
++  except (ValueError, TypeError, AttributeError, OverflowError) as exc:
++    raise ContractError("", "Invalid native manifest fields.") from exc
++
++
++def _check_binding_stages(
++    stages: tuple[ManifestStage, ...],
++    order: tuple[str, ...],
++    output_mapping: MappingProxyType,
++) -> None:
++  by_name = {stage.name: stage for stage in stages}
++  ancestors = {}
++  for name in order:
++    parents = by_name[name].run_after
++    ancestors[name] = set(parents)
++    for parent in parents:
++      ancestors[name].update(ancestors[parent])
++  for index, stage in enumerate(stages):
++    action = stage.workflow_action
++    if action is None:
++      continue
++    base = pointer("/stages", index, "workflow_action")
++    if action.workflow_ref is not None and action.workflow_ref.stage not in ancestors[stage.name]:
++      raise ContractError(pointer(base, "workflow_ref", "stage"),
++                          "Handle binding must reference a dependency ancestor.",
++                          ErrorCode.BINDING_INVALID)
++    for key, binding in action.input_mapping.items():
++      if binding.source == "stage_output" and binding.stage not in ancestors[stage.name]:
++        raise ContractError(pointer(base, "input_mapping", key, "stage"),
++                            "Input binding must reference a dependency ancestor.",
++                            ErrorCode.BINDING_INVALID)
++  for key, binding in output_mapping.items():
++    if binding.source == "stage_output" and binding.stage not in by_name:
++      raise ContractError(pointer("/output_mapping", key, "stage"),
++                          "Output binding must reference an existing stage.",
++                          ErrorCode.BINDING_INVALID)
++
++
++def _extension_manifest(data: dict) -> Manifest:
++  if type(data["extension_version"]) is not int or data["extension_version"] != 1:
++    raise ContractError("/extension_version", "Expected extension version 1.")
++  _object(data, "", _native_fields(native.Lightflow) | _ROOT_EXTENSIONS, required={"name", "stages"})
++  name = data["name"]
++  if not isinstance(name, str) or not name.strip():
++    raise ContractError("/name", "Expected a non-empty workflow name.")
++  raw_stages = data["stages"]
++  if not isinstance(raw_stages, list) or not raw_stages:
++    raise ContractError("/stages", "Expected a non-empty array of stages.")
++  if len(raw_stages) > MAX_STAGES:
++    raise ContractError("/stages", "Workflow exceeds the stage limit.", ErrorCode.RESOURCE_LIMIT)
++  stages = tuple(_stage(item, pointer("/stages", i)) for i, item in enumerate(raw_stages))
++  if sum(len(stage.run_after) for stage in stages) > MAX_DEPENDENCY_EDGES:
++    raise ContractError("/stages", "Workflow exceeds the dependency limit.", ErrorCode.RESOURCE_LIMIT)
++  _check_actions(data.get("actions", []))
++  for key in ("input_schema", "output_schema"):
++    if key in data:
++      validate_schema(data[key], path=pointer("", key))
++  output = _mapping(data.get("output_mapping", {}), "/output_mapping",
++                    {"literal", "input", "stage_output"})
++  order = _compile(data, stages)
++  _check_binding_stages(stages, order, output)
++  return Manifest(name, stages, order, output, json.dumps(data, sort_keys=True, allow_nan=False))
++
++
++def parse_manifest(content: str | bytes, fmt: str | None = None) -> Manifest | native.Lightflow:
++  """Parse without importing actions, simulating a run, or resolving a reference."""
++  text = document_text(content, MAX_DOCUMENT_BYTES, "")
++  if not text.strip():
++    return native.Lightflow()
++  fmt = fmt.lower().lstrip(".") if fmt else None
++  if fmt is None:
++    if text.lstrip().startswith("{"):
++      fmt = "json"
++    elif re.search(r"^\s*(?:stages|actions)\s*\{", text, re.MULTILINE):
++      fmt = "textproto"
++    else:
++      fmt = "yaml"
++  if fmt in ("textproto", "txtpb", "pbtxt"):
++    return native.parse_lightflow_text(text, fmt)
++  data = parse_document(text, fmt)
++  if data is None:
++    return native.Lightflow()
++  data = _object(data, "")
++  if "extension_version" in data:
++    return _extension_manifest(data)
++  _object(data, "", _native_fields(native.Lightflow))
++  return native.Lightflow.from_dict(data)
++
++
++def load_manifest(path: str | os.PathLike[str]) -> Manifest | native.Lightflow:
++  """Read a local file or native manifest directory with a bounded read."""
++  filename = native.resolve_lightflow_path(os.fspath(path))
++  fmt = _FORMATS.get(os.path.splitext(filename)[1].lower())
++  with open(filename, "rb") as source:
++    return parse_manifest(source.read(MAX_DOCUMENT_BYTES + 1), fmt)
+diff --git a/lightflow/extensions/schemas/__init__.py b/lightflow/extensions/schemas/__init__.py
+new file mode 100644
+index 0000000..43053e5
+--- /dev/null
++++ b/lightflow/extensions/schemas/__init__.py
+@@ -0,0 +1,6 @@
++"""Safe decoding and restricted JSON Schema validation."""
++
++from .document import MAX_DOCUMENT_BYTES, parse_document
++from .restricted import validate_schema, validate_value
++
++__all__ = ["MAX_DOCUMENT_BYTES", "parse_document", "validate_schema", "validate_value"]
+diff --git a/lightflow/extensions/schemas/document.py b/lightflow/extensions/schemas/document.py
+new file mode 100644
+index 0000000..d702158
+--- /dev/null
++++ b/lightflow/extensions/schemas/document.py
+@@ -0,0 +1,167 @@
++"""Size- and depth-limited decoding into JSON data types."""
++
++from __future__ import annotations
++
++import json
++import math
++from typing import Any
++
++try:
++  import yaml
++except ImportError:
++  yaml = None
++
++from ..errors import ContractError, ErrorCode, pointer
++
++MAX_DOCUMENT_BYTES = 1024 * 1024
++MAX_DOCUMENT_DEPTH = 64
++
++
++def document_text(content: str | bytes, max_bytes: int, path: str) -> str:
++  if len(content) > max_bytes:
++    raise ContractError(path, "Document exceeds the byte limit.", ErrorCode.RESOURCE_LIMIT)
++  try:
++    if isinstance(content, bytes):
++      return content.decode("utf-8")
++    size = len(content.encode("utf-8"))
++  except UnicodeError as exc:
++    raise ContractError(path, "Document must be valid UTF-8.") from exc
++  if size > max_bytes:
++    raise ContractError(path, "Document exceeds the byte limit.", ErrorCode.RESOURCE_LIMIT)
++  return content
++
++
++def _check_depth(depth: int, path: str) -> None:
++  if depth > MAX_DOCUMENT_DEPTH:
++    raise ContractError(path, "Document nesting exceeds the limit.", ErrorCode.RESOURCE_LIMIT)
++
++
++def _check_scalar(value: Any, path: str) -> None:
++  if type(value) is float and not math.isfinite(value):
++    raise ContractError(path, "Non-finite numbers are not allowed.")
++  if type(value) is str:
++    try:
++      value.encode("utf-8")
++    except UnicodeError as exc:
++      raise ContractError(path, "String must be valid Unicode.") from exc
++  elif type(value) not in (type(None), bool, int, float):
++    raise ContractError(path, "Expected a JSON scalar.")
++
++
++def _check_key(key: object, path: str) -> None:
++  if not isinstance(key, str):
++    raise ContractError(path, "Object keys must be strings.")
++  _check_scalar(key, path)
++
++
++class _ObjectPairs(list):
++  """Distinguish JSON objects from arrays until duplicates are checked."""
++
++
++def _json_tree(value: Any, path: str, depth: int = 0) -> Any:
++  _check_depth(depth, path)
++  if isinstance(value, _ObjectPairs):
++    pairs = value
++  elif type(value) is dict:
++    pairs = value.items()
++  elif type(value) is list:
++    return [_json_tree(item, pointer(path, i), depth + 1) for i, item in enumerate(value)]
++  else:
++    _check_scalar(value, path)
++    return value
++
++  result = {}
++  for key, item in pairs:
++    _check_key(key, path)
++    position = pointer(path, key)
++    if key in result:
++      raise ContractError(position, "Duplicate object key.")
++    result[key] = _json_tree(item, position, depth + 1)
++  return result
++
++
++def check_json_value(value: Any, path: str) -> None:
++  """Validate a Python value as an acyclic, depth-limited JSON value."""
++  _json_tree(value, path)
++
++
++if yaml is not None:
++  class _BoundedLoader(yaml.SafeLoader):
++    def __init__(self, text: str, path: str):
++      super().__init__(text)
++      self.path = path
++      self.depth = 0
++
++    def compose_node(self, parent, index):
++      if self.check_event(yaml.AliasEvent):
++        raise ContractError(self.path, "YAML aliases are not allowed.")
++      _check_depth(self.depth, self.path)
++      self.depth += 1
++      try:
++        return super().compose_node(parent, index)
++      finally:
++        self.depth -= 1
++
++
++_TAG_PREFIX = "tag:yaml.org,2002:"
++_SCALAR_TAGS = {_TAG_PREFIX + tag for tag in ("null", "bool", "int", "float", "str")}
++
++
++def _yaml_tree(loader, node, path: str) -> Any:
++  if node.tag == _TAG_PREFIX + "seq" and isinstance(node, yaml.SequenceNode):
++    return [_yaml_tree(loader, item, pointer(path, i)) for i, item in enumerate(node.value)]
++  if node.tag == _TAG_PREFIX + "map" and isinstance(node, yaml.MappingNode):
++    result = {}
++    for key_node, value_node in node.value:
++      if key_node.tag != _TAG_PREFIX + "str" or not isinstance(key_node, yaml.ScalarNode):
++        raise ContractError(path, "YAML mapping keys must be strings. Merge keys are disallowed.")
++      key = key_node.value
++      _check_key(key, path)
++      position = pointer(path, key)
++      if key in result:
++        raise ContractError(position, "Duplicate object key.")
++      result[key] = _yaml_tree(loader, value_node, position)
++    return result
++  if node.tag in _SCALAR_TAGS and isinstance(node, yaml.ScalarNode):
++    try:
++      value = loader.construct_object(node)
++    except (ValueError, OverflowError, KeyError) as exc:
++      raise ContractError(path, "Invalid YAML scalar.") from exc
++    _check_scalar(value, path)
++    return value
++  raise ContractError(path, "YAML tag or value type is outside the JSON data model.")
++
++
++def parse_document(
++    content: str | bytes,
++    fmt: str,
++    *,
++    path: str = "",
++    max_bytes: int = MAX_DOCUMENT_BYTES,
++) -> Any:
++  """Read a strict JSON or safe YAML document without resolving references."""
++  text = document_text(content, max_bytes, path)
++  if fmt == "json":
++    try:
++      value = json.loads(text, object_pairs_hook=_ObjectPairs, parse_constant=float)
++    except RecursionError as exc:
++      raise ContractError(path, "Document nesting exceeds the limit.", ErrorCode.RESOURCE_LIMIT) from exc
++    except (ValueError, OverflowError) as exc:
++      raise ContractError(path, "Malformed JSON document.") from exc
++    return _json_tree(value, path)
++  if fmt not in ("yaml", "yml"):
++    raise ContractError(path, "Expected JSON or YAML document format.")
++  if yaml is None:
++    raise ContractError(path, "PyYAML is required to parse extension YAML.")
++  loader = None
++  try:
++    loader = _BoundedLoader(text, path)
++    node = loader.get_single_node()
++    return None if node is None else _yaml_tree(loader, node, path)
++  except yaml.YAMLError as exc:
++    mark = getattr(exc, "problem_mark", None)
++    position = f" (line {mark.line + 1}, column {mark.column + 1})" if mark else ""
++    raise ContractError(path, f"Malformed YAML document{position}.") from exc
++  finally:
++    if loader is not None:
++      loader.dispose()
+diff --git a/lightflow/extensions/schemas/restricted.py b/lightflow/extensions/schemas/restricted.py
+new file mode 100644
+index 0000000..8c94bb7
+--- /dev/null
++++ b/lightflow/extensions/schemas/restricted.py
+@@ -0,0 +1,110 @@
++"""The G0-approved bounded subset of JSON Schema Draft 2020-12."""
++
++from __future__ import annotations
++
++import json
++from typing import Any
++
++from ..errors import ContractError, ErrorCode, pointer
++from .document import check_json_value
++
++MAX_SCHEMA_BYTES = 64 * 1024
++MAX_SCHEMA_DEPTH = 16
++MAX_ENUM_ITEMS = 128
++
++_TYPE_KEYWORDS = {
++    "object": {"properties", "required", "additionalProperties"},
++    "array": {"items", "minItems", "maxItems"},
++    "string": {"minLength", "maxLength"},
++    "boolean": set(),
++    "integer": {"minimum", "maximum"},
++    "number": {"minimum", "maximum"},
++    "null": set(),
++}
++
++
++def _schema_node(node: Any, path: str, depth: int) -> None:
++  if depth > MAX_SCHEMA_DEPTH:
++    raise ContractError(path, "Schema nesting exceeds the limit.", ErrorCode.RESOURCE_LIMIT)
++  if type(node) is not dict:
++    raise ContractError(path, "Expected a schema object.")
++  kind = node.get("type")
++  if not isinstance(kind, str) or kind not in _TYPE_KEYWORDS:
++    raise ContractError(pointer(path, "type"), "Expected one supported JSON type.")
++  if depth == 1 and kind != "object":
++    raise ContractError(pointer(path, "type"), "The contract root must be an object.")
++
++  allowed = {"type", "enum"} | _TYPE_KEYWORDS[kind]
++  for key in node:
++    if key not in allowed:
++      raise ContractError(pointer(path, key), "Unsupported schema keyword for this type.")
++
++  if "enum" in node:
++    values = node["enum"]
++    if not isinstance(values, list) or not values:
++      raise ContractError(pointer(path, "enum"), "Expected a non-empty array.")
++    if len(values) > MAX_ENUM_ITEMS:
++      raise ContractError(pointer(path, "enum"), "Enum exceeds the item limit.", ErrorCode.RESOURCE_LIMIT)
++  if "properties" in node:
++    properties = node["properties"]
++    if not isinstance(properties, dict):
++      raise ContractError(pointer(path, "properties"), "Expected an object of property schemas.")
++    for key, child in properties.items():
++      _schema_node(child, pointer(path, "properties", key), depth + 1)
++  if "items" in node:
++    _schema_node(node["items"], pointer(path, "items"), depth + 1)
++  if "additionalProperties" in node and type(node["additionalProperties"]) is not bool:
++    raise ContractError(pointer(path, "additionalProperties"), "Expected a boolean.")
++
++
++def _validator(path: str = ""):
++  try:
++    from jsonschema import Draft202012Validator
++  except ImportError as exc:
++    raise ContractError(path, "jsonschema is required for extension schemas.") from exc
++  return Draft202012Validator
++
++
++def validate_schema(schema: Any, *, path: str = "") -> None:
++  """Check dialect, limits and schema shape before processing any values."""
++  check_json_value(schema, path)
++  try:
++    contents = json.dumps(schema, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
++  except ValueError as exc:
++    raise ContractError(path, "Schema cannot be represented as bounded JSON.") from exc
++  if len(contents.encode("utf-8")) > MAX_SCHEMA_BYTES:
++    raise ContractError(path, "Schema exceeds the byte limit.", ErrorCode.RESOURCE_LIMIT)
++  _schema_node(schema, path, 1)
++  # Meta-schema resources are built into jsonschema. The allowlist above
++  # excludes references, identifiers and dialect overrides in user input.
++  validator = _validator(path)
++  from jsonschema.exceptions import SchemaError
++  try:
++    validator.check_schema(schema)
++  except SchemaError as exc:
++    raise ContractError(
++        pointer(path, *exc.path), "Invalid value for schema keyword."
++    ) from exc
++
++
++def validate_value(
++    value: Any,
++    schema: dict,
++    *,
++    path: str = "",
++    code: ErrorCode = ErrorCode.SCHEMA_INVALID,
++) -> None:
++  """Validate input/output data with no coercion and no value in diagnostics."""
++  validate_schema(schema)
++  check_json_value(value, path)
++  error = next(_validator()(schema).iter_errors(value), None)
++  if error is None:
++    return
++  location = pointer(path, *error.absolute_path)
++  if error.validator == "required":
++    key = next(key for key in error.validator_value if key not in error.instance)
++    location = pointer(location, key)
++  elif error.validator == "additionalProperties":
++    key = next(key for key in error.instance if key not in error.schema.get("properties", {}))
++    location = pointer(location, key)
++  raise ContractError(location, f"Value violates the {error.validator} constraint.", code)
+diff --git a/tests/extensions/fixtures/manifest-v1-unknown.json b/tests/extensions/fixtures/manifest-v1-unknown.json
+new file mode 100644
+index 0000000..d6b756e
+--- /dev/null
++++ b/tests/extensions/fixtures/manifest-v1-unknown.json
+@@ -0,0 +1,13 @@
++{
++  "name": "project_design",
++  "extension_version": 1,
++  "stages": [
++    {
++      "name": "requirements",
++      "workflow_action": {
++        "workflow": {"id": "requirements_analysis", "version": "1.0.0"},
++        "input_mappings": {}
++      }
++    }
++  ]
++}
+diff --git a/tests/extensions/fixtures/manifest-v1.yaml b/tests/extensions/fixtures/manifest-v1.yaml
+new file mode 100644
+index 0000000..dd5e414
+--- /dev/null
++++ b/tests/extensions/fixtures/manifest-v1.yaml
+@@ -0,0 +1,40 @@
++name: project_design
++extension_version: 1
++strict_expressions: true
++actions:
++  collect: lf004_contract_sentinel.collect
++input_schema:
++  type: object
++  required: [project_id]
++  properties:
++    project_id: {type: string, minLength: 1}
++  additionalProperties: false
++output_schema:
++  type: object
++  required: [requirements_ref]
++  properties:
++    requirements_ref: {type: string}
++  additionalProperties: false
++output_mapping:
++  requirements_ref: {from: stage_output, stage: requirements, key: requirements_ref}
++stages:
++  - name: prepare
++    python_action: collect
++  - name: requirements
++    run_after: [prepare]
++    workflow_action:
++      workflow: {id: requirements_analysis, version: '1.0.0'}
++      input_mapping:
++        project_id: {from: input, key: project_id}
++      output_mapping:
++        requirements_ref: {from: child_output, key: requirements_ref}
++  - name: review
++    run_after: [requirements]
++    operator_action:
++      instructions: "'Review the requirements'"
++      json_schema: {type: object, additionalProperties: false}
++    x_review: {role: human, scope: review_requirements}
++  - name: execute
++    run_after: [prepare, review]
++    workflow_action:
++      workflow_ref: {from: stage_output, stage: prepare, key: definition_handle}
+diff --git a/tests/test_extension_contracts.py b/tests/test_extension_contracts.py
+new file mode 100644
+index 0000000..8e01361
+--- /dev/null
++++ b/tests/test_extension_contracts.py
+@@ -0,0 +1,369 @@
++import importlib.util
++import json
++from pathlib import Path
++import sys
++import tempfile
++import unittest
++from unittest import mock
++
++from lightflow import schema as native
++from lightflow.extensions.contracts import (
++    Checkpoint, DefinitionHandle, Diagnostic, DiagnosticEnvelope, ErrorCode,
++    ExecutionContext, Manifest, OutcomeKind, RunOutcome,
++)
++from lightflow.extensions.errors import ContractError
++from lightflow.extensions.contracts.plan import WorkflowPlanV1
++from lightflow.extensions.manifest import load_manifest, parse_manifest
++from lightflow.extensions.schemas import parse_document, validate_schema, validate_value
++
++FIXTURES = Path(__file__).parent / "extensions" / "fixtures"
++HAS_YAML = importlib.util.find_spec("yaml") is not None
++HAS_JSONSCHEMA = importlib.util.find_spec("jsonschema") is not None
++
++
++@unittest.skipUnless(HAS_YAML and HAS_JSONSCHEMA, "Manifest fixture needs PyYAML and jsonschema")
++class ManifestTest(unittest.TestCase):
++
++  def setUp(self):
++    self.path = FIXTURES / "manifest-v1.yaml"
++    self.raw = parse_document(self.path.read_bytes(), "yaml")
++
++  def assert_invalid(self, raw, path, code=ErrorCode.SCHEMA_INVALID):
++    with self.assertRaises(ContractError) as error:
++      parse_manifest(json.dumps(raw), "json")
++    self.assertEqual(error.exception.diagnostic.json_pointer, path)
++    self.assertEqual(error.exception.diagnostic.code, code)
++    return error.exception
++
++  def test_native_dispatch_matches_upstream_in_all_formats(self):
++    samples = (
++        ("yaml", "name: plain\nstages: [{name: review, operator_action: {}}]"),
++        ("json", '{"name": "plain","stages":[{"name":"review","operator_action":{}}]}'),
++        ("textproto", 'name: "plain" stages { name: "review" operator_action {} }'),
++    )
++    for fmt, content in samples:
++      with self.subTest(fmt=fmt):
++        result = parse_manifest(content, fmt)
++        self.assertIsInstance(result, native.Lightflow)
++        self.assertEqual(native.parse_lightflow_text(content, fmt), result)
++    root = Path(__file__).resolve().parents[1] / "examples"
++    for path in root.glob("**/lightflow.yaml"):
++      self.assertEqual(load_manifest(path), native.load_lightflow(str(path)), path)
++
++  def test_native_rejects_extension_fields_without_opt_in(self):
++    self.raw.pop("extension_version")
++    self.assert_invalid(self.raw, "/input_schema")
++    with self.assertRaises(ValueError):
++      native.load_lightflow(str(self.path))
++
++  def test_version_is_exactly_integer_one(self):
++    for version in (None, True, 1.0, "1", 0, 2, []):
++      with self.subTest(version=version):
++        self.raw["extension_version"] = version
++        self.assert_invalid(self.raw, "/extension_version")
++
++  def test_pure_parse_compiles_static_and_dynamic_nodes(self):
++    with tempfile.TemporaryDirectory() as tmp:
++      directory = Path(tmp)
++      marker = directory / "imported"
++      (directory / "lf004_contract_sentinel.py").write_text(
++          "from pathlib import Path\n"
++          f"Path({str(marker)!r}).touch()\n"
++          "def collect(): raise RuntimeError('must never be executed')\n",
++          encoding="utf-8",
++      )
++      with mock.patch.object(sys, "path", [tmp, *sys.path]):
++        self.assertIsNotNone(importlib.util.find_spec("lf004_contract_sentinel"))
++        manifest = load_manifest(self.path)
++        from_json = parse_manifest(json.dumps(self.raw), "json")
++        self.assertFalse(marker.exists())
++        self.assertNotIn("lf004_contract_sentinel", sys.modules)
++    self.assertIsInstance(manifest, Manifest)
++    self.assertEqual(manifest, from_json)
++    self.assertEqual(manifest.execution_order, ("prepare", "requirements", "review", "execute"))
++    self.assertEqual(manifest.stages[1].workflow_action.workflow.version, "1.0.0")
++    self.assertEqual(manifest.stages[1].workflow_action.input_mapping["project_id"].key, "project_id")
++    self.assertEqual(manifest.stages[2].review.scope, "review_requirements")
++    self.assertEqual(manifest.stages[3].workflow_action.workflow_ref.stage, "prepare")
++    self.assertEqual(dict(manifest.stages[3].workflow_action.input_mapping), {})
++    self.assertEqual(manifest.to_dict(), self.raw)
++    manifest.to_dict()["stages"].clear()
++    self.assertEqual(len(manifest.to_dict()["stages"]), 4)
++
++  def test_unknown_fields_have_precise_pointers(self):
++    with self.assertRaises(ContractError) as error:
++      load_manifest(FIXTURES / "manifest-v1-unknown.json")
++    self.assertEqual(error.exception.diagnostic.json_pointer,
++                     "/stages/0/workflow_action/input_mappings")
++    self.raw["stages"][0]["python_action"] = {"action_id": "collect", "a~/b": 1}
++    self.assert_invalid(self.raw, "/stages/0/python_action/a~0~1b")
++
++  def test_mixed_actions_and_review_without_gate_are_rejected(self):
++    self.raw["stages"][1]["operator_action"] = {}
++    self.assert_invalid(self.raw, "/stages/1/workflow_action")
++    self.raw["stages"][1].pop("operator_action")
++    self.raw["stages"][1]["x_review"] = {"role": "agent"}
++    self.assert_invalid(self.raw, "/stages/1/x_review")
++
++  def test_workflow_target_exclusivity_and_exact_versions(self):
++    action = self.raw["stages"][1]["workflow_action"]
++    workflow = action.pop("workflow")
++    self.assert_invalid(self.raw, "/stages/1/workflow_action")
++    action["workflow"] = workflow
++    action["workflow_ref"] = {"from": "stage_output", "stage": "prepare", "key": "handle"}
++    self.assert_invalid(self.raw, "/stages/1/workflow_action")
++    action.pop("workflow_ref")
++    for version in ("latest", "^1.0.0", "1.*", "https://example.invalid/a", "../x"):
++      with self.subTest(version=version):
++        workflow["version"] = version
++        self.assert_invalid(self.raw, "/stages/1/workflow_action/workflow/version")
++
++  def test_workflow_ref_has_only_upstream_stage_binding_shape(self):
++    action = self.raw["stages"][3]["workflow_action"]
++    path = "/stages/3/workflow_action/workflow_ref"
++    action["workflow_ref"] = "https://example.invalid/handle"
++    self.assert_invalid(self.raw, path, ErrorCode.BINDING_INVALID)
++    action["workflow_ref"] = {"from": "literal", "value": "def"}
++    self.assert_invalid(self.raw, path + "/from", ErrorCode.BINDING_INVALID)
++    action["workflow_ref"] = {"from": "stage_output", "stage": "execute", "key": "def"}
++    self.assert_invalid(self.raw, path + "/stage", ErrorCode.BINDING_INVALID)
++
++  def test_binding_sources_and_paths(self):
++    workflow = self.raw["stages"][1]["workflow_action"]
++    workflow["input_mapping"]["project_id"]["key"] = "nested.project_id"
++    self.assert_invalid(self.raw, "/stages/1/workflow_action/input_mapping/project_id/key",
++                        ErrorCode.BINDING_INVALID)
++    workflow["input_mapping"]["project_id"]["key"] = "project_id"
++    workflow["output_mapping"]["requirements_ref"] = {"from": "input", "key": "project_id"}
++    self.assert_invalid(self.raw, "/stages/1/workflow_action/output_mapping/requirements_ref/from",
++                        ErrorCode.BINDING_INVALID)
++
++  def test_upstream_compiler_enforces_dependencies_and_expressions(self):
++    self.raw["stages"][0]["run_after"] = ["missing"]
++    self.assert_invalid(self.raw, "/stages/0/run_after", ErrorCode.COMPILE_FAILED)
++    self.raw["stages"][0]["run_after"] = ["execute"]
++    self.assert_invalid(self.raw, "/stages", ErrorCode.GRAPH_CYCLE)
++    self.raw["stages"][0].pop("run_after")
++    self.raw["stages"][1]["run_if"] = "payload.outputs.execute.value == 1"
++    self.assert_invalid(self.raw, "/stages/1/run_if", ErrorCode.COMPILE_FAILED)
++
++  def test_manifest_graph_limits(self):
++    stages = self.raw["stages"]
++    self.raw["stages"] = [{"name": f"s{i}", "operator_action": {}} for i in range(101)]
++    self.assert_invalid(self.raw, "/stages", ErrorCode.RESOURCE_LIMIT)
++    self.raw["stages"] = stages + [
++        {"name": f"s{i}", "run_after": ["prepare"] * 100, "operator_action": {}}
++        for i in range(6)
++    ]
++    self.assert_invalid(self.raw, "/stages", ErrorCode.RESOURCE_LIMIT)
++
++  def test_number_coercion_cannot_hide_nonfinite_policy_values(self):
++    for value in ("NaN", "+Infinity", "1e999"):
++      with self.subTest(value=value):
++        self.raw["stages"][0]["retry_policy"] = {"backoff_multiplier": value}
++        self.assert_invalid(self.raw, "/stages/0/retry_policy/backoff_multiplier")
++
++
++class SafeDocumentTest(unittest.TestCase):
++
++  def test_lexical_and_nested_limits(self):
++    cases = (
++        ('{"items":[{"a":1,"a":2}]}', "json", "/items/0/a", ErrorCode.SCHEMA_INVALID),
++        ("items: [{a: 1, a: 2}]", "yaml", "/items/0/a", ErrorCode.SCHEMA_INVALID),
++        ("a: &self [*self]", "yaml", "", ErrorCode.SCHEMA_INVALID),
++        ("a: !!python/object:module.Class {}", "yaml", "/a", ErrorCode.SCHEMA_INVALID),
++        ("a: {<<: {x: 1}}", "yaml", "/a", ErrorCode.SCHEMA_INVALID),
++        ('{"a": 1e999}', "json", "/a", ErrorCode.SCHEMA_INVALID),
++        ('{"a": NaN}', "json", "/a", ErrorCode.SCHEMA_INVALID),
++        ("a: .inf", "yaml", "/a", ErrorCode.SCHEMA_INVALID),
++        (b"a: \x00", "yaml", "", ErrorCode.SCHEMA_INVALID),
++        ('{"a": "\\ud800"}', "json", "/a", ErrorCode.SCHEMA_INVALID),
++        ("a: yes\n---\nb: no", "yaml", "", ErrorCode.SCHEMA_INVALID),
++        ("[" * 70 + "0" + "]" * 70, "yaml", "", ErrorCode.RESOURCE_LIMIT),
++        ("[" * 70 + "0" + "]" * 70, "json", "/0" * 65, ErrorCode.RESOURCE_LIMIT),
++        (b"a" * (1024 * 1024 + 1), "yaml", "", ErrorCode.RESOURCE_LIMIT),
++        (b"\xff", "json", "", ErrorCode.SCHEMA_INVALID),
++    )
++    for content, fmt, path, code in cases:
++      with self.subTest(fmt=fmt, length=len(content), prefix=content[:20]):
++        if fmt == "yaml" and not HAS_YAML:
++          self.skipTest("YAML document checks need PyYAML")
++        with self.assertRaises(ContractError) as error:
++          parse_document(content, fmt)
++        self.assertEqual(error.exception.diagnostic.json_pointer, path)
++        self.assertEqual(error.exception.diagnostic.code, code)
++
++  @unittest.skipUnless(HAS_YAML, "YAML document checks need PyYAML")
++  def test_yaml_preserves_json_data_types(self):
++    self.assertEqual(parse_document("x: {a: true, b: null, c: '1.0'}", "yaml"),
++                     {"x": {"a": True, "b": None, "c": "1.0"}})
++    self.assertEqual(parse_manifest("# native comment"), native.Lightflow())
++
++  def test_unversioned_json_and_empty_file(self):
++    self.assertEqual(parse_manifest(""), native.Lightflow())
++    self.assertEqual(parse_manifest('{"name":"plain"}'), native.Lightflow(name="plain"))
++
++  def test_file_size_is_bounded(self):
++    with tempfile.NamedTemporaryFile(suffix=".json") as f:
++      f.truncate(1024 * 1024 + 1)
++      with self.assertRaises(ContractError) as error:
++        load_manifest(f.name)
++    self.assertEqual(error.exception.diagnostic.code, ErrorCode.RESOURCE_LIMIT)
++
++  def test_missing_extension_dependencies_fail_closed(self):
++    manifest = json.dumps({
++        "extension_version": 1,
++        "name": "x",
++        "stages": [{"name": "gate", "operator_action": {"instructions": "'Review'"}}],
++    })
++    with mock.patch.dict(sys.modules, {"jsonschema": None}), mock.patch(
++        "lightflow.extensions.schemas.document.yaml", None
++    ):
++      self.assertEqual(parse_manifest(manifest).execution_order, ("gate",))
++      with self.assertRaisesRegex(ContractError, "PyYAML is required"):
++        parse_manifest("extension_version: 1", "yaml")
++      with self.assertRaisesRegex(ContractError, "jsonschema is required"):
++        validate_schema({"type": "object"})
++
++
++@unittest.skipUnless(HAS_JSONSCHEMA, "Restricted schema checks need jsonschema")
++class RestrictedSchemaTest(unittest.TestCase):
++
++  def test_schema_subset_and_validation(self):
++    contract = {
++        "type": "object",
++        "properties": {
++            "names": {"type": "array", "minItems": 1, "maxItems": 2,
++                      "items": {"type": "string", "minLength": 1, "maxLength": 5,
++                                "enum": ["ok", "yes"]}},
++            "count": {"type": "integer", "minimum": 0, "maximum": 3},
++            "flag": {"type": "boolean"},
++            "ratio": {"type": "number"},
++            "empty": {"type": "null"},
++        },
++        "required": ["names", "count"],
++        "additionalProperties": False,
++    }
++    validate_schema(contract)
++    validate_value({"names": ["ok"], "count": 1.0, "flag": False,
++                    "ratio": 0.5, "empty": None}, contract)
++    for item, path in (
++        ({"names": ["ok"]}, "/count"),
++        ({"names": ["bad"], "count": 1}, "/names/0"),
++        ({"names": ["ok"], "count": True}, "/count"),
++        ({"names": [], "count": 1}, "/names"),
++        ({"names": ["ok"], "count": 4}, "/count"),
++        ({"names": ["ok"], "count": 1, "secret": 1}, "/secret"),
++    ):
++      with self.subTest(item=item):
++        with self.assertRaises(ContractError) as error:
++          validate_value(item, contract)
++        self.assertEqual(error.exception.diagnostic.json_pointer, path)
++
++  def test_references_and_unapproved_keywords_are_rejected(self):
++    for keyword in ("$ref", "$dynamicRef", "$id", "pattern", "allOf",
++                    "oneOf", "if", "format", "unevaluatedProperties"):
++      with self.subTest(keyword=keyword):
++        with self.assertRaises(ContractError) as error:
++          validate_schema({"type": "object", "properties": {
++              "item": {"type": "string", keyword: "https://example.invalid/schema"},
++          }}, path="/input_schema")
++        self.assertEqual(error.exception.diagnostic.json_pointer,
++                         f"/input_schema/properties/item/{keyword}")
++
++  def test_schema_limits_and_wrong_keyword_types(self):
++    deep = {"type": "string"}
++    for _ in range(16):
++      deep = {"type": "object", "properties": {"child": deep}}
++    for contract, code in (
++        (deep, ErrorCode.RESOURCE_LIMIT),
++        ({"type": "object", "enum": list(range(129))}, ErrorCode.RESOURCE_LIMIT),
++        ({"type": "object", "properties": {"a" * 65536: {"type": "string"}}},
++         ErrorCode.RESOURCE_LIMIT),
++        ({"type": ["object"]}, ErrorCode.SCHEMA_INVALID),
++        ({"type": "object", "additionalProperties": {}}, ErrorCode.SCHEMA_INVALID),
++        ({"type": "object", "properties": {"item": {"type": "string", "minLength": -1}}},
++         ErrorCode.SCHEMA_INVALID),
++        ({"type": "object", "required": ["a", "a"]}, ErrorCode.SCHEMA_INVALID),
++    ):
++      with self.subTest(code=code):
++        with self.assertRaises(ContractError) as error:
++          validate_schema(contract)
++        self.assertEqual(error.exception.diagnostic.code, code)
++
++  @unittest.skipUnless(HAS_YAML, "Manifest fixture needs PyYAML")
++  def test_gate_schema_is_checked_even_when_encoded_as_json_string(self):
++    path = FIXTURES / "manifest-v1.yaml"
++    raw = parse_document(path.read_bytes(), "yaml")
++    raw["stages"][2]["operator_action"]["json_schema"] = (
++        '{"type":"object","$ref":"https://example.invalid/schema"}'
++    )
++    with self.assertRaises(ContractError) as error:
++      parse_manifest(json.dumps(raw))
++    self.assertEqual(error.exception.diagnostic.json_pointer,
++                     "/stages/2/operator_action/json_schema/$ref")
++
++  def test_sensitive_values_are_excluded_from_diagnostics(self):
++    contract = {"type": "object", "properties": {"token": {"type": "integer"}}}
++    with self.assertRaises(ContractError) as error:
++      validate_value({"token": "example-sensitive-value"}, contract,
++                     path="/output", code=ErrorCode.OUTPUT_INVALID)
++    diagnostic = error.exception.diagnostic.to_dict()
++    self.assertEqual(diagnostic["code"], "LF_OUTPUT_INVALID")
++    self.assertEqual(diagnostic["json_pointer"], "/output/token")
++    self.assertNotIn("example-sensitive-value", json.dumps(diagnostic))
++
++
++class PublicContractsTest(unittest.TestCase):
++
++  def test_workflow_plan_v1_declares_public_fields(self):
++    self.assertEqual(WorkflowPlanV1.__required_keys__, {
++        "schema_version", "plan_id", "goal", "input_schema", "output_schema",
++        "tasks", "outputs",
++    })
++
++  def test_definition_handle_is_versioned_and_cannot_carry_a_locator(self):
++    digest = "sha256:" + "a" * 64
++    data = dict(handle_version=1, definition_id="reqs", definition_digest=digest,
++                manifest_digest=digest, registry_digest=digest,
++                policy_digest=digest, compiler_version="1.0.0")
++    handle = DefinitionHandle.from_dict(data)
++    self.assertEqual(handle.to_dict(), data)
++    for update, path in (({"uri": "https://example.invalid"}, "/uri"),
++                         ({"handle_version": True}, "/handle_version"),
++                         ({"definition_id": "../../a"}, "/definition_id"),
++                         ({"manifest_digest": "abcd"}, "/manifest_digest")):
++      with self.subTest(update=update):
++        with self.assertRaises(ContractError) as error:
++          DefinitionHandle.from_dict({**data, **update})
++        self.assertEqual(error.exception.diagnostic.json_pointer, path)
++
++  def test_outcomes_have_exclusive_payloads_and_diagnostics_are_serializable(self):
++    checkpoint = Checkpoint("cp", "root", "child", "review",
++                            ("root", "call", "child", "review"), 7, "human",
++                            "sha256:" + "a" * 64, "Review", {"type": "object"},
++                            "review", ("APPROVE", "REJECT"))
++    common = dict(instance_id="child", state_revision=7, native_state_ref="passport")
++    waiting = RunOutcome(OutcomeKind.WAITING, **common, checkpoint=checkpoint)
++    self.assertEqual(waiting.checkpoint, checkpoint)
++    complete = RunOutcome(OutcomeKind.COMPLETED, **common, outputs={})
++    self.assertEqual(complete.outputs, {})
++    diagnostic = Diagnostic(ErrorCode.EFFECT_UNKNOWN, "Needs reconciliation.",
++                            root_id="root", instance_id="child", stage_id="review")
++    for kind, fields in (
++        (OutcomeKind.WAITING, {"checkpoint": checkpoint, "outputs": {}}),
++        (OutcomeKind.FAILED, {"outputs": {"unsafe": 1}}),
++        (OutcomeKind.COMPLETED, {}),
++        (OutcomeKind.ABORTED, {"error": diagnostic}),
++        (OutcomeKind.NEEDS_RECONCILIATION, {}),
++    ):
++      with self.subTest(kind=kind), self.assertRaises(ValueError):
++        RunOutcome(kind, **common, **fields)
++    envelope = DiagnosticEnvelope("resume", "NEEDS_RECONCILIATION", root_id="root",
++                                  diagnostics=(diagnostic,))
++    self.assertEqual(json.loads(json.dumps(envelope.to_dict()))["diagnostics"][0], {
++        "code": "LF_EFFECT_UNKNOWN", "message": "Needs reconciliation.",
++        "severity": "error", "retriable": False, "root_id": "root",
++        "instance_id": "child", "stage_id": "review",
++    })
++    self.assertEqual(ExecutionContext().permissions, frozenset())

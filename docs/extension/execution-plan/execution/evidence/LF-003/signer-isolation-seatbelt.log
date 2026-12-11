@@ -1,0 +1,23 @@
+Source: stdout and exit status from the LF-003 isolation command on the local macOS host.
+Command: /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B docs/extension/execution-plan/execution/evidence/LF-003/prototype/check_signer_isolation.py
+$ /usr/bin/sandbox-exec -p '(version 1) (allow default)' /usr/bin/true
+exit_code=0
+$ /usr/bin/ssh-keygen -q -t ed25519 -N '' -f /private/tmp/lf003-isolation-xpjhka5m/restricted/fixture-key
+exit_code=0
+Seatbelt subprocess used the profile and Python worker defined in check_signer_isolation.py.
+denied rb fixture-key
+denied ab fixture-key
+denied rb fixture-trust
+denied ab fixture-trust
+denied rb fixture-state
+denied ab fixture-state
+exit_code=0
+$ /usr/bin/ssh-keygen -Y sign -f /private/tmp/lf003-isolation-xpjhka5m/restricted/fixture-key -n lightflow-lf003 /private/tmp/lf003-isolation-xpjhka5m/decision
+Signing file /private/tmp/lf003-isolation-xpjhka5m/decision
+Write signature to /private/tmp/lf003-isolation-xpjhka5m/decision.sig
+exit_code=0
+$ /usr/bin/ssh-keygen -Y verify -f /private/tmp/lf003-isolation-xpjhka5m/restricted/fixture-trust -I lf003-reviewer -n lightflow-lf003 -s /private/tmp/lf003-isolation-xpjhka5m/decision.sig
+Good "lightflow-lf003" signature for lf003-reviewer with ED25519 key SHA256:iUsVjvzYVcCEQiD1iQow9/Ep5lyAjjHc63TlJFHqVdw
+exit_code=0
+PASS: confined worker denied access, external signer and verifier succeeded
+process_exit_code=0

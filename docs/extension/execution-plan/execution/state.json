@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "plan_version": "V1.0",
+  "plan_sha256": "5992cf45f2a36c258f2e88d17a99b28b6fed4d0a5a0060bab73f300cde09702f",
+  "baseline_sha256": {
+    "Lightflow_Extension_Requirements_V1.0.md": "c0b979e4bc1917b4c12bffeee4a06459de9a7ad4e447bae98bcaf914092f53ec",
+    "Lightflow_Extension_Design_V1.0.md": "d128773de7a7cb82dfc46515332ab6025c6f33f0b82d578a0c8b88fc1b4053c7"
+  },
+  "revision": 21,
+  "authorization": {
+    "scope": "M1",
+    "source": "本会话维护者授权「根据@docs/extension/execution-plan/Execution_Orchestration.md 文档中M1计划,完成开发.」",
+    "baseline_use": "V1.0 需求设计基线已获 G0 批准"
+  },
+  "tasks": {
+    "LF-001": {
+      "status": "DONE",
+      "revision": 4,
+      "started_at": "2026-12-10T21:50:16+08:00",
+      "owner": "Codex",
+      "transitions": [
+        {
+          "status": "READY",
+          "revision": 1,
+          "at": "2026-12-10T21:50:16+08:00"
+        },
+        {
+          "status": "RUNNING",
+          "revision": 2,
+          "at": "2026-12-10T21:50:16+08:00"
+        },
+        {
+          "status": "READY_FOR_REVIEW",
+          "revision": 3,
+          "at": "2026-12-10T21:54:33+08:00"
+        },
+        {
+          "status": "DONE",
+          "revision": 4,
+          "at": "2026-12-10T21:57:01+08:00"
+        }
+      ],
+      "finished_at": "2026-12-10T21:54:33+08:00",
+      "upstream_commit": "53a757ac1bf677782c9392d403d1e7fffc07e8a8",
+      "tested_fork_commit": "6c27c5c5514d6f7157b65983608d3e4d95fe1bd7",
+      "commit": null,
+      "patch_ref": "evidence/LF-001/worktree-files.sha256",
+      "report_ref": "results/LF-001.md",
+      "review_ref": "reviews/LF-001.md",
+      "reviewed_at": "2026-12-10T21:57:01+08:00",
+      "approved_patch_sha256": "0bf8e983a5200bf2268ba80bd486b7fb10a8f6194c2bc2a2bc82f6f0812b32a2"
+    },
+    "LF-002": {
+      "status": "DONE",
+      "revision": 8,
+      "blockers": [],
+      "transitions": [
+        {
+          "status": "BLOCKED",
+          "revision": 3,
+          "at": "2026-12-10T21:54:33+08:00"
+        },
+        {
+          "status": "READY",
+          "revision": 5,
+          "at": "2026-12-10T21:57:01+08:00"
+        },
+        {
+          "status": "RUNNING",
+          "revision": 6,
+          "at": "2026-12-10T21:57:01+08:00"
+        },
+        {
+          "status": "READY_FOR_REVIEW",
+          "revision": 7,
+          "at": "2026-12-10T22:02:12+08:00"
+        },
+        {
+          "status": "DONE",
+          "revision": 8,
+          "at": "2026-12-10T22:06:55+08:00"
+        }
+      ],
+      "owner": "Codex",
+      "started_at": "2026-12-10T21:57:01+08:00",
+      "upstream_commit": "53a757ac1bf677782c9392d403d1e7fffc07e8a8",
+      "tested_fork_commit": "6c27c5c5514d6f7157b65983608d3e4d95fe1bd7",
+      "finished_at": "2026-12-10T22:02:12+08:00",
+      "commit": null,
+      "patch_ref": "evidence/LF-002/worktree-files.sha256",
+      "report_ref": "results/LF-002.md",
+      "review_ref": "reviews/LF-002.md",
+      "reviewed_at": "2026-12-10T22:06:55+08:00",
+      "approved_patch_sha256": "cd4697a2a2287b8594dc0f1047249828af9c10c4b615c97aba273e107007d73f"
+    },
+    "LF-003": {
+      "status": "DONE",
+      "revision": 13,
+      "blockers": [],
+      "transitions": [
+        {
+          "status": "BLOCKED",
+          "revision": 3,
+          "at": "2026-12-10T21:54:33+08:00"
+        },
+        {
+          "status": "READY",
+          "revision": 9,
+          "at": "2026-12-10T22:06:55+08:00"
+        },
+        {
+          "status": "RUNNING",
+          "revision": 10,
+          "at": "2026-12-10T22:06:55+08:00"
+        },
+        {
+          "status": "READY_FOR_REVIEW",
+          "revision": 11,
+          "at": "2026-12-10T22:18:17+08:00"
+        },
+        {
+          "status": "DONE",
+          "revision": 13,
+          "at": "2026-12-10T22:58:43+08:00"
+        }
+      ],
+      "owner": "Codex",
+      "started_at": "2026-12-10T22:06:55+08:00",
+      "upstream_commit": "53a757ac1bf677782c9392d403d1e7fffc07e8a8",
+      "tested_fork_commit": "6c27c5c5514d6f7157b65983608d3e4d95fe1bd7",
+      "finished_at": "2026-12-10T22:18:17+08:00",
+      "commit": null,
+      "patch_ref": "evidence/LF-003/worktree-files.sha256",
+      "patch_sha256": "effc745e54d454f041823321496b825ffb6560a44c72d364f363033c48832e48",
+      "report_ref": "results/LF-003.md",
+      "review_ref": "reviews/LF-003.md",
+      "reviewed_at": "2026-12-10T22:58:43+08:00",
+      "approved_patch_sha256": "effc745e54d454f041823321496b825ffb6560a44c72d364f363033c48832e48"
+    },
+    "LF-004": {
+      "status": "DONE",
+      "revision": 18,
+      "blockers": [],
+      "transitions": [
+        {
+          "status": "READY",
+          "revision": 15,
+          "at": "2026-12-10T23:04:14+08:00"
+        },
+        {
+          "status": "RUNNING",
+          "revision": 16,
+          "at": "2026-12-10T23:04:14+08:00"
+        },
+        {
+          "status": "READY_FOR_REVIEW",
+          "revision": 17,
+          "at": "2026-12-10T23:16:17+08:00"
+        },
+        {
+          "status": "DONE",
+          "revision": 18,
+          "at": "2026-12-10T23:25:19+08:00"
+        }
+      ],
+      "owner": "Codex",
+      "started_at": "2026-12-10T23:04:14+08:00",
+      "upstream_commit": "53a757ac1bf677782c9392d403d1e7fffc07e8a8",
+      "tested_fork_commit": "6c27c5c5514d6f7157b65983608d3e4d95fe1bd7",
+      "finished_at": "2026-12-10T23:16:17+08:00",
+      "commit": null,
+      "patch_ref": "evidence/LF-004/worktree-files.sha256",
+      "patch_sha256": "f13943f0ff31cb120b76f976fb97787040f63cf81039803edb2ed5940f6d4f0e",
+      "report_ref": "results/LF-004.md",
+      "review_ref": "reviews/LF-004.md",
+      "reviewed_at": "2026-12-10T23:25:19+08:00",
+      "approved_patch_sha256": "f13943f0ff31cb120b76f976fb97787040f63cf81039803edb2ed5940f6d4f0e"
+    },
+    "LF-005": {
+      "status": "READY_FOR_REVIEW",
+      "revision": 21,
+      "blockers": [],
+      "transitions": [
+        {
+          "status": "READY",
+          "revision": 19,
+          "at": "2026-12-10T23:26:21+08:00"
+        },
+        {
+          "status": "RUNNING",
+          "revision": 20,
+          "at": "2026-12-10T23:26:21+08:00"
+        },
+        {
+          "status": "READY_FOR_REVIEW",
+          "revision": 21,
+          "at": "2026-12-10T23:34:23+08:00"
+        }
+      ],
+      "owner": "Codex",
+      "started_at": "2026-12-10T23:26:21+08:00",
+      "upstream_commit": "53a757ac1bf677782c9392d403d1e7fffc07e8a8",
+      "tested_fork_commit": "6c27c5c5514d6f7157b65983608d3e4d95fe1bd7",
+      "finished_at": "2026-12-10T23:34:23+08:00",
+      "commit": null,
+      "patch_ref": "evidence/LF-005/worktree-files.sha256",
+      "patch_sha256": "edb7905921aa21b86142b5c0a4ce2a0b819f7ec788d9f3dfcbba4c29d4bc4d2b",
+      "report_ref": "results/LF-005.md"
+    },
+    "LF-006": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-007": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-008": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-009": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-010": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-011": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-012": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-013": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-014": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-015": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-016": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-017": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-018": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-019": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-020": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-021": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-022": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-023": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-024": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-025": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-026": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-027": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-028": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-029": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-030": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-031": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-032": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-033": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-034": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "LF-035": {
+      "status": "DEFERRED",
+      "revision": 0
+    },
+    "LF-036": {
+      "status": "DEFERRED",
+      "revision": 0
+    },
+    "LF-037": {
+      "status": "DEFERRED",
+      "revision": 0
+    },
+    "LF-038": {
+      "status": "DEFERRED",
+      "revision": 0
+    }
+  },
+  "gates": {
+    "G0": {
+      "status": "APPROVED",
+      "revision": 14,
+      "submitted_at": "2026-12-10T22:18:17+08:00",
+      "reviewer": "本会话用户（项目维护者）",
+      "decision_at": "2026-12-10T22:58:43+08:00",
+      "approved_commit": null,
+      "report_ref": "gates/G0.md",
+      "pending": [],
+      "evidence_refs": [
+        "results/LF-001.md",
+        "results/LF-002.md",
+        "results/LF-003.md",
+        "../../m0-decision-report.md",
+        "evidence/LF-003/worktree-files.sha256"
+      ],
+      "decision": "APPROVED",
+      "scope": "V1.0 需求设计实施基线、M0 ADR 补充与 G0 评审材料所列最小集成路径",
+      "approved_patch_ref": "evidence/LF-003/worktree-files.sha256",
+      "approved_patch_sha256": "effc745e54d454f041823321496b825ffb6560a44c72d364f363033c48832e48",
+      "approved_fork_baseline": "6c27c5c5514d6f7157b65983608d3e4d95fe1bd7",
+      "approved_upstream_commit": "53a757ac1bf677782c9392d403d1e7fffc07e8a8",
+      "approved_baseline_sha256": {
+        "Lightflow_Extension_Requirements_V1.0.md": "c0b979e4bc1917b4c12bffeee4a06459de9a7ad4e447bae98bcaf914092f53ec",
+        "Lightflow_Extension_Design_V1.0.md": "d128773de7a7cb82dfc46515332ab6025c6f33f0b82d578a0c8b88fc1b4053c7"
+      },
+      "approved_plan_sha256": "5992cf45f2a36c258f2e88d17a99b28b6fed4d0a5a0060bab73f300cde09702f"
+    },
+    "G1": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "G2": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "G3": {
+      "status": "PENDING",
+      "revision": 0
+    },
+    "G4": {
+      "status": "PENDING",
+      "revision": 0
+    }
+  }
+}

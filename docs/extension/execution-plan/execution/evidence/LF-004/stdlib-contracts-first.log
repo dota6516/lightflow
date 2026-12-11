@@ -1,0 +1,71 @@
+test_binding_sources_and_paths (test_extension_contracts.ManifestTest.test_binding_sources_and_paths) ... skipped 'Manifest fixture needs PyYAML and jsonschema'
+test_manifest_graph_limits (test_extension_contracts.ManifestTest.test_manifest_graph_limits) ... skipped 'Manifest fixture needs PyYAML and jsonschema'
+test_mixed_actions_and_review_without_gate_are_rejected (test_extension_contracts.ManifestTest.test_mixed_actions_and_review_without_gate_are_rejected) ... skipped 'Manifest fixture needs PyYAML and jsonschema'
+test_native_dispatch_matches_upstream_in_all_formats (test_extension_contracts.ManifestTest.test_native_dispatch_matches_upstream_in_all_formats) ... skipped 'Manifest fixture needs PyYAML and jsonschema'
+test_native_rejects_extension_fields_without_opt_in (test_extension_contracts.ManifestTest.test_native_rejects_extension_fields_without_opt_in) ... skipped 'Manifest fixture needs PyYAML and jsonschema'
+test_number_coercion_cannot_hide_nonfinite_policy_values (test_extension_contracts.ManifestTest.test_number_coercion_cannot_hide_nonfinite_policy_values) ... skipped 'Manifest fixture needs PyYAML and jsonschema'
+test_pure_parse_compiles_static_and_dynamic_nodes (test_extension_contracts.ManifestTest.test_pure_parse_compiles_static_and_dynamic_nodes) ... skipped 'Manifest fixture needs PyYAML and jsonschema'
+test_unknown_fields_have_precise_pointers (test_extension_contracts.ManifestTest.test_unknown_fields_have_precise_pointers) ... skipped 'Manifest fixture needs PyYAML and jsonschema'
+test_upstream_compiler_enforces_dependencies_and_expressions (test_extension_contracts.ManifestTest.test_upstream_compiler_enforces_dependencies_and_expressions) ... skipped 'Manifest fixture needs PyYAML and jsonschema'
+test_version_is_exactly_integer_one (test_extension_contracts.ManifestTest.test_version_is_exactly_integer_one) ... skipped 'Manifest fixture needs PyYAML and jsonschema'
+test_workflow_ref_has_only_upstream_stage_binding_shape (test_extension_contracts.ManifestTest.test_workflow_ref_has_only_upstream_stage_binding_shape) ... skipped 'Manifest fixture needs PyYAML and jsonschema'
+test_workflow_target_exclusivity_and_exact_versions (test_extension_contracts.ManifestTest.test_workflow_target_exclusivity_and_exact_versions) ... skipped 'Manifest fixture needs PyYAML and jsonschema'
+test_definition_handle_is_versioned_and_cannot_carry_a_locator (test_extension_contracts.PublicContractsTest.test_definition_handle_is_versioned_and_cannot_carry_a_locator) ... ok
+test_outcomes_have_exclusive_payloads_and_diagnostics_are_serializable (test_extension_contracts.PublicContractsTest.test_outcomes_have_exclusive_payloads_and_diagnostics_are_serializable) ... ok
+test_workflow_plan_v1_declares_public_fields (test_extension_contracts.PublicContractsTest.test_workflow_plan_v1_declares_public_fields) ... ok
+test_gate_schema_is_checked_even_when_encoded_as_json_string (test_extension_contracts.RestrictedSchemaTest.test_gate_schema_is_checked_even_when_encoded_as_json_string) ... skipped 'Restricted schema checks need jsonschema'
+test_references_and_unapproved_keywords_are_rejected (test_extension_contracts.RestrictedSchemaTest.test_references_and_unapproved_keywords_are_rejected) ... skipped 'Restricted schema checks need jsonschema'
+test_schema_limits_and_wrong_keyword_types (test_extension_contracts.RestrictedSchemaTest.test_schema_limits_and_wrong_keyword_types) ... skipped 'Restricted schema checks need jsonschema'
+test_schema_subset_and_validation (test_extension_contracts.RestrictedSchemaTest.test_schema_subset_and_validation) ... skipped 'Restricted schema checks need jsonschema'
+test_sensitive_values_are_excluded_from_diagnostics (test_extension_contracts.RestrictedSchemaTest.test_sensitive_values_are_excluded_from_diagnostics) ... skipped 'Restricted schema checks need jsonschema'
+test_file_size_is_bounded (test_extension_contracts.SafeDocumentTest.test_file_size_is_bounded) ... ok
+test_lexical_and_nested_limits (test_extension_contracts.SafeDocumentTest.test_lexical_and_nested_limits) ... 
+  test_lexical_and_nested_limits (test_extension_contracts.SafeDocumentTest.test_lexical_and_nested_limits) (fmt='yaml', length=21, prefix='items: [{a: 1, a: 2}') ... skipped 'YAML document checks need PyYAML'
+  test_lexical_and_nested_limits (test_extension_contracts.SafeDocumentTest.test_lexical_and_nested_limits) (fmt='yaml', length=16, prefix='a: &self [*self]') ... skipped 'YAML document checks need PyYAML'
+  test_lexical_and_nested_limits (test_extension_contracts.SafeDocumentTest.test_lexical_and_nested_limits) (fmt='yaml', length=34, prefix='a: !!python/object:m') ... skipped 'YAML document checks need PyYAML'
+  test_lexical_and_nested_limits (test_extension_contracts.SafeDocumentTest.test_lexical_and_nested_limits) (fmt='yaml', length=15, prefix='a: {<<: {x: 1}}') ... skipped 'YAML document checks need PyYAML'
+  test_lexical_and_nested_limits (test_extension_contracts.SafeDocumentTest.test_lexical_and_nested_limits) (fmt='yaml', length=7, prefix='a: .inf') ... skipped 'YAML document checks need PyYAML'
+  test_lexical_and_nested_limits (test_extension_contracts.SafeDocumentTest.test_lexical_and_nested_limits) (fmt='yaml', length=4, prefix=b'a: \x00') ... skipped 'YAML document checks need PyYAML'
+  test_lexical_and_nested_limits (test_extension_contracts.SafeDocumentTest.test_lexical_and_nested_limits) (fmt='yaml', length=16, prefix='a: yes\n---\nb: no') ... skipped 'YAML document checks need PyYAML'
+  test_lexical_and_nested_limits (test_extension_contracts.SafeDocumentTest.test_lexical_and_nested_limits) (fmt='yaml', length=141, prefix='[[[[[[[[[[[[[[[[[[[[') ... skipped 'YAML document checks need PyYAML'
+  test_lexical_and_nested_limits (test_extension_contracts.SafeDocumentTest.test_lexical_and_nested_limits) (fmt='yaml', length=1048577, prefix=b'aaaaaaaaaaaaaaaaaaaa') ... skipped 'YAML document checks need PyYAML'
+test_missing_extension_dependencies_fail_closed (test_extension_contracts.SafeDocumentTest.test_missing_extension_dependencies_fail_closed) ... ERROR
+test_unversioned_json_and_empty_file (test_extension_contracts.SafeDocumentTest.test_unversioned_json_and_empty_file) ... ok
+test_yaml_preserves_json_data_types (test_extension_contracts.SafeDocumentTest.test_yaml_preserves_json_data_types) ... skipped 'YAML document checks need PyYAML'
+
+======================================================================
+ERROR: test_missing_extension_dependencies_fail_closed (test_extension_contracts.SafeDocumentTest.test_missing_extension_dependencies_fail_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/niko/workspace/code/dota/lightflow/lightflow/extensions/manifest.py", line 260, in _compile
+    return tuple(_ManifestCompiler(workflow, stages).compile())
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/niko/workspace/code/dota/lightflow/lightflow/compiler.py", line 525, in compile
+    self._validate_stage(stage, parsed_expressions)
+  File "/Users/niko/workspace/code/dota/lightflow/lightflow/compiler.py", line 479, in _validate_stage
+    raise EngineError(
+lightflow.cel_lite.EngineError: Stage 'gate': operator_action.instructions must be a non-empty expression.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/niko/workspace/code/dota/lightflow/tests/test_extension_contracts.py", line 218, in test_missing_extension_dependencies_fail_closed
+    self.assertEqual(parse_manifest(manifest).execution_order, ("gate",))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/niko/workspace/code/dota/lightflow/lightflow/extensions/manifest.py", line 359, in parse_manifest
+    return _extension_manifest(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/niko/workspace/code/dota/lightflow/lightflow/extensions/manifest.py", line 334, in _extension_manifest
+    order = _compile(data, stages)
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/niko/workspace/code/dota/lightflow/lightflow/extensions/manifest.py", line 272, in _compile
+    raise ContractError(path, "Stage failed native structural validation.",
+lightflow.extensions.errors.ContractError: LF_COMPILE_FAILED at /stages/0: Stage failed native structural validation.
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.002s
+
+FAILED (errors=1, skipped=27)
+
+command: python -BS -m unittest discover -s tests -p test_extension_contracts.py -v
+exit_code=1

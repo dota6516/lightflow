@@ -1,0 +1,24 @@
+test_extension_contracts (unittest.loader._FailedTest.test_extension_contracts) ... ERROR
+
+======================================================================
+ERROR: test_extension_contracts (unittest.loader._FailedTest.test_extension_contracts)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_extension_contracts
+Traceback (most recent call last):
+  File "/Users/niko/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/niko/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/Users/niko/workspace/code/dota/lightflow/tests/test_extension_contracts.py", line 12, in <module>
+    from lightflow.extensions.contracts import (
+ImportError: cannot import name 'Checkpoint' from 'lightflow.extensions.contracts' (unknown location)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+
+command: python -m unittest discover -s tests -p test_extension_contracts.py -v
+exit_code=1

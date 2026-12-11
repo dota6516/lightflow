@@ -1,0 +1,58 @@
+test_binding_sources_and_paths (test_extension_contracts.ManifestTest.test_binding_sources_and_paths) ... ok
+test_manifest_graph_limits (test_extension_contracts.ManifestTest.test_manifest_graph_limits) ... ok
+test_mixed_actions_and_review_without_gate_are_rejected (test_extension_contracts.ManifestTest.test_mixed_actions_and_review_without_gate_are_rejected) ... ok
+test_native_dispatch_matches_upstream_in_all_formats (test_extension_contracts.ManifestTest.test_native_dispatch_matches_upstream_in_all_formats) ... ok
+test_native_rejects_extension_fields_without_opt_in (test_extension_contracts.ManifestTest.test_native_rejects_extension_fields_without_opt_in) ... ok
+test_pure_parse_compiles_static_and_dynamic_nodes (test_extension_contracts.ManifestTest.test_pure_parse_compiles_static_and_dynamic_nodes) ... ok
+test_unknown_fields_have_precise_pointers (test_extension_contracts.ManifestTest.test_unknown_fields_have_precise_pointers) ... ok
+test_upstream_compiler_enforces_dependencies_and_expressions (test_extension_contracts.ManifestTest.test_upstream_compiler_enforces_dependencies_and_expressions) ... ok
+test_version_is_exactly_integer_one (test_extension_contracts.ManifestTest.test_version_is_exactly_integer_one) ... ok
+test_workflow_ref_has_only_upstream_stage_binding_shape (test_extension_contracts.ManifestTest.test_workflow_ref_has_only_upstream_stage_binding_shape) ... FAIL
+test_workflow_target_exclusivity_and_exact_versions (test_extension_contracts.ManifestTest.test_workflow_target_exclusivity_and_exact_versions) ... ok
+test_definition_handle_is_versioned_and_cannot_carry_a_locator (test_extension_contracts.PublicContractsTest.test_definition_handle_is_versioned_and_cannot_carry_a_locator) ... ok
+test_outcomes_have_exclusive_payloads_and_diagnostics_are_serializable (test_extension_contracts.PublicContractsTest.test_outcomes_have_exclusive_payloads_and_diagnostics_are_serializable) ... ok
+test_gate_schema_is_checked_even_when_encoded_as_json_string (test_extension_contracts.RestrictedSchemaTest.test_gate_schema_is_checked_even_when_encoded_as_json_string) ... ok
+test_references_and_unapproved_keywords_are_rejected (test_extension_contracts.RestrictedSchemaTest.test_references_and_unapproved_keywords_are_rejected) ... ok
+test_schema_limits_and_wrong_keyword_types (test_extension_contracts.RestrictedSchemaTest.test_schema_limits_and_wrong_keyword_types) ... 
+  test_schema_limits_and_wrong_keyword_types (test_extension_contracts.RestrictedSchemaTest.test_schema_limits_and_wrong_keyword_types) (code=<ErrorCode.SCHEMA_INVALID: 'LF_SCHEMA_INVALID'>) ... FAIL
+test_schema_subset_and_validation (test_extension_contracts.RestrictedSchemaTest.test_schema_subset_and_validation) ... ok
+test_file_size_is_bounded (test_extension_contracts.SafeDocumentTest.test_file_size_is_bounded) ... ok
+test_json_semantics_and_empty_native_file (test_extension_contracts.SafeDocumentTest.test_json_semantics_and_empty_native_file) ... ok
+test_lexical_and_nested_limits (test_extension_contracts.SafeDocumentTest.test_lexical_and_nested_limits) ... 
+  test_lexical_and_nested_limits (test_extension_contracts.SafeDocumentTest.test_lexical_and_nested_limits) (fmt='json', length=141, prefix='[[[[[[[[[[[[[[[[[[[[') ... FAIL
+
+======================================================================
+FAIL: test_workflow_ref_has_only_upstream_stage_binding_shape (test_extension_contracts.ManifestTest.test_workflow_ref_has_only_upstream_stage_binding_shape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/niko/workspace/code/dota/lightflow/tests/test_extension_contracts.py", line 123, in test_workflow_ref_has_only_upstream_stage_binding_shape
+    self.assert_invalid(self.raw, path)
+  File "/Users/niko/workspace/code/dota/lightflow/tests/test_extension_contracts.py", line 33, in assert_invalid
+    self.assertEqual(error.exception.diagnostic.code, code)
+AssertionError: <ErrorCode.BINDING_INVALID: 'LF_BINDING_INVALID'> != <ErrorCode.SCHEMA_INVALID: 'LF_SCHEMA_INVALID'>
+
+======================================================================
+FAIL: test_schema_limits_and_wrong_keyword_types (test_extension_contracts.RestrictedSchemaTest.test_schema_limits_and_wrong_keyword_types) (code=<ErrorCode.SCHEMA_INVALID: 'LF_SCHEMA_INVALID'>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/niko/workspace/code/dota/lightflow/tests/test_extension_contracts.py", line 259, in test_schema_limits_and_wrong_keyword_types
+    with self.assertRaises(ContractError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ContractError not raised
+
+======================================================================
+FAIL: test_lexical_and_nested_limits (test_extension_contracts.SafeDocumentTest.test_lexical_and_nested_limits) (fmt='json', length=141, prefix='[[[[[[[[[[[[[[[[[[[[')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/niko/workspace/code/dota/lightflow/tests/test_extension_contracts.py", line 182, in test_lexical_and_nested_limits
+    self.assertEqual(error.exception.diagnostic.json_pointer, path)
+AssertionError: '/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/[85 chars]/0/0' != ''
+- /0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0
+
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.083s
+
+FAILED (failures=3)
+
+exit_code=1

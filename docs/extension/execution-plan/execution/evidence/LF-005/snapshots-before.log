@@ -1,0 +1,24 @@
+test_definition_snapshots (unittest.loader._FailedTest.test_definition_snapshots) ... ERROR
+
+======================================================================
+ERROR: test_definition_snapshots (unittest.loader._FailedTest.test_definition_snapshots)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_definition_snapshots
+Traceback (most recent call last):
+  File "/Users/niko/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/niko/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/Users/niko/workspace/code/dota/lightflow/tests/test_definition_snapshots.py", line 12, in <module>
+    from lightflow.extensions.composition.resolver import StaticCatalog, StaticResolver
+ModuleNotFoundError: No module named 'lightflow.extensions.composition.resolver'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+
+command: python -B -m unittest discover -s tests -p test_definition_snapshots.py -v
+process_exit_code=1

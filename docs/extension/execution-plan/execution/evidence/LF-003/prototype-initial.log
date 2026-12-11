@@ -1,0 +1,475 @@
+test_bad_frozen_definition_and_environment (__main__.PrototypeTest.test_bad_frozen_definition_and_environment) ... $ /usr/bin/ssh-keygen -q -t ed25519 -N '' -f /private/tmp/lf003-2egak2k8/synthetic-signer/fixture
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-2egak2k8 start
+lock root -> native lf003-root
+unlock native lf003-root (root retained)
+lock root -> native lf003-fa7584fac29866671988
+unlock native lf003-fa7584fac29866671988 (root retained)
+lock root -> native lf003-130cc0a49ef72f169112
+unlock native lf003-130cc0a49ef72f169112 (root retained)
+{"checkpoint": {"checkpoint_id": "095907dde1560e551401ee9e", "definition_digest": "23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699", "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd", "instance_id": "lf003-130cc0a49ef72f169112", "kind": "human", "path": ["lf003-root", "call", "lf003-fa7584fac29866671988", "call", "lf003-130cc0a49ef72f169112", "review"], "revision": 1, "root_id": "lf003-root", "scope": "lf003-fixture", "stage_id": "review"}, "state": "WAITING_CHILD"}
+exit_code=2 expected=2
+$ /usr/bin/ssh-keygen -Y sign -f /private/tmp/lf003-2egak2k8/synthetic-signer/fixture -n lightflow-lf003 /private/tmp/lf003-2egak2k8/synthetic-signer/decision.json
+Signing file /private/tmp/lf003-2egak2k8/synthetic-signer/decision.json
+Write signature to /private/tmp/lf003-2egak2k8/synthetic-signer/decision.json.sig
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-2egak2k8 resume /private/tmp/lf003-2egak2k8/response.json
+{"code": "LF_DIGEST_MISMATCH", "state": "NEEDS_RECONCILIATION"}
+exit_code=1 expected=1
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-2egak2k8 resume /private/tmp/lf003-2egak2k8/response.json
+{"code": "LF_DIGEST_MISMATCH", "state": "NEEDS_RECONCILIATION"}
+exit_code=1 expected=1
+ok
+test_conflicting_parent_commit_needs_reconciliation (__main__.PrototypeTest.test_conflicting_parent_commit_needs_reconciliation) ... $ /usr/bin/ssh-keygen -q -t ed25519 -N '' -f /private/tmp/lf003-1yjlyaim/synthetic-signer/fixture
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-1yjlyaim start
+lock root -> native lf003-root
+unlock native lf003-root (root retained)
+lock root -> native lf003-fa7584fac29866671988
+unlock native lf003-fa7584fac29866671988 (root retained)
+lock root -> native lf003-130cc0a49ef72f169112
+unlock native lf003-130cc0a49ef72f169112 (root retained)
+{"checkpoint": {"checkpoint_id": "095907dde1560e551401ee9e", "definition_digest": "23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699", "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd", "instance_id": "lf003-130cc0a49ef72f169112", "kind": "human", "path": ["lf003-root", "call", "lf003-fa7584fac29866671988", "call", "lf003-130cc0a49ef72f169112", "review"], "revision": 1, "root_id": "lf003-root", "scope": "lf003-fixture", "stage_id": "review"}, "state": "WAITING_CHILD"}
+exit_code=2 expected=2
+$ /usr/bin/ssh-keygen -Y sign -f /private/tmp/lf003-1yjlyaim/synthetic-signer/fixture -n lightflow-lf003 /private/tmp/lf003-1yjlyaim/synthetic-signer/decision.json
+Signing file /private/tmp/lf003-1yjlyaim/synthetic-signer/decision.json
+Write signature to /private/tmp/lf003-1yjlyaim/synthetic-signer/decision.json.sig
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-1yjlyaim resume /private/tmp/lf003-1yjlyaim/response.json --kill-at parent_saved
+lock root -> native lf003-130cc0a49ef72f169112
+Resuming execution of lightflow starting at stage 'review'...
+Passport: /private/tmp/lf003-1yjlyaim/native/lightflow_state_lf003-130cc0a49ef72f169112/passport.json
+
+Lightflow completed successfully!
+unlock native lf003-130cc0a49ef72f169112 (root retained)
+lock root -> native lf003-fa7584fac29866671988
+inject SIGKILL at parent_saved
+exit_code=-9 expected=-9
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-1yjlyaim resume /private/tmp/lf003-1yjlyaim/response.json
+{"code": "LF_STATE_CONFLICT", "state": "NEEDS_RECONCILIATION"}
+exit_code=1 expected=1
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-1yjlyaim status
+{"code": "LF_STATE_CONFLICT", "state": "NEEDS_RECONCILIATION"}
+exit_code=1 expected=1
+ok
+test_kill_after_native_approval_saved (__main__.PrototypeTest.test_kill_after_native_approval_saved) ... $ /usr/bin/ssh-keygen -q -t ed25519 -N '' -f /private/tmp/lf003-53hwqmaf/synthetic-signer/fixture
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-53hwqmaf start
+lock root -> native lf003-root
+unlock native lf003-root (root retained)
+lock root -> native lf003-fa7584fac29866671988
+unlock native lf003-fa7584fac29866671988 (root retained)
+lock root -> native lf003-130cc0a49ef72f169112
+unlock native lf003-130cc0a49ef72f169112 (root retained)
+{"checkpoint": {"checkpoint_id": "095907dde1560e551401ee9e", "definition_digest": "23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699", "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd", "instance_id": "lf003-130cc0a49ef72f169112", "kind": "human", "path": ["lf003-root", "call", "lf003-fa7584fac29866671988", "call", "lf003-130cc0a49ef72f169112", "review"], "revision": 1, "root_id": "lf003-root", "scope": "lf003-fixture", "stage_id": "review"}, "state": "WAITING_CHILD"}
+exit_code=2 expected=2
+$ /usr/bin/ssh-keygen -Y sign -f /private/tmp/lf003-53hwqmaf/synthetic-signer/fixture -n lightflow-lf003 /private/tmp/lf003-53hwqmaf/synthetic-signer/decision.json
+Signing file /private/tmp/lf003-53hwqmaf/synthetic-signer/decision.json
+Write signature to /private/tmp/lf003-53hwqmaf/synthetic-signer/decision.json.sig
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-53hwqmaf resume /private/tmp/lf003-53hwqmaf/response.json --kill-at gate_saved
+lock root -> native lf003-130cc0a49ef72f169112
+Resuming execution of lightflow starting at stage 'review'...
+Passport: /private/tmp/lf003-53hwqmaf/native/lightflow_state_lf003-130cc0a49ef72f169112/passport.json
+inject SIGKILL at gate_saved
+exit_code=-9 expected=-9
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-53hwqmaf resume /private/tmp/lf003-53hwqmaf/response.json
+lock root -> native lf003-130cc0a49ef72f169112
+
+Lightflow completed successfully!
+unlock native lf003-130cc0a49ef72f169112 (root retained)
+lock root -> native lf003-fa7584fac29866671988
+
+Lightflow completed successfully!
+unlock native lf003-fa7584fac29866671988 (root retained)
+lock root -> native lf003-root
+
+Lightflow completed successfully!
+unlock native lf003-root (root retained)
+{"child_ids": ["lf003-fa7584fac29866671988", "lf003-130cc0a49ef72f169112"], "root_id": "lf003-root", "state": "COMPLETED"}
+exit_code=0 expected=0
+ok
+test_kill_at_response_intent (__main__.PrototypeTest.test_kill_at_response_intent) ... $ /usr/bin/ssh-keygen -q -t ed25519 -N '' -f /private/tmp/lf003-75ifggcb/synthetic-signer/fixture
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-75ifggcb start
+lock root -> native lf003-root
+unlock native lf003-root (root retained)
+lock root -> native lf003-fa7584fac29866671988
+unlock native lf003-fa7584fac29866671988 (root retained)
+lock root -> native lf003-130cc0a49ef72f169112
+unlock native lf003-130cc0a49ef72f169112 (root retained)
+{"checkpoint": {"checkpoint_id": "095907dde1560e551401ee9e", "definition_digest": "23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699", "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd", "instance_id": "lf003-130cc0a49ef72f169112", "kind": "human", "path": ["lf003-root", "call", "lf003-fa7584fac29866671988", "call", "lf003-130cc0a49ef72f169112", "review"], "revision": 1, "root_id": "lf003-root", "scope": "lf003-fixture", "stage_id": "review"}, "state": "WAITING_CHILD"}
+exit_code=2 expected=2
+$ /usr/bin/ssh-keygen -Y sign -f /private/tmp/lf003-75ifggcb/synthetic-signer/fixture -n lightflow-lf003 /private/tmp/lf003-75ifggcb/synthetic-signer/decision.json
+Signing file /private/tmp/lf003-75ifggcb/synthetic-signer/decision.json
+Write signature to /private/tmp/lf003-75ifggcb/synthetic-signer/decision.json.sig
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-75ifggcb resume /private/tmp/lf003-75ifggcb/response.json --kill-at response_intent
+inject SIGKILL at response_intent
+exit_code=-9 expected=-9
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-75ifggcb resume /private/tmp/lf003-75ifggcb/response.json
+lock root -> native lf003-130cc0a49ef72f169112
+Resuming execution of lightflow starting at stage 'review'...
+Passport: /private/tmp/lf003-75ifggcb/native/lightflow_state_lf003-130cc0a49ef72f169112/passport.json
+
+Lightflow completed successfully!
+unlock native lf003-130cc0a49ef72f169112 (root retained)
+lock root -> native lf003-fa7584fac29866671988
+
+Lightflow completed successfully!
+unlock native lf003-fa7584fac29866671988 (root retained)
+lock root -> native lf003-root
+
+Lightflow completed successfully!
+unlock native lf003-root (root retained)
+{"child_ids": ["lf003-fa7584fac29866671988", "lf003-130cc0a49ef72f169112"], "root_id": "lf003-root", "state": "COMPLETED"}
+exit_code=0 expected=0
+ok
+test_kill_on_both_sides_of_parent_commit (__main__.PrototypeTest.test_kill_on_both_sides_of_parent_commit) ... $ /usr/bin/ssh-keygen -q -t ed25519 -N '' -f /private/tmp/lf003-0grybv44/synthetic-signer/fixture
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-0grybv44 start
+lock root -> native lf003-root
+unlock native lf003-root (root retained)
+lock root -> native lf003-fa7584fac29866671988
+unlock native lf003-fa7584fac29866671988 (root retained)
+lock root -> native lf003-130cc0a49ef72f169112
+unlock native lf003-130cc0a49ef72f169112 (root retained)
+{"checkpoint": {"checkpoint_id": "095907dde1560e551401ee9e", "definition_digest": "23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699", "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd", "instance_id": "lf003-130cc0a49ef72f169112", "kind": "human", "path": ["lf003-root", "call", "lf003-fa7584fac29866671988", "call", "lf003-130cc0a49ef72f169112", "review"], "revision": 1, "root_id": "lf003-root", "scope": "lf003-fixture", "stage_id": "review"}, "state": "WAITING_CHILD"}
+exit_code=2 expected=2
+$ /usr/bin/ssh-keygen -Y sign -f /private/tmp/lf003-0grybv44/synthetic-signer/fixture -n lightflow-lf003 /private/tmp/lf003-0grybv44/synthetic-signer/decision.json
+Signing file /private/tmp/lf003-0grybv44/synthetic-signer/decision.json
+Write signature to /private/tmp/lf003-0grybv44/synthetic-signer/decision.json.sig
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-0grybv44 resume /private/tmp/lf003-0grybv44/response.json --kill-at result_ready
+lock root -> native lf003-130cc0a49ef72f169112
+Resuming execution of lightflow starting at stage 'review'...
+Passport: /private/tmp/lf003-0grybv44/native/lightflow_state_lf003-130cc0a49ef72f169112/passport.json
+
+Lightflow completed successfully!
+unlock native lf003-130cc0a49ef72f169112 (root retained)
+inject SIGKILL at result_ready
+exit_code=-9 expected=-9
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-0grybv44 resume /private/tmp/lf003-0grybv44/response.json --kill-at parent_saved
+lock root -> native lf003-fa7584fac29866671988
+inject SIGKILL at parent_saved
+exit_code=-9 expected=-9
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-0grybv44 resume /private/tmp/lf003-0grybv44/response.json
+lock root -> native lf003-fa7584fac29866671988
+
+Lightflow completed successfully!
+unlock native lf003-fa7584fac29866671988 (root retained)
+lock root -> native lf003-root
+
+Lightflow completed successfully!
+unlock native lf003-root (root retained)
+{"child_ids": ["lf003-fa7584fac29866671988", "lf003-130cc0a49ef72f169112"], "root_id": "lf003-root", "state": "COMPLETED"}
+exit_code=0 expected=0
+ok
+test_live_root_and_native_locks_are_released_before_pause (__main__.PrototypeTest.test_live_root_and_native_locks_are_released_before_pause) ... $ /usr/bin/ssh-keygen -q -t ed25519 -N '' -f /private/tmp/lf003-e3sb81_s/synthetic-signer/fixture
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-e3sb81_s start
+lock root -> native lf003-root
+unlock native lf003-root (root retained)
+lock root -> native lf003-fa7584fac29866671988
+unlock native lf003-fa7584fac29866671988 (root retained)
+lock root -> native lf003-130cc0a49ef72f169112
+unlock native lf003-130cc0a49ef72f169112 (root retained)
+{"checkpoint": {"checkpoint_id": "095907dde1560e551401ee9e", "definition_digest": "23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699", "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd", "instance_id": "lf003-130cc0a49ef72f169112", "kind": "human", "path": ["lf003-root", "call", "lf003-fa7584fac29866671988", "call", "lf003-130cc0a49ef72f169112", "review"], "revision": 1, "root_id": "lf003-root", "scope": "lf003-fixture", "stage_id": "review"}, "state": "WAITING_CHILD"}
+exit_code=2 expected=2
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-e3sb81_s status
+{"code": "LF_STATE_CONFLICT", "state": "RUNNING"}
+exit_code=4 expected=4
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-e3sb81_s status
+{"code": "LF_STATE_CONFLICT", "state": "RUNNING"}
+exit_code=4 expected=4
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-e3sb81_s status
+{"checkpoint": {"checkpoint_id": "095907dde1560e551401ee9e", "definition_digest": "23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699", "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd", "instance_id": "lf003-130cc0a49ef72f169112", "kind": "human", "path": ["lf003-root", "call", "lf003-fa7584fac29866671988", "call", "lf003-130cc0a49ef72f169112", "review"], "revision": 1, "root_id": "lf003-root", "scope": "lf003-fixture", "stage_id": "review"}, "state": "WAITING_CHILD"}
+exit_code=2 expected=2
+$ /usr/bin/ssh-keygen -Y sign -f /private/tmp/lf003-e3sb81_s/synthetic-signer/fixture -n lightflow-lf003 /private/tmp/lf003-e3sb81_s/synthetic-signer/decision.json
+Signing file /private/tmp/lf003-e3sb81_s/synthetic-signer/decision.json
+Write signature to /private/tmp/lf003-e3sb81_s/synthetic-signer/decision.json.sig
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-e3sb81_s resume /private/tmp/lf003-e3sb81_s/response.json
+lock root -> native lf003-130cc0a49ef72f169112
+Resuming execution of lightflow starting at stage 'review'...
+Passport: /private/tmp/lf003-e3sb81_s/native/lightflow_state_lf003-130cc0a49ef72f169112/passport.json
+
+Lightflow completed successfully!
+unlock native lf003-130cc0a49ef72f169112 (root retained)
+lock root -> native lf003-fa7584fac29866671988
+
+Lightflow completed successfully!
+unlock native lf003-fa7584fac29866671988 (root retained)
+lock root -> native lf003-root
+
+Lightflow completed successfully!
+unlock native lf003-root (root retained)
+{"child_ids": ["lf003-fa7584fac29866671988", "lf003-130cc0a49ef72f169112"], "root_id": "lf003-root", "state": "COMPLETED"}
+exit_code=0 expected=0
+ok
+test_missing_or_malformed_state_never_reinitializes (__main__.PrototypeTest.test_missing_or_malformed_state_never_reinitializes) ... $ /usr/bin/ssh-keygen -q -t ed25519 -N '' -f /private/tmp/lf003-idqdv72z/synthetic-signer/fixture
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-idqdv72z start
+lock root -> native lf003-root
+unlock native lf003-root (root retained)
+lock root -> native lf003-fa7584fac29866671988
+unlock native lf003-fa7584fac29866671988 (root retained)
+lock root -> native lf003-130cc0a49ef72f169112
+unlock native lf003-130cc0a49ef72f169112 (root retained)
+{"checkpoint": {"checkpoint_id": "095907dde1560e551401ee9e", "definition_digest": "23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699", "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd", "instance_id": "lf003-130cc0a49ef72f169112", "kind": "human", "path": ["lf003-root", "call", "lf003-fa7584fac29866671988", "call", "lf003-130cc0a49ef72f169112", "review"], "revision": 1, "root_id": "lf003-root", "scope": "lf003-fixture", "stage_id": "review"}, "state": "WAITING_CHILD"}
+exit_code=2 expected=2
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-idqdv72z start
+{"code": "LF_STATE_CORRUPT", "state": "NEEDS_RECONCILIATION"}
+exit_code=1 expected=1
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-idqdv72z start
+{"code": "LF_STATE_CORRUPT", "state": "NEEDS_RECONCILIATION"}
+exit_code=1 expected=1
+ok
+test_nested_pause_root_resume_and_deduplication (__main__.PrototypeTest.test_nested_pause_root_resume_and_deduplication) ... $ /usr/bin/ssh-keygen -q -t ed25519 -N '' -f /private/tmp/lf003-9qx71yge/synthetic-signer/fixture
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-9qx71yge start
+lock root -> native lf003-root
+unlock native lf003-root (root retained)
+lock root -> native lf003-fa7584fac29866671988
+unlock native lf003-fa7584fac29866671988 (root retained)
+lock root -> native lf003-130cc0a49ef72f169112
+unlock native lf003-130cc0a49ef72f169112 (root retained)
+{"checkpoint": {"checkpoint_id": "095907dde1560e551401ee9e", "definition_digest": "23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699", "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd", "instance_id": "lf003-130cc0a49ef72f169112", "kind": "human", "path": ["lf003-root", "call", "lf003-fa7584fac29866671988", "call", "lf003-130cc0a49ef72f169112", "review"], "revision": 1, "root_id": "lf003-root", "scope": "lf003-fixture", "stage_id": "review"}, "state": "WAITING_CHILD"}
+exit_code=2 expected=2
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-9qx71yge status
+{"checkpoint": {"checkpoint_id": "095907dde1560e551401ee9e", "definition_digest": "23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699", "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd", "instance_id": "lf003-130cc0a49ef72f169112", "kind": "human", "path": ["lf003-root", "call", "lf003-fa7584fac29866671988", "call", "lf003-130cc0a49ef72f169112", "review"], "revision": 1, "root_id": "lf003-root", "scope": "lf003-fixture", "stage_id": "review"}, "state": "WAITING_CHILD"}
+exit_code=2 expected=2
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-9qx71yge start
+{"checkpoint": {"checkpoint_id": "095907dde1560e551401ee9e", "definition_digest": "23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699", "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd", "instance_id": "lf003-130cc0a49ef72f169112", "kind": "human", "path": ["lf003-root", "call", "lf003-fa7584fac29866671988", "call", "lf003-130cc0a49ef72f169112", "review"], "revision": 1, "root_id": "lf003-root", "scope": "lf003-fixture", "stage_id": "review"}, "state": "WAITING_CHILD"}
+exit_code=2 expected=2
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-9qx71yge probe-rearm
+lock root -> native lf003-root
+native _rearm_failed_stages left the suspended call untouched
+unlock native lf003-root (root retained)
+{"checkpoint": {"checkpoint_id": "095907dde1560e551401ee9e", "definition_digest": "23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699", "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd", "instance_id": "lf003-130cc0a49ef72f169112", "kind": "human", "path": ["lf003-root", "call", "lf003-fa7584fac29866671988", "call", "lf003-130cc0a49ef72f169112", "review"], "revision": 1, "root_id": "lf003-root", "scope": "lf003-fixture", "stage_id": "review"}, "state": "WAITING_CHILD"}
+exit_code=2 expected=2
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-9qx71yge native-entry resume lf003-root
+{"code": "LF_PERMISSION_DENIED", "state": "REFUSED"}
+exit_code=1 expected=1
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-9qx71yge native-entry resume lf003-130cc0a49ef72f169112
+{"code": "LF_PERMISSION_DENIED", "state": "REFUSED"}
+exit_code=1 expected=1
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-9qx71yge native-entry start lf003-root
+{"code": "LF_PERMISSION_DENIED", "state": "REFUSED"}
+exit_code=1 expected=1
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-9qx71yge native-entry status lf003-root
+{"code": "LF_PERMISSION_DENIED", "state": "REFUSED"}
+exit_code=1 expected=1
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-9qx71yge native-entry cleanup lf003-130cc0a49ef72f169112
+{"code": "LF_PERMISSION_DENIED", "state": "REFUSED"}
+exit_code=1 expected=1
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-9qx71yge resume /private/tmp/lf003-9qx71yge/response.json
+{"code": "LF_APPROVAL_REQUIRED", "state": "REFUSED"}
+exit_code=1 expected=1
+$ /usr/bin/ssh-keygen -Y sign -f /private/tmp/lf003-9qx71yge/synthetic-signer/fixture -n lightflow-lf003 /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json
+Signing file /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json
+Write signature to /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json.sig
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-9qx71yge resume /private/tmp/lf003-9qx71yge/response.json
+{"code": "LF_CHECKPOINT_STALE", "state": "REFUSED"}
+exit_code=1 expected=1
+$ /usr/bin/ssh-keygen -Y sign -f /private/tmp/lf003-9qx71yge/synthetic-signer/fixture -n lightflow-lf003 /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json
+Signing file /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json
+Write signature to /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json.sig
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-9qx71yge resume /private/tmp/lf003-9qx71yge/response.json
+{"code": "LF_CHECKPOINT_STALE", "state": "REFUSED"}
+exit_code=1 expected=1
+$ /usr/bin/ssh-keygen -Y sign -f /private/tmp/lf003-9qx71yge/synthetic-signer/fixture -n lightflow-lf003 /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json
+Signing file /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json
+Write signature to /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json.sig
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-9qx71yge resume /private/tmp/lf003-9qx71yge/response.json
+{"code": "LF_CHECKPOINT_STALE", "state": "REFUSED"}
+exit_code=1 expected=1
+$ /usr/bin/ssh-keygen -Y sign -f /private/tmp/lf003-9qx71yge/synthetic-signer/fixture -n lightflow-lf003 /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json
+Signing file /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json
+Write signature to /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json.sig
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-9qx71yge resume /private/tmp/lf003-9qx71yge/response.json
+{"code": "LF_SCHEMA_INVALID", "state": "REFUSED"}
+exit_code=1 expected=1
+$ /usr/bin/ssh-keygen -Y sign -f /private/tmp/lf003-9qx71yge/synthetic-signer/fixture -n lightflow-lf003 /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json
+Signing file /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json
+Write signature to /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json.sig
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-9qx71yge resume /private/tmp/lf003-9qx71yge/response.json
+{"code": "LF_APPROVAL_REQUIRED", "state": "REFUSED"}
+exit_code=1 expected=1
+$ /usr/bin/ssh-keygen -Y sign -f /private/tmp/lf003-9qx71yge/synthetic-signer/fixture -n lightflow-lf003 /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json
+Signing file /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json
+Write signature to /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json.sig
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-9qx71yge resume /private/tmp/lf003-9qx71yge/response.json
+{"code": "LF_APPROVAL_REQUIRED", "state": "REFUSED"}
+exit_code=1 expected=1
+$ /usr/bin/ssh-keygen -Y sign -f /private/tmp/lf003-9qx71yge/synthetic-signer/fixture -n lightflow-lf003 /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json
+Signing file /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json
+Write signature to /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json.sig
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-9qx71yge resume /private/tmp/lf003-9qx71yge/response.json --protected
+{"code": "LF_APPROVAL_REQUIRED", "state": "REFUSED"}
+exit_code=1 expected=1
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-9qx71yge resume /private/tmp/lf003-9qx71yge/response.json
+lock root -> native lf003-130cc0a49ef72f169112
+Resuming execution of lightflow starting at stage 'review'...
+Passport: /private/tmp/lf003-9qx71yge/native/lightflow_state_lf003-130cc0a49ef72f169112/passport.json
+
+Lightflow completed successfully!
+unlock native lf003-130cc0a49ef72f169112 (root retained)
+lock root -> native lf003-fa7584fac29866671988
+
+Lightflow completed successfully!
+unlock native lf003-fa7584fac29866671988 (root retained)
+lock root -> native lf003-root
+
+Lightflow completed successfully!
+unlock native lf003-root (root retained)
+{"child_ids": ["lf003-fa7584fac29866671988", "lf003-130cc0a49ef72f169112"], "root_id": "lf003-root", "state": "COMPLETED"}
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-9qx71yge resume /private/tmp/lf003-9qx71yge/response.json
+{"child_ids": ["lf003-fa7584fac29866671988", "lf003-130cc0a49ef72f169112"], "root_id": "lf003-root", "state": "COMPLETED"}
+exit_code=0 expected=0
+$ /usr/bin/ssh-keygen -Y sign -f /private/tmp/lf003-9qx71yge/synthetic-signer/fixture -n lightflow-lf003 /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json
+Signing file /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json
+Write signature to /private/tmp/lf003-9qx71yge/synthetic-signer/decision.json.sig
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-9qx71yge resume /private/tmp/lf003-9qx71yge/response.json
+{"code": "LF_CHECKPOINT_STALE", "state": "REFUSED"}
+exit_code=1 expected=1
+ok
+test_start_kill_before_reservation_after_reservation_and_after_creation (__main__.PrototypeTest.test_start_kill_before_reservation_after_reservation_and_after_creation) ... $ /usr/bin/ssh-keygen -q -t ed25519 -N '' -f /private/tmp/lf003-e1m060zb/synthetic-signer/fixture
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-e1m060zb start --kill-at before_reservation
+inject SIGKILL at before_reservation
+exit_code=-9 expected=-9
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-e1m060zb start
+lock root -> native lf003-root
+unlock native lf003-root (root retained)
+lock root -> native lf003-fa7584fac29866671988
+unlock native lf003-fa7584fac29866671988 (root retained)
+lock root -> native lf003-130cc0a49ef72f169112
+unlock native lf003-130cc0a49ef72f169112 (root retained)
+{"checkpoint": {"checkpoint_id": "095907dde1560e551401ee9e", "definition_digest": "23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699", "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd", "instance_id": "lf003-130cc0a49ef72f169112", "kind": "human", "path": ["lf003-root", "call", "lf003-fa7584fac29866671988", "call", "lf003-130cc0a49ef72f169112", "review"], "revision": 1, "root_id": "lf003-root", "scope": "lf003-fixture", "stage_id": "review"}, "state": "WAITING_CHILD"}
+exit_code=2 expected=2
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-e1m060zb status
+{"checkpoint": {"checkpoint_id": "095907dde1560e551401ee9e", "definition_digest": "23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699", "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd", "instance_id": "lf003-130cc0a49ef72f169112", "kind": "human", "path": ["lf003-root", "call", "lf003-fa7584fac29866671988", "call", "lf003-130cc0a49ef72f169112", "review"], "revision": 1, "root_id": "lf003-root", "scope": "lf003-fixture", "stage_id": "review"}, "state": "WAITING_CHILD"}
+exit_code=2 expected=2
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-e1m060zb start --kill-at prepared
+lock root -> native lf003-root
+unlock native lf003-root (root retained)
+inject SIGKILL at prepared
+exit_code=-9 expected=-9
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-e1m060zb start
+lock root -> native lf003-root
+unlock native lf003-root (root retained)
+lock root -> native lf003-fa7584fac29866671988
+unlock native lf003-fa7584fac29866671988 (root retained)
+lock root -> native lf003-130cc0a49ef72f169112
+unlock native lf003-130cc0a49ef72f169112 (root retained)
+{"checkpoint": {"checkpoint_id": "095907dde1560e551401ee9e", "definition_digest": "23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699", "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd", "instance_id": "lf003-130cc0a49ef72f169112", "kind": "human", "path": ["lf003-root", "call", "lf003-fa7584fac29866671988", "call", "lf003-130cc0a49ef72f169112", "review"], "revision": 1, "root_id": "lf003-root", "scope": "lf003-fixture", "stage_id": "review"}, "state": "WAITING_CHILD"}
+exit_code=2 expected=2
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-e1m060zb status
+{"checkpoint": {"checkpoint_id": "095907dde1560e551401ee9e", "definition_digest": "23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699", "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd", "instance_id": "lf003-130cc0a49ef72f169112", "kind": "human", "path": ["lf003-root", "call", "lf003-fa7584fac29866671988", "call", "lf003-130cc0a49ef72f169112", "review"], "revision": 1, "root_id": "lf003-root", "scope": "lf003-fixture", "stage_id": "review"}, "state": "WAITING_CHILD"}
+exit_code=2 expected=2
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-e1m060zb start --kill-at child_created
+lock root -> native lf003-root
+unlock native lf003-root (root retained)
+lock root -> native lf003-fa7584fac29866671988
+inject SIGKILL at child_created
+exit_code=-9 expected=-9
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-e1m060zb start
+lock root -> native lf003-root
+unlock native lf003-root (root retained)
+lock root -> native lf003-fa7584fac29866671988
+unlock native lf003-fa7584fac29866671988 (root retained)
+lock root -> native lf003-130cc0a49ef72f169112
+unlock native lf003-130cc0a49ef72f169112 (root retained)
+{"checkpoint": {"checkpoint_id": "095907dde1560e551401ee9e", "definition_digest": "23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699", "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd", "instance_id": "lf003-130cc0a49ef72f169112", "kind": "human", "path": ["lf003-root", "call", "lf003-fa7584fac29866671988", "call", "lf003-130cc0a49ef72f169112", "review"], "revision": 1, "root_id": "lf003-root", "scope": "lf003-fixture", "stage_id": "review"}, "state": "WAITING_CHILD"}
+exit_code=2 expected=2
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-e1m060zb status
+{"checkpoint": {"checkpoint_id": "095907dde1560e551401ee9e", "definition_digest": "23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699", "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd", "instance_id": "lf003-130cc0a49ef72f169112", "kind": "human", "path": ["lf003-root", "call", "lf003-fa7584fac29866671988", "call", "lf003-130cc0a49ef72f169112", "review"], "revision": 1, "root_id": "lf003-root", "scope": "lf003-fixture", "stage_id": "review"}, "state": "WAITING_CHILD"}
+exit_code=2 expected=2
+ok
+test_structure_check_does_not_import_business_action (__main__.PrototypeTest.test_structure_check_does_not_import_business_action) ... $ /usr/bin/ssh-keygen -q -t ed25519 -N '' -f /private/tmp/lf003-njuxfm_q/synthetic-signer/fixture
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-njuxfm_q check
+{"stage_orders": [["call", "after"], ["call", "after"], ["review", "produce"]], "state": "CHECKED"}
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-njuxfm_q check --invalid
+{"code": "LF_SCHEMA_INVALID", "state": "REFUSED"}
+exit_code=1 expected=1
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-njuxfm_q start
+lock root -> native lf003-root
+unlock native lf003-root (root retained)
+lock root -> native lf003-fa7584fac29866671988
+unlock native lf003-fa7584fac29866671988 (root retained)
+lock root -> native lf003-130cc0a49ef72f169112
+unlock native lf003-130cc0a49ef72f169112 (root retained)
+{"checkpoint": {"checkpoint_id": "095907dde1560e551401ee9e", "definition_digest": "23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699", "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd", "instance_id": "lf003-130cc0a49ef72f169112", "kind": "human", "path": ["lf003-root", "call", "lf003-fa7584fac29866671988", "call", "lf003-130cc0a49ef72f169112", "review"], "revision": 1, "root_id": "lf003-root", "scope": "lf003-fixture", "stage_id": "review"}, "state": "WAITING_CHILD"}
+exit_code=2 expected=2
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-njuxfm_q status
+{"checkpoint": {"checkpoint_id": "095907dde1560e551401ee9e", "definition_digest": "23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699", "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd", "instance_id": "lf003-130cc0a49ef72f169112", "kind": "human", "path": ["lf003-root", "call", "lf003-fa7584fac29866671988", "call", "lf003-130cc0a49ef72f169112", "review"], "revision": 1, "root_id": "lf003-root", "scope": "lf003-fixture", "stage_id": "review"}, "state": "WAITING_CHILD"}
+exit_code=2 expected=2
+$ /usr/bin/ssh-keygen -Y sign -f /private/tmp/lf003-njuxfm_q/synthetic-signer/fixture -n lightflow-lf003 /private/tmp/lf003-njuxfm_q/synthetic-signer/decision.json
+Signing file /private/tmp/lf003-njuxfm_q/synthetic-signer/decision.json
+Write signature to /private/tmp/lf003-njuxfm_q/synthetic-signer/decision.json.sig
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-njuxfm_q resume /private/tmp/lf003-njuxfm_q/response.json
+lock root -> native lf003-130cc0a49ef72f169112
+Resuming execution of lightflow starting at stage 'review'...
+Passport: /private/tmp/lf003-njuxfm_q/native/lightflow_state_lf003-130cc0a49ef72f169112/passport.json
+
+Lightflow completed successfully!
+unlock native lf003-130cc0a49ef72f169112 (root retained)
+lock root -> native lf003-fa7584fac29866671988
+
+Lightflow completed successfully!
+unlock native lf003-fa7584fac29866671988 (root retained)
+lock root -> native lf003-root
+
+Lightflow completed successfully!
+unlock native lf003-root (root retained)
+{"child_ids": ["lf003-fa7584fac29866671988", "lf003-130cc0a49ef72f169112"], "root_id": "lf003-root", "state": "COMPLETED"}
+exit_code=0 expected=0
+ok
+test_unknown_effect_blocks_without_redispatch (__main__.PrototypeTest.test_unknown_effect_blocks_without_redispatch) ... $ /usr/bin/ssh-keygen -q -t ed25519 -N '' -f /private/tmp/lf003-7ltkuphc/synthetic-signer/fixture
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-7ltkuphc start
+lock root -> native lf003-root
+unlock native lf003-root (root retained)
+lock root -> native lf003-fa7584fac29866671988
+unlock native lf003-fa7584fac29866671988 (root retained)
+lock root -> native lf003-130cc0a49ef72f169112
+unlock native lf003-130cc0a49ef72f169112 (root retained)
+{"checkpoint": {"checkpoint_id": "095907dde1560e551401ee9e", "definition_digest": "23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699", "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd", "instance_id": "lf003-130cc0a49ef72f169112", "kind": "human", "path": ["lf003-root", "call", "lf003-fa7584fac29866671988", "call", "lf003-130cc0a49ef72f169112", "review"], "revision": 1, "root_id": "lf003-root", "scope": "lf003-fixture", "stage_id": "review"}, "state": "WAITING_CHILD"}
+exit_code=2 expected=2
+$ /usr/bin/ssh-keygen -Y sign -f /private/tmp/lf003-7ltkuphc/synthetic-signer/fixture -n lightflow-lf003 /private/tmp/lf003-7ltkuphc/synthetic-signer/decision.json
+Signing file /private/tmp/lf003-7ltkuphc/synthetic-signer/decision.json
+Write signature to /private/tmp/lf003-7ltkuphc/synthetic-signer/decision.json.sig
+exit_code=0 expected=0
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-7ltkuphc resume /private/tmp/lf003-7ltkuphc/response.json --kill-at unknown_effect
+lock root -> native lf003-130cc0a49ef72f169112
+Resuming execution of lightflow starting at stage 'review'...
+Passport: /private/tmp/lf003-7ltkuphc/native/lightflow_state_lf003-130cc0a49ef72f169112/passport.json
+inject SIGKILL after local effect and before completion
+exit_code=-9 expected=-9
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-7ltkuphc status
+{"code": "LF_EFFECT_UNKNOWN", "state": "NEEDS_RECONCILIATION"}
+exit_code=1 expected=1
+$ /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B /Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py --work /private/tmp/lf003-7ltkuphc resume /private/tmp/lf003-7ltkuphc/response.json
+{"code": "LF_EFFECT_UNKNOWN", "state": "NEEDS_RECONCILIATION"}
+exit_code=1 expected=1
+ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 8.241s
+
+OK
+
+process_exit_code=0

@@ -1,0 +1,52 @@
+{
+  "passport_version": 1,
+  "payload": {
+    "_lf003_binding": {
+      "root_id": "lf003-root",
+      "instance_id": "lf003-130cc0a49ef72f169112",
+      "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd",
+      "definition_digest": "23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699"
+    },
+    "operator": "lf003-fixture",
+    "note": "fixture only",
+    "approval_note": "lf003-3c668b1eb331702145d6b5ae572b20300e65229a36357bc05e4f4549a9b0a861",
+    "approved": true,
+    "resolution": "APPROVE",
+    "outputs": {
+      "review": {
+        "note": "fixture only",
+        "approved": true,
+        "resolution": "APPROVE",
+        "comment": "lf003-3c668b1eb331702145d6b5ae572b20300e65229a36357bc05e4f4549a9b0a861"
+      }
+    }
+  },
+  "stamps": [
+    {
+      "stage_name": "review",
+      "status": "PENDING",
+      "timestamp": "2026-12-10T14:12:53.543567Z"
+    },
+    {
+      "stage_name": "review",
+      "status": "PAUSED",
+      "timestamp": "2026-12-10T14:12:53.544184Z",
+      "message": "Suspended waiting for operator action: Synthetic fixture approval only through the root probe.",
+      "instructions": "Synthetic fixture approval only through the root probe.",
+      "resume_command": "lightflow resume --log_id=lf003-130cc0a49ef72f169112 --stage=review --resolution=APPROVE --payload='{\"note\": \"<string>\"}'"
+    },
+    {
+      "stage_name": "review",
+      "status": "COMPLETED",
+      "timestamp": "2026-12-10T14:12:53.698975Z",
+      "message": "Resumed and approved by lf003-fixture. Note: lf003-3c668b1eb331702145d6b5ae572b20300e65229a36357bc05e4f4549a9b0a861"
+    },
+    {
+      "stage_name": "produce",
+      "status": "PENDING",
+      "timestamp": "2026-12-10T14:12:53.699599Z"
+    }
+  ],
+  "lightflow_name": "lf003_leaf",
+  "lightflow_path": "/private/tmp/lf003-wj8e_au7/definitions/23927778c3379b6999c986de90e8b7352f3deaa03cab0913a8c3570cb88b0699.json"
+}

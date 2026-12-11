@@ -1,0 +1,40 @@
+{
+  "passport_version": 1,
+  "payload": {
+    "number": 20,
+    "operator": "LF-001-fixture",
+    "prepared_number": 21,
+    "outputs": {
+      "prepare": {
+        "prepared_number": 21
+      }
+    }
+  },
+  "stamps": [
+    {
+      "stage_name": "prepare",
+      "status": "PENDING",
+      "timestamp": "2026-12-10T14:12:56.278513Z"
+    },
+    {
+      "stage_name": "prepare",
+      "status": "COMPLETED",
+      "timestamp": "2026-12-10T14:12:56.279185Z"
+    },
+    {
+      "stage_name": "review",
+      "status": "PENDING",
+      "timestamp": "2026-12-10T14:12:56.279504Z"
+    },
+    {
+      "stage_name": "review",
+      "status": "PAUSED",
+      "timestamp": "2026-12-10T14:12:56.279815Z",
+      "message": "Suspended waiting for operator action: Fixture only: acknowledge the synthetic result with note=fixture.",
+      "instructions": "Fixture only: acknowledge the synthetic result with note=fixture.",
+      "resume_command": "python3 -m lightflow resume --log_id=native-v075 --stage=review --resolution=APPROVE --payload='{\"note\": \"<string>\"}'"
+    }
+  ],
+  "lightflow_name": "lf001_native_smoke",
+  "lightflow_path": "/Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-001/native-workflow.yaml"
+}

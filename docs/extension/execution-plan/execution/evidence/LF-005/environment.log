@@ -1,0 +1,20 @@
+2026-12-10T23:31:49+0800
+Darwin 25.5.0 arm64
+ProductName:		macOS
+ProductVersion:		26.5.2
+BuildVersion:		25F84
+Python 3.12.14
+WARNING: The directory '/Users/niko/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+attrs==26.1.0
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+lightflow-dag==0.7.5
+pip==25.0.1
+PyYAML==6.0.3
+referencing==0.37.0
+rpds-py==2026.9.1
+setuptools==83.0.0
+typing_extensions==4.16.0
+fork_head=6c27c5c5514d6f7157b65983608d3e4d95fe1bd7
+upstream=53a757ac1bf677782c9392d403d1e7fffc07e8a8
+source=/Users/niko/workspace/code/dota/lightflow/lightflow/extensions/storage/definition_store.py

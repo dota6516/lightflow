@@ -1,0 +1,1 @@
+{"extension_version":1,"name":"parent","stages":[{"name":"call","workflow_action":{"workflow":{"id":"child","version":"1.0.0"}}}]}

@@ -1,0 +1,135 @@
+command: [/tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python] [-B] [/Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-004/../LF-001/check_native_cli.py] [/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T//lf004-tests.uCM7VBb3/legacy] [/Users/niko/workspace/code/dota/lightflow] [/tmp/lf004-evidence.KOsXLGFX/run/native-cli-passports]
+[cwd=/Users/niko/workspace/code/dota/lightflow; LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf001-native-cli-c76vdlkf] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow status --log_id=missing
+
+No execution state found for log ID 'missing' under /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf001-native-cli-c76vdlkf. Check LIGHTFLOW_STATE_DIR, or run 'list'.
+exit_code=3 expected=3
+
+[cwd=/Users/niko/workspace/code/dota/lightflow; LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf001-native-cli-c76vdlkf] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow dry_run --lightflow=/Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-001/native-workflow.yaml '--payload={"number":20}'
+=== DRY RUN: lf001_native_smoke ===
+Initial Payload: {"number": 20}
+
+Simulated Execution Trace:
+Stage: prepare
+  Action: [RUN] executes python_action 'prepare'
+    Dry-Run Output: [DRY RUN] Action 'prepare' simulated.
+
+Stage: review
+  Action: [SUSPEND] waits at operator_action
+    Instructions: Fixture only: acknowledge the synthetic result with note=fixture.
+    Output Namespace: payload.outputs.review (and top-level payload)
+    Payload Schema: {"type": "object", "properties": {"approved": {"type": "boolean"}, "note": {"type": "string"}}, "required": ["approved", "note"]}
+    Resume With: python3 -m lightflow resume --log_id=<log_id> --stage=review --resolution=APPROVE --payload='{"note": "<string>"}'
+
+Stage: finish
+  Condition 'payload.outputs.review.approved == true' -> True
+  Action: [RUN] executes python_action 'finish'
+    Dry-Run Output: [DRY RUN] Action 'finish' simulated.
+
+Summary: 3 stages · 2 would run (2 simulated, 0 not simulated) · 1 operator gate(s) · 0 deferred to runtime · 0 skipped
+exit_code=0 expected=0
+
+[cwd=/Users/niko/workspace/code/dota/lightflow; LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf001-native-cli-c76vdlkf] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow start --lightflow=/Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-001/native-workflow.yaml --log_id=native-v075 '--payload={"number":20}'
+Starting execution of lightflow 'lf001_native_smoke'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf001-native-cli-c76vdlkf/lightflow_state_native-v075/passport.json
+
+Lightflow execution suspended at operator action 'review'.
+
+Instructions: Fixture only: acknowledge the synthetic result with note=fixture.
+
+Payload Schema:
+{"type": "object", "properties": {"approved": {"type": "boolean"}, "note": {"type": "string"}}, "required": ["approved", "note"]}
+
+Resume with:
+python3 -m lightflow resume --log_id=native-v075 --stage=review --resolution=APPROVE --payload='{"note": "<string>"}'
+  (--resolution=APPROVE records approved=true for you; --payload only needs: note. To decline: --resolution=REJECT --comment="<reason>".)
+
+Operator action: follow the Instructions above, then resume with a payload matching the Payload Schema.
+exit_code=2 expected=2
+
+[cwd=/Users/niko/workspace/code/dota/lightflow; LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf001-native-cli-c76vdlkf] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow status --log_id=native-v075
+Lightflow 'lf001_native_smoke' (log ID: native-v075): PAUSED
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf001-native-cli-c76vdlkf/lightflow_state_native-v075/passport.json
+  ✅ prepare: completed
+  ⏸️ review: paused
+  ⬜ finish: not started
+
+Paused at operator action 'review':
+  Instructions: Fixture only: acknowledge the synthetic result with note=fixture.
+  Payload Schema: {"type": "object", "properties": {"approved": {"type": "boolean"}, "note": {"type": "string"}}, "required": ["approved", "note"]}
+  Resume with: python3 -m lightflow resume --log_id=native-v075 --stage=review --resolution=APPROVE --payload='{"note": "<string>"}'
+    (--resolution=APPROVE records approved=true for you; --payload only needs: note. To decline: --resolution=REJECT --comment="<reason>".)
+
+Lightflow is paused at operator action(s) review. Follow the gate's instructions, then run 'resume'.
+exit_code=2 expected=2
+
+[cwd=/Users/niko/workspace/code/dota/lightflow; LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf001-native-cli-c76vdlkf] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow resume --log_id=native-v075 --stage=review --resolution=APPROVE '--payload={"note":"fixture"}'
+Resuming execution of lightflow starting at stage 'review'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf001-native-cli-c76vdlkf/lightflow_state_native-v075/passport.json
+
+Lightflow completed successfully!
+exit_code=0 expected=0
+
+[cwd=/Users/niko/workspace/code/dota/lightflow; LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf001-native-cli-c76vdlkf] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow status --log_id=native-v075
+Lightflow 'lf001_native_smoke' (log ID: native-v075): COMPLETED
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf001-native-cli-c76vdlkf/lightflow_state_native-v075/passport.json
+  ✅ prepare: completed
+  ✅ review: completed
+  ✅ finish: completed
+exit_code=0 expected=0
+
+native-v075 original paused SHA-256: 73ed70f1b7763d98b819aa2c95d91762b97c5a4f24ad487f9d3c3d1540df4d63
+native-v075 original completed SHA-256: 10b2cfaadfcd850318ca5b21def6a3a72f7e6bb4e9b3e45fa6081d9e17e37535
+[cwd=/private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf004-tests.uCM7VBb3/legacy; LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf001-native-cli-c76vdlkf] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow start --lightflow=/Users/niko/workspace/code/dota/lightflow/docs/extension/execution-plan/execution/evidence/LF-001/native-workflow.yaml --log_id=legacy-v074 '--payload={"number":20}'
+Starting execution of lightflow 'lf001_native_smoke'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf001-native-cli-c76vdlkf/lightflow_state_legacy-v074/passport.json
+
+Lightflow execution suspended at operator action 'review'.
+
+Instructions: Fixture only: acknowledge the synthetic result with note=fixture.
+
+Payload Schema:
+{"type": "object", "properties": {"approved": {"type": "boolean"}, "note": {"type": "string"}}, "required": ["approved", "note"]}
+
+Resume with:
+python3 -m lightflow resume --log_id=legacy-v074 --stage=review --resolution=APPROVE --payload='{"note": "<string>"}'
+  (--resolution=APPROVE records approved=true for you; --payload only needs: note. To decline: --resolution=REJECT --comment="<reason>".)
+
+Operator action: follow the Instructions above, then resume with a payload matching the Payload Schema.
+exit_code=2 expected=2
+
+[cwd=/Users/niko/workspace/code/dota/lightflow; LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf001-native-cli-c76vdlkf] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow status --log_id=legacy-v074
+Lightflow 'lf001_native_smoke' (log ID: legacy-v074): PAUSED
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf001-native-cli-c76vdlkf/lightflow_state_legacy-v074/passport.json
+  ✅ prepare: completed
+  ⏸️ review: paused
+  ⬜ finish: not started
+
+Paused at operator action 'review':
+  Instructions: Fixture only: acknowledge the synthetic result with note=fixture.
+  Payload Schema: {"type": "object", "properties": {"approved": {"type": "boolean"}, "note": {"type": "string"}}, "required": ["approved", "note"]}
+  Resume with: python3 -m lightflow resume --log_id=legacy-v074 --stage=review --resolution=APPROVE --payload='{"note": "<string>"}'
+    (--resolution=APPROVE records approved=true for you; --payload only needs: note. To decline: --resolution=REJECT --comment="<reason>".)
+
+Lightflow is paused at operator action(s) review. Follow the gate's instructions, then run 'resume'.
+exit_code=2 expected=2
+
+[cwd=/Users/niko/workspace/code/dota/lightflow; LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf001-native-cli-c76vdlkf] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow resume --log_id=legacy-v074 --stage=review --resolution=APPROVE '--payload={"note":"fixture"}'
+Resuming execution of lightflow starting at stage 'review'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf001-native-cli-c76vdlkf/lightflow_state_legacy-v074/passport.json
+
+Lightflow completed successfully!
+exit_code=0 expected=0
+
+[cwd=/Users/niko/workspace/code/dota/lightflow; LIGHTFLOW_STATE_DIR=/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf001-native-cli-c76vdlkf] /tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python -B -m lightflow status --log_id=legacy-v074
+Lightflow 'lf001_native_smoke' (log ID: legacy-v074): COMPLETED
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf001-native-cli-c76vdlkf/lightflow_state_legacy-v074/passport.json
+  ✅ prepare: completed
+  ✅ review: completed
+  ✅ finish: completed
+exit_code=0 expected=0
+
+legacy-v074 original paused SHA-256: 021de646909193908d48ffdb895ae3ee3acf405f2819c7339524754edee35641
+legacy-v074 original completed SHA-256: d5217c7f7e4fcf1afca41097272f7470b57693c109eae478b2434658c546e3d4
+PASS: native CLI and legacy Passport assertions
+
+process_exit_code=0

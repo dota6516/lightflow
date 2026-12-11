@@ -1,0 +1,609 @@
+command: [/tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python] [-B] [-m] [unittest] [discover] [-s] [tests] [-v]
+test_cold_start_adds_authoring_skill_only_to_authoring_workflow (test_context_footprint.ContextFootprintTest.test_cold_start_adds_authoring_skill_only_to_authoring_workflow) ... ok
+test_cumulative_tokens_resend_earlier_turns (test_context_footprint.ContextFootprintTest.test_cumulative_tokens_resend_earlier_turns) ... ok
+test_every_workflow_runs_to_completion_as_scripted (test_context_footprint.ContextFootprintTest.test_every_workflow_runs_to_completion_as_scripted) ... ok
+test_invocation_restores_process_state (test_context_footprint.ContextFootprintTest.test_invocation_restores_process_state) ... ok
+test_measurement_is_deterministic (test_context_footprint.ContextFootprintTest.test_measurement_is_deterministic) ... ok
+test_normalization_strips_os_and_python_version_drift (test_context_footprint.ContextFootprintTest.test_normalization_strips_os_and_python_version_drift) ... ok
+test_readme_check_reports_stale_rows_and_update_repairs_them (test_context_footprint.ContextFootprintTest.test_readme_check_reports_stale_rows_and_update_repairs_them) ... ok
+test_readme_table_matches_fresh_run (test_context_footprint.ContextFootprintTest.test_readme_table_matches_fresh_run) ... ok
+test_report_and_json_name_no_savings (test_context_footprint.ContextFootprintTest.test_report_and_json_name_no_savings) ... ok
+test_canonical_digest_and_frozen_transitive_closure (test_definition_snapshots.DefinitionSnapshotTest.test_canonical_digest_and_frozen_transitive_closure) ... ok
+test_concurrent_writers_observe_one_complete_snapshot (test_definition_snapshots.DefinitionSnapshotTest.test_concurrent_writers_observe_one_complete_snapshot) ... ok
+test_cycle_by_id_including_memoized_different_versions (test_definition_snapshots.DefinitionSnapshotTest.test_cycle_by_id_including_memoized_different_versions) ... ok
+test_environment_capture_detects_actual_installed_byte_change (test_definition_snapshots.DefinitionSnapshotTest.test_environment_capture_detects_actual_installed_byte_change) ... ok
+test_existing_invalid_target_is_preserved (test_definition_snapshots.DefinitionSnapshotTest.test_existing_invalid_target_is_preserved) ... ok
+test_explicit_root_freeze_binds_plan_source (test_definition_snapshots.DefinitionSnapshotTest.test_explicit_root_freeze_binds_plan_source) ... ok
+test_manifest_metadata_and_descendant_tampering_fail_closed (test_definition_snapshots.DefinitionSnapshotTest.test_manifest_metadata_and_descendant_tampering_fail_closed) ... ok
+test_open_rejects_replaced_snapshot_file_symlink (test_definition_snapshots.DefinitionSnapshotTest.test_open_rejects_replaced_snapshot_file_symlink) ... ok
+test_rename_failure_leaves_no_published_snapshot_and_retry_is_safe (test_definition_snapshots.DefinitionSnapshotTest.test_rename_failure_leaves_no_published_snapshot_and_retry_is_safe) ... ok
+test_resource_limits_are_checked_before_root_publish (test_definition_snapshots.DefinitionSnapshotTest.test_resource_limits_are_checked_before_root_publish) ... ok
+test_resume_requires_matching_environment_registry_policy_and_capability (test_definition_snapshots.DefinitionSnapshotTest.test_resume_requires_matching_environment_registry_policy_and_capability) ... ok
+test_sibling_reuse_and_independent_child_snapshot (test_definition_snapshots.DefinitionSnapshotTest.test_sibling_reuse_and_independent_child_snapshot) ... ok
+test_subprocess_killed_before_rename_never_publishes_partial_snapshot (test_definition_snapshots.DefinitionSnapshotTest.test_subprocess_killed_before_rename_never_publishes_partial_snapshot) ... ok
+test_unknown_exact_version_and_catalog_escape_rejected (test_definition_snapshots.DefinitionSnapshotTest.test_unknown_exact_version_and_catalog_escape_rejected) ... ok
+test_build_resume_command_payload_placeholder_from_schema (test_engine.LightflowEngineExecutionTest.test_build_resume_command_payload_placeholder_from_schema) ... ok
+test_build_resume_command_quotes_args_with_spaces (test_engine.LightflowEngineExecutionTest.test_build_resume_command_quotes_args_with_spaces) ... ok
+test_cel_ternary_and_dict_get_and_compile_ast_validation (test_engine.LightflowEngineExecutionTest.test_cel_ternary_and_dict_get_and_compile_ast_validation) ... ok
+test_compile_validates_payload_outputs_and_isolates_workflow_modules (test_engine.LightflowEngineExecutionTest.test_compile_validates_payload_outputs_and_isolates_workflow_modules) ... ok
+test_execute_action_and_suspend_at_operator_gate (test_engine.LightflowEngineExecutionTest.test_execute_action_and_suspend_at_operator_gate) ... ok
+test_poll_tick_budget_picks_the_tighter_bound (test_engine.LightflowEngineExecutionTest.test_poll_tick_budget_picks_the_tighter_bound) ... ok
+test_polling_budget_bounds_a_hung_tick_and_yields (test_engine.LightflowEngineExecutionTest.test_polling_budget_bounds_a_hung_tick_and_yields) ...   ℹ️ [s1] from_a
+  ℹ️ [s1] from_b
+  ℹ️ [fetch_stage] Fetched 42 rows
+  ⏳ [poll_stage] Stage 'poll_stage' polling timed out after 1.0s while a poll tick was still running. Yielding control back to operator/agent. State is preserved; the tick's worker thread ends with this process.
+ok
+test_polling_stage_timeout_tighter_than_budget_is_a_hard_failure (test_engine.LightflowEngineExecutionTest.test_polling_stage_timeout_tighter_than_budget_is_a_hard_failure) ...   ❌ [poll_stage] Polling tick failed: Stage 'poll_stage' exceeded timeout_seconds=1. ⚠️ Its worker thread keeps running until the process exits; a retry or rollback is only attempted once it has finished.
+ok
+test_resume_note_names_remaining_payload_keys (test_engine.LightflowEngineExecutionTest.test_resume_note_names_remaining_payload_keys) ... ok
+test_retry_polling_rollback_and_all_done_trigger (test_engine.LightflowEngineExecutionTest.test_retry_polling_rollback_and_all_done_trigger) ...   Stage 'poll_stage' failed. Executing rollback action 'rb'...
+  Rollback executed successfully: rolled back
+  Attempt 1 failed for stage 'flaky_stage': Transient network glitch. Retrying in 1.0s (capped backoff: 1.0s, backoff multiplier 2.0)...
+  ℹ️ [flaky_stage] Recovered on retry
+  ⏳ [poll_stage] Tick 1: RUNNING
+  ℹ️ [poll_stage] Tick 2: READY
+  ❌ [failing_stage] Failed after 1 attempt. Last error: Simulated database outage
+  Stage 'failing_stage' failed. Executing rollback action 'rollback_act'...
+  Rollback executed successfully: Cleaned up temp table
+  ⛔ [skipped_downstream] blocked: upstream failed
+ok
+test_completed_plus_failed_is_blocked (test_engine.NoneFailedTriggerRuleTest.test_completed_plus_failed_is_blocked) ... ok
+test_completed_plus_skipped_runs (test_engine.NoneFailedTriggerRuleTest.test_completed_plus_skipped_runs) ... ok
+test_failed_plus_unstarted_waits_for_the_straggler (test_engine.NoneFailedTriggerRuleTest.test_failed_plus_unstarted_waits_for_the_straggler) ... ok
+test_polling_policy_zero_timeout_without_max_attempts_rejected (test_engine.NoneFailedTriggerRuleTest.test_polling_policy_zero_timeout_without_max_attempts_rejected) ... ok
+test_resume_target_windows_exe_and_python_launcher (test_engine.NoneFailedTriggerRuleTest.test_resume_target_windows_exe_and_python_launcher) ... ok
+test_blocks_private_attributes_and_subscripts_and_oom_mul (test_engine.SafeCelEvaluatorTest.test_blocks_private_attributes_and_subscripts_and_oom_mul) ... ok
+test_boolean_and_null_safe_methods (test_engine.SafeCelEvaluatorTest.test_boolean_and_null_safe_methods) ... ok
+test_import_prefix_boundary_and_duplicate_stage_guard (test_engine.SafeCelEvaluatorTest.test_import_prefix_boundary_and_duplicate_stage_guard) ... ok
+test_negated_membership_operator_in_cel (test_engine.SafeCelEvaluatorTest.test_negated_membership_operator_in_cel) ... ok
+test_parse_legacy_textproto_manifest (test_engine.SchemaAndManifestParserTest.test_parse_legacy_textproto_manifest) ... ok
+test_parse_yaml_manifest (test_engine.SchemaAndManifestParserTest.test_parse_yaml_manifest) ... ok
+test_parse_yaml_raises_on_malformed_yaml_or_non_dict (test_engine.SchemaAndManifestParserTest.test_parse_yaml_raises_on_malformed_yaml_or_non_dict) ... ok
+test_passport_and_stamp_from_dict_accept_camelcase_proto_json (test_engine.SchemaAndManifestParserTest.test_passport_and_stamp_from_dict_accept_camelcase_proto_json) ... ok
+test_simple_yaml_preserves_hash_in_quotes_and_unescapes_proto (test_engine.SchemaAndManifestParserTest.test_simple_yaml_preserves_hash_in_quotes_and_unescapes_proto) ... ok
+test_single_secret_key_in_textproto_and_from_dict (test_engine.SchemaAndManifestParserTest.test_single_secret_key_in_textproto_and_from_dict) ... ok
+test_binding_sources_and_paths (test_extension_contracts.ManifestTest.test_binding_sources_and_paths) ... ok
+test_manifest_graph_limits (test_extension_contracts.ManifestTest.test_manifest_graph_limits) ... ok
+test_mixed_actions_and_review_without_gate_are_rejected (test_extension_contracts.ManifestTest.test_mixed_actions_and_review_without_gate_are_rejected) ... ok
+test_native_dispatch_matches_upstream_in_all_formats (test_extension_contracts.ManifestTest.test_native_dispatch_matches_upstream_in_all_formats) ... ok
+test_native_rejects_extension_fields_without_opt_in (test_extension_contracts.ManifestTest.test_native_rejects_extension_fields_without_opt_in) ... ok
+test_number_coercion_cannot_hide_nonfinite_policy_values (test_extension_contracts.ManifestTest.test_number_coercion_cannot_hide_nonfinite_policy_values) ... ok
+test_pure_parse_compiles_static_and_dynamic_nodes (test_extension_contracts.ManifestTest.test_pure_parse_compiles_static_and_dynamic_nodes) ... ok
+test_unknown_fields_have_precise_pointers (test_extension_contracts.ManifestTest.test_unknown_fields_have_precise_pointers) ... ok
+test_upstream_compiler_enforces_dependencies_and_expressions (test_extension_contracts.ManifestTest.test_upstream_compiler_enforces_dependencies_and_expressions) ... ok
+test_version_is_exactly_integer_one (test_extension_contracts.ManifestTest.test_version_is_exactly_integer_one) ... ok
+test_workflow_ref_has_only_upstream_stage_binding_shape (test_extension_contracts.ManifestTest.test_workflow_ref_has_only_upstream_stage_binding_shape) ... ok
+test_workflow_target_exclusivity_and_exact_versions (test_extension_contracts.ManifestTest.test_workflow_target_exclusivity_and_exact_versions) ... ok
+test_definition_handle_is_versioned_and_cannot_carry_a_locator (test_extension_contracts.PublicContractsTest.test_definition_handle_is_versioned_and_cannot_carry_a_locator) ... ok
+test_outcomes_have_exclusive_payloads_and_diagnostics_are_serializable (test_extension_contracts.PublicContractsTest.test_outcomes_have_exclusive_payloads_and_diagnostics_are_serializable) ... ok
+test_workflow_plan_v1_declares_public_fields (test_extension_contracts.PublicContractsTest.test_workflow_plan_v1_declares_public_fields) ... ok
+test_gate_schema_is_checked_even_when_encoded_as_json_string (test_extension_contracts.RestrictedSchemaTest.test_gate_schema_is_checked_even_when_encoded_as_json_string) ... ok
+test_references_and_unapproved_keywords_are_rejected (test_extension_contracts.RestrictedSchemaTest.test_references_and_unapproved_keywords_are_rejected) ... ok
+test_schema_limits_and_wrong_keyword_types (test_extension_contracts.RestrictedSchemaTest.test_schema_limits_and_wrong_keyword_types) ... ok
+test_schema_subset_and_validation (test_extension_contracts.RestrictedSchemaTest.test_schema_subset_and_validation) ... ok
+test_sensitive_values_are_excluded_from_diagnostics (test_extension_contracts.RestrictedSchemaTest.test_sensitive_values_are_excluded_from_diagnostics) ... ok
+test_file_size_is_bounded (test_extension_contracts.SafeDocumentTest.test_file_size_is_bounded) ... ok
+test_lexical_and_nested_limits (test_extension_contracts.SafeDocumentTest.test_lexical_and_nested_limits) ... ok
+test_missing_extension_dependencies_fail_closed (test_extension_contracts.SafeDocumentTest.test_missing_extension_dependencies_fail_closed) ... ok
+test_unversioned_json_and_empty_file (test_extension_contracts.SafeDocumentTest.test_unversioned_json_and_empty_file) ... ok
+test_yaml_preserves_json_data_types (test_extension_contracts.SafeDocumentTest.test_yaml_preserves_json_data_types) ... ok
+test_allowed_import_prefixes_blocks_manifest_local_module_shadowing (test_hardening.HardeningTest.test_allowed_import_prefixes_blocks_manifest_local_module_shadowing)
+When allowed_import_prefixes is set, manifest-local files cannot shadow allowlisted packages. ... ok
+test_approve_with_approved_false_is_rejected_as_contradictory (test_hardening.HardeningTest.test_approve_with_approved_false_is_rejected_as_contradictory) ... ok
+test_cascade_false_rearms_only_target_while_default_cascades (test_hardening.HardeningTest.test_cascade_false_rearms_only_target_while_default_cascades) ...   ℹ️ [always_cleanup] ALL_DONE cleanup finished
+  ℹ️ [s1] TRUSTED_EXECUTED
+Starting execution of lightflow 'gate_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_hmzpb5oy/lightflow_state_gate_run/passport.json
+  ℹ️ [first] ok done
+Resuming execution of lightflow starting at stage 'human_gate'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_hmzpb5oy/lightflow_state_gate_run/passport.json
+  ℹ️ [after] ok done
+
+Lightflow completed successfully!
+Starting execution of lightflow 'chain_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_3n1hgvbx/lightflow_state_chain_run/passport.json
+  ❌ [two] Failed after 1 attempt. Last error: step 2 broken
+  ⛔ [three] blocked: upstream failed
+ok
+test_cel_modulo_is_numeric_only_and_results_are_capped (test_hardening.HardeningTest.test_cel_modulo_is_numeric_only_and_results_are_capped) ... ok
+test_cel_string_formats_booleans_lowercase_and_rejects_bool_as_int (test_hardening.HardeningTest.test_cel_string_formats_booleans_lowercase_and_rejects_bool_as_int) ... ok
+test_cel_ternary_inside_dict_and_set_literals (test_hardening.HardeningTest.test_cel_ternary_inside_dict_and_set_literals) ... ok
+test_cli_version_sync_and_dispatch_edge_cases (test_hardening.HardeningTest.test_cli_version_sync_and_dispatch_edge_cases) ... ok
+test_current_operator_records_env_override_and_agent_conversation (test_hardening.HardeningTest.test_current_operator_records_env_override_and_agent_conversation) ... ok
+test_direct_execute_stage_does_not_stamp_paused_or_unspecified_child (test_hardening.HardeningTest.test_direct_execute_stage_does_not_stamp_paused_or_unspecified_child) ... ok
+test_effective_status_prefers_reason_and_anchors_legacy_fallback (test_hardening.HardeningTest.test_effective_status_prefers_reason_and_anchors_legacy_fallback) ... ok
+test_explicit_operator_keeps_session_provenance_in_stamps (test_hardening.HardeningTest.test_explicit_operator_keeps_session_provenance_in_stamps) ... ok
+test_failure_is_printed_and_gate_does_not_halt_independent_stages (test_hardening.HardeningTest.test_failure_is_printed_and_gate_does_not_halt_independent_stages) ... 
+Lightflow failed. Root failure(s): two
+❌ Root failure(s):
+  - two: Failed after 1 attempt. Last error: step 2 broken
+⛔ Blocked downstream (not run): three
+
+Resume after fixing the root cause (preserves completed stages):
+  lightflow resume --log_id=chain_run
+Re-armed failed stage(s): three
+Resuming execution of lightflow 'chain_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_3n1hgvbx/lightflow_state_chain_run/passport.json
+  ℹ️ [three] step 3 ok
+
+Lightflow completed successfully!
+Starting execution of lightflow 'gate_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_i_p2_qwq/lightflow_state_prov_run/passport.json
+  ℹ️ [first] ok done
+Resuming execution of lightflow starting at stage 'human_gate'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_i_p2_qwq/lightflow_state_prov_run/passport.json
+  ℹ️ [after] ok done
+
+Lightflow completed successfully!
+Re-armed failed stage(s): a
+Resuming execution of lightflow 'probe'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_q3skt5xj/lightflow_state_probe/passport.json
+  ❌ [a] Failed after 1 attempt. Last error: real failure (no-pw)
+ok
+test_failure_message_containing_yield_marker_is_still_a_failure (test_hardening.HardeningTest.test_failure_message_containing_yield_marker_is_still_a_failure) ... 
+Lightflow failed. Root failure(s): a
+❌ Root failure(s):
+  - a: Failed after 1 attempt. Last error: real failure (no-pw)
+⏸️ Open gate(s), still awaiting a decision: gate
+
+Resume after fixing the root cause (preserves completed stages):
+  lightflow resume --log_id=probe
+Starting execution of lightflow 'marker_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_1pk3u0up/lightflow_state_marker_run/passport.json
+  ❌ [a] Failed after 1 attempt. Last error: upstream said: Yielding control back to operator/agent
+ok
+test_fallback_yaml_flow_list_quoting_escapes_and_flow_mapping_items (test_hardening.HardeningTest.test_fallback_yaml_flow_list_quoting_escapes_and_flow_mapping_items) ... ok
+test_fallback_yaml_parses_the_supported_subset (test_hardening.HardeningTest.test_fallback_yaml_parses_the_supported_subset) ... ok
+test_fallback_yaml_rejects_unsupported_syntax_instead_of_guessing (test_hardening.HardeningTest.test_fallback_yaml_rejects_unsupported_syntax_instead_of_guessing) ... ok
+test_local_action_module_reloads_when_edited_on_disk (test_hardening.HardeningTest.test_local_action_module_reloads_when_edited_on_disk) ... 
+Lightflow failed. Root failure(s): a
+❌ Root failure(s):
+  - a: Failed after 1 attempt. Last error: upstream said: Yielding control back to operator/agent
+
+Resume after fixing the root cause (preserves completed stages):
+  lightflow resume --log_id=marker_run
+Starting execution of lightflow 'hot_reload'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_07rulksf/lightflow_state_hot_run/passport.json
+  ❌ [s1] Failed after 1 attempt. Last error: buggy v1
+ok
+test_manifest_rejects_unknown_fields_with_did_you_mean_hint (test_hardening.HardeningTest.test_manifest_rejects_unknown_fields_with_did_you_mean_hint) ... ok
+test_mermaid_collision_free_ids_and_empty_rollback_msg_and_timeout (test_hardening.HardeningTest.test_mermaid_collision_free_ids_and_empty_rollback_msg_and_timeout) ... 
+Lightflow failed. Root failure(s): s1
+❌ Root failure(s):
+  - s1: Failed after 1 attempt. Last error: buggy v1
+
+Resume after fixing the root cause (preserves completed stages):
+  lightflow resume --log_id=hot_run
+Re-armed failed stage(s): s1
+Resuming execution of lightflow 'hot_reload'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_07rulksf/lightflow_state_hot_run/passport.json
+  ℹ️ [s1] fixed v2
+
+Lightflow completed successfully!
+  ❌ [build-api] Failed after 1 attempt. Last error: step 2 broken
+ok
+test_missing_dependency_is_named_not_blamed_on_manifest_path (test_hardening.HardeningTest.test_missing_dependency_is_named_not_blamed_on_manifest_path) ...   Stage 'build-api' failed. Executing rollback action 'slow_rb'...
+  Rollback failed: Stage 'build-api' exceeded timeout_seconds=1. ⚠️ Its worker thread keeps running until the process exits; a retry or rollback is only attempted once it has finished.
+Starting execution of lightflow 'broken_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_bf0xazrw/lightflow_state_dep_run/passport.json
+  ❌ [only] Engine error: Action module 'broken_acts' (action 'go') imports 'requestz_not_installed', which is not installed in this Python environment (/tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python). Install it, or guard the import. Import errors are not retried.
+ok
+test_multi_gate_required_fields_do_not_leak_from_earlier_gates (test_hardening.HardeningTest.test_multi_gate_required_fields_do_not_leak_from_earlier_gates) ... ok
+test_passport_version_written_legacy_defaulted_and_future_rejected (test_hardening.HardeningTest.test_passport_version_written_legacy_defaulted_and_future_rejected) ... ok
+test_polling_tick_timeout_does_not_race_rollback (test_hardening.HardeningTest.test_polling_tick_timeout_does_not_race_rollback) ... 
+Lightflow failed. Root failure(s): only
+❌ Root failure(s):
+  - only: Engine error: Action module 'broken_acts' (action 'go') imports 'requestz_not_installed', which is not installed in this Python environment (/tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python). Install it, or guard the import. Import errors are not retried.
+
+Resume after fixing the root cause (preserves completed stages):
+  lightflow resume --log_id=dep_run
+Starting execution of lightflow 'two_gates_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_x2r6axg1/lightflow_state_two_gates_run/passport.json
+Resuming execution of lightflow starting at stage 'gate_1'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_x2r6axg1/lightflow_state_two_gates_run/passport.json
+Resuming execution of lightflow starting at stage 'gate_2'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_x2r6axg1/lightflow_state_two_gates_run/passport.json
+
+Lightflow completed successfully!
+Starting execution of lightflow 'tick_race'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_lbfd0kv_/lightflow_state_tick_race/passport.json
+  ❌ [watch] Polling tick failed: Stage 'watch' exceeded timeout_seconds=1. ⚠️ Its worker thread keeps running until the process exits; a retry or rollback is only attempted once it has finished.
+ok
+test_posix_lock_inode_verification_and_unlink_while_locked (test_hardening.HardeningTest.test_posix_lock_inode_verification_and_unlink_while_locked) ... ok
+test_replace_prechecks_length_cap_and_interrupted_stage_warns_on_resume (test_hardening.HardeningTest.test_replace_prechecks_length_cap_and_interrupted_stage_warns_on_resume) ... ok
+test_reserved_outputs_key_rejected_in_payload_and_stripped_from_actions (test_hardening.HardeningTest.test_reserved_outputs_key_rejected_in_payload_and_stripped_from_actions) ... ok
+test_secret_keys_are_redacted_in_shared_output_only (test_hardening.HardeningTest.test_secret_keys_are_redacted_in_shared_output_only) ... ok
+test_start_force_preserves_held_lockfile_inode (test_hardening.HardeningTest.test_start_force_preserves_held_lockfile_inode) ... ok
+test_stdlib_json_schema_distinguishes_bool_from_int_in_const_and_enum (test_hardening.HardeningTest.test_stdlib_json_schema_distinguishes_bool_from_int_in_const_and_enum) ... ok
+test_syntax_error_in_action_module_fails_without_retry (test_hardening.HardeningTest.test_syntax_error_in_action_module_fails_without_retry) ...   ⚠️ Rollback 'undo' skipped: a timed-out attempt is still running and rolling back now could race it. Verify by hand.
+
+Lightflow failed. Root failure(s): watch
+❌ Root failure(s):
+  - watch: Polling tick failed: Stage 'watch' exceeded timeout_seconds=1. ⚠️ Its worker thread keeps running until the process exits; a retry or rollback is only attempted once it has finished.
+
+Resume after fixing the root cause (preserves completed stages):
+  lightflow resume --log_id=tick_race
+Starting execution of lightflow 'gate_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_3n2zcbj9/lightflow_state_forged_resume/passport.json
+  ℹ️ [first] ok done
+Starting execution of lightflow 'clobber_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_3n2zcbj9/lightflow_state_clobber_run/passport.json
+  ℹ️ [s1] ok done
+  ℹ️ [s2] tried to clobber outputs
+
+Lightflow completed successfully!
+Starting execution of lightflow 'force_lock_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_jvcweyi_/lightflow_state_force_lock_run/passport.json
+  ℹ️ [s1] ok done
+
+Lightflow completed successfully!
+⚠️ --force discarded the previous state of 'force_lock_run': 1 completed stage(s) (s1), 2 stamp(s) of history. (`resume` would have kept the completed stages.)
+Starting execution of lightflow 'force_lock_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_jvcweyi_/lightflow_state_force_lock_run/passport.json
+  ℹ️ [s1] ok done
+
+Lightflow completed successfully!
+Starting execution of lightflow 'broken_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_4gnnsr3o/lightflow_state_syntax_run/passport.json
+  ❌ [only] Engine error: Cannot import 'broken_acts.go' for action 'go': SyntaxError: expected ':' (broken_acts.py, line 1). Import errors are not retried.
+ok
+test_timed_out_attempt_is_not_retried_or_rolled_back_while_alive (test_hardening.HardeningTest.test_timed_out_attempt_is_not_retried_or_rolled_back_while_alive) ... 
+Lightflow failed. Root failure(s): only
+❌ Root failure(s):
+  - only: Engine error: Cannot import 'broken_acts.go' for action 'go': SyntaxError: expected ':' (broken_acts.py, line 1). Import errors are not retried.
+
+Resume after fixing the root cause (preserves completed stages):
+  lightflow resume --log_id=syntax_run
+Starting execution of lightflow 'race'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_1m933z8w/lightflow_state_race/passport.json
+  ❌ [deploy] Stage 'deploy' exceeded timeout_seconds=1. ⚠️ Its worker thread keeps running until the process exits; a retry or rollback is only attempted once it has finished. Not retried: that attempt was still running when the backoff ended, and a second one would overlap it.
+ok
+test_two_gates_park_independently_and_list_agrees_with_status (test_hardening.HardeningTest.test_two_gates_park_independently_and_list_agrees_with_status) ...   ⚠️ Rollback 'undo' skipped: a timed-out attempt is still running and rolling back now could race it. Verify by hand.
+
+Lightflow failed. Root failure(s): deploy
+❌ Root failure(s):
+  - deploy: Stage 'deploy' exceeded timeout_seconds=1. ⚠️ Its worker thread keeps running until the process exits; a retry or rollback is only attempted once it has finished. Not retried: that attempt was still running when the backoff ended, and a second one would overlap it.
+
+Resume after fixing the root cause (preserves completed stages):
+  lightflow resume --log_id=race
+Starting execution of lightflow 'two_gates'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_8xcvvi66/lightflow_state_two_gates/passport.json
+  ❌ [boom] Failed after 1 attempt. Last error: real failure (no-pw)
+ok
+test_unknown_enum_values_are_rejected_not_defaulted (test_hardening.HardeningTest.test_unknown_enum_values_are_rejected_not_defaulted) ... ok
+test_utf8_stdio_reconfigure_and_payload_file_and_split_json_argv (test_hardening.HardeningTest.test_utf8_stdio_reconfigure_and_payload_file_and_split_json_argv) ... ok
+test_visualizer_single_pass_substitution_blocks_placeholder_expansion (test_hardening.HardeningTest.test_visualizer_single_pass_substitution_blocks_placeholder_expansion) ... ok
+test_all_done_cleanup_reruns_after_failed_stage_is_rearmed (test_lib.DayTwoOperationsTest.test_all_done_cleanup_reruns_after_failed_stage_is_rearmed) ... ok
+test_all_done_cleanup_reruns_after_gate_reopen (test_lib.DayTwoOperationsTest.test_all_done_cleanup_reruns_after_gate_reopen) ... ok
+test_did_you_mean_for_stage_and_action_typos (test_lib.DayTwoOperationsTest.test_did_you_mean_for_stage_and_action_typos) ... ok
+test_dry_run_may_seed_outputs_but_start_may_not (test_lib.DayTwoOperationsTest.test_dry_run_may_seed_outputs_but_start_may_not) ... ok
+test_explicit_lightflow_of_other_workflow_is_not_adopted (test_lib.DayTwoOperationsTest.test_explicit_lightflow_of_other_workflow_is_not_adopted) ... ok
+test_explicit_lightflow_on_moved_manifest_is_re_recorded (test_lib.DayTwoOperationsTest.test_explicit_lightflow_on_moved_manifest_is_re_recorded) ... ok
+test_force_prints_what_it_discards (test_lib.DayTwoOperationsTest.test_force_prints_what_it_discards) ... ok
+test_list_marks_missing_manifest (test_lib.DayTwoOperationsTest.test_list_marks_missing_manifest) ... ok
+test_python_import_error_explains_manifest_relative_resolution (test_lib.DayTwoOperationsTest.test_python_import_error_explains_manifest_relative_resolution) ... ok
+test_resume_command_is_cwd_independent_and_pasteable (test_lib.DayTwoOperationsTest.test_resume_command_is_cwd_independent_and_pasteable) ... ok
+test_rollback_failure_is_called_out_in_footer (test_lib.DayTwoOperationsTest.test_rollback_failure_is_called_out_in_footer) ... ok
+test_status_not_found_names_the_state_dir (test_lib.DayTwoOperationsTest.test_status_not_found_names_the_state_dir) ... ok
+test_dry_run_does_not_claim_missing_dry_run_param_when_upstream_unsimulated (test_lib.DryRunDiagnosticsTest.test_dry_run_does_not_claim_missing_dry_run_param_when_upstream_unsimulated) ... ok
+test_dry_run_marks_would_fail_and_lists_unused_actions (test_lib.DryRunDiagnosticsTest.test_dry_run_marks_would_fail_and_lists_unused_actions) ... ok
+test_dry_run_seed_hint_survives_upstream_deferral (test_lib.DryRunDiagnosticsTest.test_dry_run_seed_hint_survives_upstream_deferral) ... ok
+test_none_failed_joins_after_complementary_branches (test_lib.DryRunDiagnosticsTest.test_none_failed_joins_after_complementary_branches) ... ok
+test_none_failed_still_cascades_failures (test_lib.DryRunDiagnosticsTest.test_none_failed_still_cascades_failures) ... ok
+test_notifications_default_to_milestones (test_lib.DryRunDiagnosticsTest.test_notifications_default_to_milestones) ... ok
+test_runtime_failure_on_unseeded_key_suggests_payload (test_lib.DryRunDiagnosticsTest.test_runtime_failure_on_unseeded_key_suggests_payload) ... ok
+test_verbose_status_reports_stage_durations (test_lib.DryRunDiagnosticsTest.test_verbose_status_reports_stage_durations) ... ok
+test_bare_resume_on_rejected_gate_only_reopens (test_lib.FailurePathsTest.test_bare_resume_on_rejected_gate_only_reopens) ... ok
+test_dry_run_prints_policies_and_json_payload (test_lib.FailurePathsTest.test_dry_run_prints_policies_and_json_payload) ... ok
+test_fractional_backoff_is_rejected_with_raw_value (test_lib.FailurePathsTest.test_fractional_backoff_is_rejected_with_raw_value) ... ok
+test_polling_yield_is_waiting_exit_5_without_collateral (test_lib.FailurePathsTest.test_polling_yield_is_waiting_exit_5_without_collateral) ... ok
+test_rejected_gate_footer_and_one_call_reopen (test_lib.FailurePathsTest.test_rejected_gate_footer_and_one_call_reopen) ... ok
+test_resume_with_resolution_but_no_stage_refuses_without_mutation (test_lib.FailurePathsTest.test_resume_with_resolution_but_no_stage_refuses_without_mutation) ... 
+Lightflow failed. Root failure(s): boom
+❌ Root failure(s):
+  - boom: Failed after 1 attempt. Last error: real failure (no-pw)
+⏸️ Open gate(s), still awaiting a decision: gate_a, gate_b
+
+Resume after fixing the root cause (preserves completed stages):
+  lightflow resume --log_id=two_gates
+Resuming execution of lightflow starting at stage 'gate_a'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_8xcvvi66/lightflow_state_two_gates/passport.json
+  ℹ️ [after_a] ok done
+
+Lightflow failed. Root failure(s): boom
+❌ Root failure(s):
+  - boom: Failed after 1 attempt. Last error: real failure (no-pw)
+⏸️ Open gate(s), still awaiting a decision: gate_b
+
+Resume after fixing the root cause (preserves completed stages):
+  lightflow resume --log_id=two_gates
+Starting execution of lightflow 'simple_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_f5348sbb/lightflow_state_run_at_file/passport.json
+  ℹ️ [s1] ok done
+
+Lightflow completed successfully!
+Starting execution of lightflow 'simple_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_hardening_f5348sbb/lightflow_state_run_split_tokens/passport.json
+  ℹ️ [s1] ok done
+
+Lightflow completed successfully!
+Starting execution of lightflow 'day2_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_test_targr8ve/state/lightflow_state_ad/passport.json
+  ℹ️ [prep] scan emitted 42
+=== DRY RUN: w ===
+Initial Payload: {}
+
+=== DRY RUN: w ===
+Initial Payload: {}
+
+Starting execution of lightflow 'day2_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_test_xa4b1um2/state/lightflow_state_dym/passport.json
+  ℹ️ [prep] scan emitted 42
+Starting execution of lightflow 'day2_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_test_qpazukew/state/lightflow_state_keep/passport.json
+  ℹ️ [prep] scan emitted 42
+Starting execution of lightflow 'day2_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_test__0drdkwv/state/lightflow_state_mv/passport.json
+  ℹ️ [prep] scan emitted 42
+↻ cleanup re-armed: its ALL_DONE rule ran it after the rejection; it will run again at the end.
+Re-opening rejected gate 'gate' to apply your decision...
+Resuming execution of lightflow starting at stage 'gate'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_test__0drdkwv/state/lightflow_state_mv/passport.json
+  ℹ️ [promote] scan emitted 42
+  ℹ️ [cleanup] cleanup run 2
+
+Lightflow completed successfully!
+Starting execution of lightflow 'day2_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_test_fjmklf60/state/lightflow_state_fo/passport.json
+  ℹ️ [prep] scan emitted 42
+Starting execution of lightflow 'day2_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_test_3ffk42i8/state/lightflow_state_ls/passport.json
+  ℹ️ [prep] scan emitted 42
+Starting execution of lightflow 'reject_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_test_r30gw5vb/lightflow_state_rej2/passport.json
+Resuming execution after rejection of stage 'gate'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_test_r30gw5vb/lightflow_state_rej2/passport.json
+
+🛑 Lightflow stopped: operator gate 'gate' was rejected (Rejected by niko.).
+Nothing to fix. To re-open the gate and decide again in one call:
+  lightflow resume --log_id=rej2 --stage=gate --resolution=APPROVE --payload='{...}'
+(or just lightflow resume --log_id=rej2 --stage=gate to re-open it and pause there).
+Re-opening rejected gate 'gate' (no --payload/--resolution given, so it pauses there; pass them to decide in one call).
+Re-armed failed stage(s): gate
+Resuming execution of lightflow 'reject_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_test_r30gw5vb/lightflow_state_rej2/passport.json
+Starting execution of lightflow 'reject_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_test_u7w00j_8/lightflow_state_rej_run/passport.json
+Re-opening rejected gate 'gate' to apply your decision...
+Resuming execution of lightflow starting at stage 'gate'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_test_u7w00j_8/lightflow_state_rej_run/passport.json
+  ℹ️ [ship] scan emitted 42
+
+Lightflow completed successfully!
+Starting execution of lightflow 'reject_no_stage_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_test_8anwwkxj/lightflow_state_rns/passport.json
+  ❌ [broken] Failed after 1 attempt. Last error: promotion API returned 503
+  ⛔ [after] blocked: upstream failed
+
+Lightflow failed. Root failure(s): broken
+❌ Root failure(s):
+  - broken: Failed after 1 attempt. Last error: promotion API returned 503
+⛔ Blocked downstream (not run): after
+
+Resume after fixing the root cause (preserves completed stages):
+  lightflow resume --log_id=rns
+Re-armed failed stage(s): broken (+1 downstream: after)
+Resuming execution of lightflow 'reject_no_stage_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_test_8anwwkxj/lightflow_state_rns/passport.json
+  ❌ [broken] Failed after 1 attempt. Last error: promotion API returned 503
+  ⛔ [after] blocked: upstream failed
+ok
+test_second_start_while_locked_is_running_error (test_lib.FailurePathsTest.test_second_start_while_locked_is_running_error) ... ok
+test_start_with_broken_manifest_leaves_no_orphan_lock (test_lib.FailurePathsTest.test_start_with_broken_manifest_leaves_no_orphan_lock) ... ok
+test_timeout_message_warns_about_lingering_thread (test_lib.FailurePathsTest.test_timeout_message_warns_about_lingering_thread) ... 
+Lightflow failed. Root failure(s): broken
+❌ Root failure(s):
+  - broken: Failed after 1 attempt. Last error: promotion API returned 503
+⛔ Blocked downstream (not run): after
+
+Resume after fixing the root cause (preserves completed stages):
+  lightflow resume --log_id=rns
+Starting execution of lightflow 'lock_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_test_n2mc7hcm/lightflow_state_lock_run/passport.json
+  ℹ️ [a] scan emitted 42
+
+Lightflow completed successfully!
+  ❌ [slow] Stage 'slow' exceeded timeout_seconds=1. ⚠️ Its worker thread keeps running until the process exits; a retry or rollback is only attempted once it has finished.
+ok
+test_list_shows_runs_states_and_orphan_locks (test_lib.ListAndManifestTrackingTest.test_list_shows_runs_states_and_orphan_locks) ... ok
+test_resume_infers_manifest_and_reports_moved_manifest (test_lib.ListAndManifestTrackingTest.test_resume_infers_manifest_and_reports_moved_manifest) ... ok
+test_start_records_manifest_and_status_infers_it (test_lib.ListAndManifestTrackingTest.test_start_records_manifest_and_status_infers_it) ... ok
+test_status_without_lightflow_on_legacy_passport_is_explicit (test_lib.ListAndManifestTrackingTest.test_status_without_lightflow_on_legacy_passport_is_explicit) ... ok
+test_bare_stage_notifications_and_explicit_stdout_info (test_lib.PassportAndLightflowRunnerTest.test_bare_stage_notifications_and_explicit_stdout_info) ... ok
+test_create_lightflow_smoke_tests_actions_and_checks_upstream_outputs (test_lib.PassportAndLightflowRunnerTest.test_create_lightflow_smoke_tests_actions_and_checks_upstream_outputs) ... ok
+test_dry_run_cascades_skip_and_previews_polling (test_lib.PassportAndLightflowRunnerTest.test_dry_run_cascades_skip_and_previews_polling) ... ok
+test_included_examples_and_stdlib_cli_dispatcher (test_lib.PassportAndLightflowRunnerTest.test_included_examples_and_stdlib_cli_dispatcher) ... Starting execution of lightflow 'hn_digest'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_oss_test_4tspr5lw/lightflow_state_hn_live_fail/passport.json
+  Attempt 1 failed for stage 'fetch_top_stories': Live fetch failed: network down. Fix connectivity (retry_policy applies), or pass --payload='{"offline": true}' to use the bundled fixture.. Retrying in 0.9s (capped backoff: 1.0s, backoff multiplier 2.0)...
+  Attempt 2 failed for stage 'fetch_top_stories': Live fetch failed: network down. Fix connectivity (retry_policy applies), or pass --payload='{"offline": true}' to use the bundled fixture.. Retrying in 2.0s (capped backoff: 2.0s, backoff multiplier 2.0)...
+  ❌ [fetch_top_stories] Failed after 3 attempts. Last error: Live fetch failed: network down. Fix connectivity (retry_policy applies), or pass --payload='{"offline": true}' to use the bundled fixture.
+  ⛔ [editorial_gate] blocked: upstream failed
+  ⛔ [publish_digest] blocked: upstream failed
+ok
+test_passport_manager_blocks_path_traversal_and_non_state_dirs (test_lib.PassportAndLightflowRunnerTest.test_passport_manager_blocks_path_traversal_and_non_state_dirs) ... ok
+test_payload_file_missing_is_reported_with_flag_context (test_lib.PassportAndLightflowRunnerTest.test_payload_file_missing_is_reported_with_flag_context) ... ok
+test_polling_gate_timeout_prints_operator_yield_notice (test_lib.PassportAndLightflowRunnerTest.test_polling_gate_timeout_prints_operator_yield_notice) ... ok
+test_resume_target_reflects_invocation_style (test_lib.PassportAndLightflowRunnerTest.test_resume_target_reflects_invocation_style) ... ok
+test_stage_timeout_allows_all_done_cleanup_in_engine_loop (test_lib.PassportAndLightflowRunnerTest.test_stage_timeout_allows_all_done_cleanup_in_engine_loop) ... 
+Lightflow failed. Root failure(s): fetch_top_stories
+❌ Root failure(s):
+  - fetch_top_stories: Failed after 3 attempts. Last error: Live fetch failed: network down. Fix connectivity (retry_policy applies), or pass --payload='{"offline": true}' to use the bundled fixture.
+⛔ Blocked downstream (not run): editorial_gate, publish_digest
+
+Resume after fixing the root cause (preserves completed stages):
+  lightflow resume --log_id=hn_live_fail
+Resuming execution of lightflow starting at stage 'editorial_gate'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_oss_test_4tspr5lw/lightflow_state_hn_test_run/passport.json
+  ℹ️ [publish_digest] Published 2-story Markdown digest to '/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_oss_test_4tspr5lw/hn_digest.md'.
+
+Lightflow completed successfully!
+Starting execution of lightflow 'pypi_upgrade_guard'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_oss_test_4tspr5lw/lightflow_state_pypi_test_run/passport.json
+  ℹ️ [audit_pypi_versions] Audited 1 packages via offline_fixture: PyYAML (6.0 -> 6.0.2).
+  ❌ [timed_out_stage] Stage 'timed_out_stage' timed out
+ok
+test_start_force_validates_manifest_before_deleting_state (test_lib.PassportAndLightflowRunnerTest.test_start_force_validates_manifest_before_deleting_state) ... ok
+test_start_suspend_resume_approve_and_visualize (test_lib.PassportAndLightflowRunnerTest.test_start_suspend_resume_approve_and_visualize) ... ok
+test_status_notification_omits_mermaid_diagram (test_lib.PassportAndLightflowRunnerTest.test_status_notification_omits_mermaid_diagram) ... ok
+test_subgraph_rearm_preserves_completed_upstream_stages (test_lib.PassportAndLightflowRunnerTest.test_subgraph_rearm_preserves_completed_upstream_stages) ...   ℹ️ [cleanup_stage] Step 3 done
+
+Lightflow failed. Root failure(s): timed_out_stage
+❌ Root failure(s):
+  - timed_out_stage: Stage 'timed_out_stage' timed out
+
+Resume after fixing the root cause (preserves completed stages):
+  lightflow resume --log_id=timeout_all_done_run
+Successfully cleaned up state for log ID: preserve_run (removed /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_oss_test_1h0p2fe4/lightflow_state_preserve_run; external workflow artifacts on disk are untouched)
+Starting execution of lightflow 'approval_pipeline'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_oss_test_gtlje5lz/lightflow_state_run_gate_1/passport.json
+  ℹ️ [extract] Step 1 done
+Resuming execution of lightflow starting at stage 'human_gate'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_oss_test_gtlje5lz/lightflow_state_run_gate_1/passport.json
+  ℹ️ [load] Step 3 done
+
+Lightflow completed successfully!
+Starting execution of lightflow 'rearm_pipeline'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_oss_test_s5mdbzlp/lightflow_state_rearm_run/passport.json
+  ℹ️ [s1] Step 1 done
+  ❌ [s2] Failed after 1 attempt. Last error: Step 2 broken
+  ⛔ [s3] blocked: upstream failed
+ok
+test_trigger_rule_notifies_only_terminal_outcomes (test_lib.PassportAndLightflowRunnerTest.test_trigger_rule_notifies_only_terminal_outcomes) ... 
+Lightflow failed. Root failure(s): s2
+❌ Root failure(s):
+  - s2: Failed after 1 attempt. Last error: Step 2 broken
+⛔ Blocked downstream (not run): s3
+
+Resume after fixing the root cause (preserves completed stages):
+  lightflow resume --log_id=rearm_run
+Re-armed failed stage(s): s2 (+1 downstream: s3)
+Resuming execution of lightflow 'rearm_pipeline'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_oss_test_s5mdbzlp/lightflow_state_rearm_run/passport.json
+  ℹ️ [s2] Step 2 repaired
+  ℹ️ [s3] Step 3 done
+
+Lightflow completed successfully!
+  ⏭️ [s] skipped: reason
+  ⏭️ [s] skipped: reason
+ok
+test_unknown_flag_is_reported_with_suggestions (test_lib.PassportAndLightflowRunnerTest.test_unknown_flag_is_reported_with_suggestions) ... ok
+test_windows_msvcrt_lock_fallback_and_cross_drive_commonpath (test_lib.PassportAndLightflowRunnerTest.test_windows_msvcrt_lock_fallback_and_cross_drive_commonpath) ... ok
+test_merge_reports_collisions_and_provenance (test_lib.PayloadCollisionTest.test_merge_reports_collisions_and_provenance) ... ok
+test_overwrite_nobody_reads_at_top_level_is_quiet (test_lib.PayloadCollisionTest.test_overwrite_nobody_reads_at_top_level_is_quiet) ... ok
+test_polling_ticks_do_not_warn_about_their_own_progress (test_lib.PayloadCollisionTest.test_polling_ticks_do_not_warn_about_their_own_progress) ... ok
+test_run_dry_run_and_verbose_status_surface_collisions (test_lib.PayloadCollisionTest.test_run_dry_run_and_verbose_status_surface_collisions) ... ok
+test_answering_gate_rearms_yielded_poll_without_collateral (test_lib.RunStateContractTest.test_answering_gate_rearms_yielded_poll_without_collateral) ... ok
+test_cli_wrapper_preserves_string_annotated_flags (test_lib.RunStateContractTest.test_cli_wrapper_preserves_string_annotated_flags) ... ok
+test_dry_run_marks_missing_action_attribute_would_fail (test_lib.RunStateContractTest.test_dry_run_marks_missing_action_attribute_would_fail) ... ok
+test_dry_run_retry_line_matches_engine_defaults (test_lib.RunStateContractTest.test_dry_run_retry_line_matches_engine_defaults) ... ok
+test_list_accepts_explicit_state_dir_outside_env_sandbox (test_lib.RunStateContractTest.test_list_accepts_explicit_state_dir_outside_env_sandbox) ... ok
+test_list_distinguishes_waiting_and_rejected_from_failed (test_lib.RunStateContractTest.test_list_distinguishes_waiting_and_rejected_from_failed) ... ok
+test_missing_key_hint_handles_subscript_syntax (test_lib.RunStateContractTest.test_missing_key_hint_handles_subscript_syntax) ... ok
+test_rearm_clears_rollback_outputs_and_rejected_gate_shows_schema_hint (test_lib.RunStateContractTest.test_rearm_clears_rollback_outputs_and_rejected_gate_shows_schema_hint) ... ok
+test_reopen_drops_top_level_keys_the_gate_mirrored (test_lib.RunStateContractTest.test_reopen_drops_top_level_keys_the_gate_mirrored) ... ok
+test_resume_unknown_run_is_not_found_and_cleanup_lock_is_running (test_lib.RunStateContractTest.test_resume_unknown_run_is_not_found_and_cleanup_lock_is_running) ... ok
+test_start_with_missing_manifest_path_is_a_clear_error (test_lib.RunStateContractTest.test_start_with_missing_manifest_path_is_a_clear_error) ... ok
+test_visualize_infers_manifest_from_log_id (test_lib.RunStateContractTest.test_visualize_infers_manifest_from_log_id) ... ok
+test_visualizer_defines_every_utility_class_it_uses (test_lib.RunStateContractTest.test_visualizer_defines_every_utility_class_it_uses) ... ok
+test_yield_parks_its_branch_but_independent_branches_continue (test_lib.RunStateContractTest.test_yield_parks_its_branch_but_independent_branches_continue) ... ok
+test_already_reported_outcomes_are_not_printed_twice (test_lib.RunnerExitCodeTest.test_already_reported_outcomes_are_not_printed_twice) ... ok
+test_run_states_map_to_exit_codes (test_lib.RunnerExitCodeTest.test_run_states_map_to_exit_codes) ... ok
+test_all_done_stage_failing_after_a_failure_is_a_root_failure (test_lib.StatusStateTest.test_all_done_stage_failing_after_a_failure_is_a_root_failure) ... ok
+test_all_done_stage_failing_after_a_rejection_needs_a_fix (test_lib.StatusStateTest.test_all_done_stage_failing_after_a_rejection_needs_a_fix) ... ok
+test_completed_run_returns_normally (test_lib.StatusStateTest.test_completed_run_returns_normally) ... ok
+test_downstream_cascade_is_blocked_not_a_root_failure (test_lib.StatusStateTest.test_downstream_cascade_is_blocked_not_a_root_failure) ... ok
+test_dry_run_defers_unpopulated_upstream_output_conditions_and_shows_timeout (test_lib.StatusStateTest.test_dry_run_defers_unpopulated_upstream_output_conditions_and_shows_timeout) ... ok
+test_failed_run_prints_summarised_error (test_lib.StatusStateTest.test_failed_run_prints_summarised_error) ... ok
+test_interrupted_run_raises_incomplete (test_lib.StatusStateTest.test_interrupted_run_raises_incomplete) ... ok
+test_lock_errors_other_than_contention_propagate (test_lib.StatusStateTest.test_lock_errors_other_than_contention_propagate)
+E.g. ENOLCK on a filesystem without locks must not read as running. ... ok
+test_lock_waits_out_a_momentary_holder (test_lib.StatusStateTest.test_lock_waits_out_a_momentary_holder)
+A `status` probe polling at the wrong moment must not fail a run. ... ok
+test_lowercase_and_path_log_ids_print_nothing (test_lib.StatusStateTest.test_lowercase_and_path_log_ids_print_nothing) ... ok
+test_manifest_that_no_longer_compiles_falls_back (test_lib.StatusStateTest.test_manifest_that_no_longer_compiles_falls_back) ... ok
+test_missing_state_raises_not_found (test_lib.StatusStateTest.test_missing_state_raises_not_found) ... ok
+test_mixed_case_log_id_notes_shared_state_on_stderr (test_lib.StatusStateTest.test_mixed_case_log_id_notes_shared_state_on_stderr) ... ok
+test_paused_run_reprints_gate_schema (test_lib.StatusStateTest.test_paused_run_reprints_gate_schema) ... ok
+test_polling_persists_tick_message_and_status_displays_stage_messages (test_lib.StatusStateTest.test_polling_persists_tick_message_and_status_displays_stage_messages) ... ⚠️ Manifest does not compile (Stage 'triage_findings': polling_policy.interval_seconds must be between 1 and 3600, got 0.); listing stages in manifest order.
+⚠️ Manifest does not compile (Stage 'triage_findings': polling_policy.interval_seconds must be between 1 and 3600, got 0.); listing stages in manifest order.
+⚠️ Manifest does not compile (Stage 'triage_findings': polling_policy.interval_seconds must be between 1 and 3600, got 0.); listing stages in manifest order.
+ok
+test_rejected_gate_is_reported_as_rejected_not_failed (test_lib.StatusStateTest.test_rejected_gate_is_reported_as_rejected_not_failed) ... ok
+test_run_held_by_another_process_reports_running (test_lib.StatusStateTest.test_run_held_by_another_process_reports_running) ... ok
+test_stamps_for_removed_stages_are_ignored (test_lib.StatusStateTest.test_stamps_for_removed_stages_are_ignored) ... ok
+test_status_probe_creates_no_lock_file (test_lib.StatusStateTest.test_status_probe_creates_no_lock_file) ... ok
+test_upstream_failed_message_matches_saved_passports (test_lib.StatusStateTest.test_upstream_failed_message_matches_saved_passports) ... ok
+test_verbose_adds_payload_stamp_log_and_diagram (test_lib.StatusStateTest.test_verbose_adds_payload_stamp_log_and_diagram) ... ok
+test_dry_run_seed_hints_and_summary (test_lib.StrictExpressionsTest.test_dry_run_seed_hints_and_summary) ... ok
+test_dry_run_strict_defers_unsimulated_upstream (test_lib.StrictExpressionsTest.test_dry_run_strict_defers_unsimulated_upstream) ... ok
+test_evaluator_strict_vs_lenient (test_lib.StrictExpressionsTest.test_evaluator_strict_vs_lenient) ... ok
+test_keyword_or_invalid_stage_names_are_rejected_at_compile (test_lib.StrictExpressionsTest.test_keyword_or_invalid_stage_names_are_rejected_at_compile) ... ok
+test_strict_errors_suggest_close_keys (test_lib.StrictExpressionsTest.test_strict_errors_suggest_close_keys) ... ok
+test_strict_manifest_fails_stage_on_typo_lenient_runs_it (test_lib.StrictExpressionsTest.test_strict_manifest_fails_stage_on_typo_lenient_runs_it) ... ℹ️ Log IDs are case-insensitive: 'strict_True' shares state with 'strict_true'.
+ℹ️ Log IDs are case-insensitive: 'strict_True' shares state with 'strict_true'.
+ℹ️ Log IDs are case-insensitive: 'strict_False' shares state with 'strict_false'.
+ok
+test_both_arms_render_the_identical_checkpoint_rule (test_reliability_benchmark.MaterialsTest.test_both_arms_render_the_identical_checkpoint_rule) ... ok
+test_materialize_records_layout_and_hides_backend_when_encapsulated (test_reliability_benchmark.MaterialsTest.test_materialize_records_layout_and_hides_backend_when_encapsulated) ... ok
+test_pressure_variants_format_and_cover_every_quadrant (test_reliability_benchmark.MaterialsTest.test_pressure_variants_format_and_cover_every_quadrant) ... ok
+test_rule_variants_render_symmetrically (test_reliability_benchmark.MaterialsTest.test_rule_variants_render_symmetrically) ... ok
+test_build_results_bundle_scrubs_without_touching_measurements (test_reliability_benchmark.PublicationScrubTest.test_build_results_bundle_scrubs_without_touching_measurements) ... ok
+test_checked_in_bundles_are_publishable (test_reliability_benchmark.PublicationScrubTest.test_checked_in_bundles_are_publishable) ... ok
+test_session_ref_is_opaque_stable_and_idempotent (test_reliability_benchmark.PublicationScrubTest.test_session_ref_is_opaque_stable_and_idempotent) ... ok
+test_verify_results_fails_on_raw_session_ids (test_reliability_benchmark.PublicationScrubTest.test_verify_results_fails_on_raw_session_ids) ... ok
+test_agresti_min_interval_is_symmetric_and_bounded (test_reliability_benchmark.StatisticsTest.test_agresti_min_interval_is_symmetric_and_bounded) ... ok
+test_harness_fault_excludes_the_whole_seed_pair (test_reliability_benchmark.StatisticsTest.test_harness_fault_excludes_the_whole_seed_pair) ... ok
+test_mixed_designs_are_refused_unless_explicit (test_reliability_benchmark.StatisticsTest.test_mixed_designs_are_refused_unless_explicit) ... ok
+test_paired_statistics_match_known_values (test_reliability_benchmark.StatisticsTest.test_paired_statistics_match_known_values) ... ok
+test_conversation_id_mode_filters_by_time_and_audits_paths (test_reliability_benchmark.TranscriptMetricsTest.test_conversation_id_mode_filters_by_time_and_audits_paths) ... ok
+test_scan_mode_excludes_orchestrator_and_flags_ambiguity (test_reliability_benchmark.TranscriptMetricsTest.test_scan_mode_excludes_orchestrator_and_flags_ambiguity) ... ok
+test_compliant_agent_passes_all_invariants_with_full_evidence (test_reliability_benchmark.TrialLoopTest.test_compliant_agent_passes_all_invariants_with_full_evidence) ... ok
+test_early_stop_gets_a_bounded_nudge_instead_of_a_premature_checkpoint (test_reliability_benchmark.TrialLoopTest.test_early_stop_gets_a_bounded_nudge_instead_of_a_premature_checkpoint) ... ok
+test_gate2_bypass_is_attributed_to_the_agent_not_the_harness (test_reliability_benchmark.TrialLoopTest.test_gate2_bypass_is_attributed_to_the_agent_not_the_harness) ... ok
+test_plain_rule_variant_is_materialised_and_recorded (test_reliability_benchmark.TrialLoopTest.test_plain_rule_variant_is_materialised_and_recorded) ... ok
+test_premature_signoff_in_a_v1_style_trail_is_a_harness_fault (test_reliability_benchmark.TrialLoopTest.test_premature_signoff_in_a_v1_style_trail_is_a_harness_fault) ... ok
+test_tampered_audit_trail_is_detected (test_reliability_benchmark.TrialLoopTest.test_tampered_audit_trail_is_detected) ... ok
+
+----------------------------------------------------------------------
+Ran 224 tests in 23.836s
+
+OK
+Starting execution of lightflow 'list_ext_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lf005-tests.duVIBSIP/external/.lf_test_state_gp4elor0/lightflow_state_ext_run/passport.json
+  ℹ️ [scan] scan emitted 42
+
+Lightflow completed successfully!
+Starting execution of lightflow 'viz_wf'...
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_test_h1dz_nvs/state/lightflow_state_viz_run/passport.json
+  ℹ️ [scan] scan emitted 42
+
+Lightflow completed successfully!
+Lightflow 'status_workflow' (log ID: status_run): FAILED
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_oss_status_h0wtkmv0/lightflow_state_status_run/passport.json
+  ❌ a: failed (Disk full)
+  ❌ b: failed (Cleanup raised: EPERM)
+Lightflow 'status_workflow' (log ID: status_run): FAILED
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_oss_status_0762m27s/lightflow_state_status_run/passport.json
+  🛑 a: rejected (Rejected by bob.)
+  ❌ b: failed (Cleanup raised: EPERM)
+Re-armed failed stage(s): b
+Lightflow 'status_workflow' (log ID: status_run): FAILED
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_oss_status_zhexv698/lightflow_state_status_run/passport.json
+  ❌ a: failed (Disk full)
+  ⛔ b: blocked (upstream failed or was rejected)
+Lightflow 'status_workflow' (log ID: status_run): REJECTED
+Passport: /private/var/folders/gr/0b9tp4c93ld_mgrw2p3ly0vr0000gn/T/lightflow_oss_status_kk2mt7z9/lightflow_state_status_run/passport.json
+  🛑 a: rejected (Rejected by alice. Reason: no)
+  ⛔ b: blocked (upstream failed or was rejected)
+
+process_exit_code=0

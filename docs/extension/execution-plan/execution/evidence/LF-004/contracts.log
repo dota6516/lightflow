@@ -1,0 +1,33 @@
+command: [/tmp/lf-m0-lf001.8QK6AdEu/python312/bin/python] [-B] [-m] [unittest] [discover] [-s] [tests] [-p] [test_extension_contracts.py] [-v]
+test_binding_sources_and_paths (test_extension_contracts.ManifestTest.test_binding_sources_and_paths) ... ok
+test_manifest_graph_limits (test_extension_contracts.ManifestTest.test_manifest_graph_limits) ... ok
+test_mixed_actions_and_review_without_gate_are_rejected (test_extension_contracts.ManifestTest.test_mixed_actions_and_review_without_gate_are_rejected) ... ok
+test_native_dispatch_matches_upstream_in_all_formats (test_extension_contracts.ManifestTest.test_native_dispatch_matches_upstream_in_all_formats) ... ok
+test_native_rejects_extension_fields_without_opt_in (test_extension_contracts.ManifestTest.test_native_rejects_extension_fields_without_opt_in) ... ok
+test_number_coercion_cannot_hide_nonfinite_policy_values (test_extension_contracts.ManifestTest.test_number_coercion_cannot_hide_nonfinite_policy_values) ... ok
+test_pure_parse_compiles_static_and_dynamic_nodes (test_extension_contracts.ManifestTest.test_pure_parse_compiles_static_and_dynamic_nodes) ... ok
+test_unknown_fields_have_precise_pointers (test_extension_contracts.ManifestTest.test_unknown_fields_have_precise_pointers) ... ok
+test_upstream_compiler_enforces_dependencies_and_expressions (test_extension_contracts.ManifestTest.test_upstream_compiler_enforces_dependencies_and_expressions) ... ok
+test_version_is_exactly_integer_one (test_extension_contracts.ManifestTest.test_version_is_exactly_integer_one) ... ok
+test_workflow_ref_has_only_upstream_stage_binding_shape (test_extension_contracts.ManifestTest.test_workflow_ref_has_only_upstream_stage_binding_shape) ... ok
+test_workflow_target_exclusivity_and_exact_versions (test_extension_contracts.ManifestTest.test_workflow_target_exclusivity_and_exact_versions) ... ok
+test_definition_handle_is_versioned_and_cannot_carry_a_locator (test_extension_contracts.PublicContractsTest.test_definition_handle_is_versioned_and_cannot_carry_a_locator) ... ok
+test_outcomes_have_exclusive_payloads_and_diagnostics_are_serializable (test_extension_contracts.PublicContractsTest.test_outcomes_have_exclusive_payloads_and_diagnostics_are_serializable) ... ok
+test_workflow_plan_v1_declares_public_fields (test_extension_contracts.PublicContractsTest.test_workflow_plan_v1_declares_public_fields) ... ok
+test_gate_schema_is_checked_even_when_encoded_as_json_string (test_extension_contracts.RestrictedSchemaTest.test_gate_schema_is_checked_even_when_encoded_as_json_string) ... ok
+test_references_and_unapproved_keywords_are_rejected (test_extension_contracts.RestrictedSchemaTest.test_references_and_unapproved_keywords_are_rejected) ... ok
+test_schema_limits_and_wrong_keyword_types (test_extension_contracts.RestrictedSchemaTest.test_schema_limits_and_wrong_keyword_types) ... ok
+test_schema_subset_and_validation (test_extension_contracts.RestrictedSchemaTest.test_schema_subset_and_validation) ... ok
+test_sensitive_values_are_excluded_from_diagnostics (test_extension_contracts.RestrictedSchemaTest.test_sensitive_values_are_excluded_from_diagnostics) ... ok
+test_file_size_is_bounded (test_extension_contracts.SafeDocumentTest.test_file_size_is_bounded) ... ok
+test_lexical_and_nested_limits (test_extension_contracts.SafeDocumentTest.test_lexical_and_nested_limits) ... ok
+test_missing_extension_dependencies_fail_closed (test_extension_contracts.SafeDocumentTest.test_missing_extension_dependencies_fail_closed) ... ok
+test_unversioned_json_and_empty_file (test_extension_contracts.SafeDocumentTest.test_unversioned_json_and_empty_file) ... ok
+test_yaml_preserves_json_data_types (test_extension_contracts.SafeDocumentTest.test_yaml_preserves_json_data_types) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.092s
+
+OK
+
+process_exit_code=0

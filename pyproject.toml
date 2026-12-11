@@ -50,7 +50,14 @@ dev = [
 lightflow = "lightflow.runner:run_cli"
 
 [tool.setuptools]
-packages = ["lightflow"]
+packages = [
+    "lightflow",
+    "lightflow.extensions",
+    "lightflow.extensions.contracts",
+    "lightflow.extensions.schemas",
+    "lightflow.extensions.composition",
+    "lightflow.extensions.storage",
+]
 
 [tool.setuptools.package-data]
 lightflow = ["visualizer.html"]

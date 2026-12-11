@@ -1,0 +1,50 @@
+LF-004 scope verification after start
+2026-12-10T23:13:21+08:00
+fork_head=6c27c5c5514d6f7157b65983608d3e4d95fe1bd7
+upstream_main=53a757ac1bf677782c9392d403d1e7fffc07e8a8
+d128773de7a7cb82dfc46515332ab6025c6f33f0b82d578a0c8b88fc1b4053c7  docs/extension/execution-plan/baseline/Lightflow_Extension_Design_V1.0.md
+c0b979e4bc1917b4c12bffeee4a06459de9a7ad4e447bae98bcaf914092f53ec  docs/extension/execution-plan/baseline/Lightflow_Extension_Requirements_V1.0.md
+5992cf45f2a36c258f2e88d17a99b28b6fed4d0a5a0060bab73f300cde09702f  docs/extension/execution-plan/task_graph.json
+effc745e54d454f041823321496b825ffb6560a44c72d364f363033c48832e48  docs/extension/execution-plan/execution/evidence/LF-004/../LF-003/worktree-files.sha256
+docs/extension/execution-plan/execution/evidence/LF-003/README.md: OK
+docs/extension/execution-plan/execution/evidence/LF-003/environment.log: OK
+docs/extension/execution-plan/execution/evidence/LF-003/native-cli-passports/legacy-v074-completed.passport.json: OK
+docs/extension/execution-plan/execution/evidence/LF-003/native-cli-passports/legacy-v074-paused.passport.json: OK
+docs/extension/execution-plan/execution/evidence/LF-003/native-cli-passports/native-v075-completed.passport.json: OK
+docs/extension/execution-plan/execution/evidence/LF-003/native-cli-passports/native-v075-paused.passport.json: OK
+docs/extension/execution-plan/execution/evidence/LF-003/native-cli.log: OK
+docs/extension/execution-plan/execution/evidence/LF-003/native-contracts.log: OK
+docs/extension/execution-plan/execution/evidence/LF-003/prototype/check_signer_isolation.py: OK
+docs/extension/execution-plan/execution/evidence/LF-003/prototype/fixture_actions.py: OK
+docs/extension/execution-plan/execution/evidence/LF-003/prototype/probe.py: OK
+docs/extension/execution-plan/execution/evidence/LF-003/prototype/test_probe.py: OK
+docs/extension/execution-plan/execution/evidence/LF-003/prototype-initial.log: OK
+docs/extension/execution-plan/execution/evidence/LF-003/prototype.log: OK
+docs/extension/execution-plan/execution/evidence/LF-003/reproduce.sh: OK
+docs/extension/execution-plan/execution/evidence/LF-003/reproduction-first-attempt.log: OK
+docs/extension/execution-plan/execution/evidence/LF-003/signer-isolation-managed.log: OK
+docs/extension/execution-plan/execution/evidence/LF-003/signer-isolation-seatbelt.log: OK
+docs/extension/execution-plan/execution/evidence/LF-003/snapshots/conflicting-parent/lf003-130cc0a49ef72f169112.passport.json: OK
+docs/extension/execution-plan/execution/evidence/LF-003/snapshots/conflicting-parent/lf003-fa7584fac29866671988.passport.json: OK
+docs/extension/execution-plan/execution/evidence/LF-003/snapshots/conflicting-parent/lf003-root.passport.json: OK
+docs/extension/execution-plan/execution/evidence/LF-003/snapshots/conflicting-parent/sidecar.json: OK
+docs/extension/execution-plan/execution/evidence/LF-003/snapshots/nested-completed/lf003-130cc0a49ef72f169112.passport.json: OK
+docs/extension/execution-plan/execution/evidence/LF-003/snapshots/nested-completed/lf003-fa7584fac29866671988.passport.json: OK
+docs/extension/execution-plan/execution/evidence/LF-003/snapshots/nested-completed/lf003-root.passport.json: OK
+docs/extension/execution-plan/execution/evidence/LF-003/snapshots/nested-completed/sidecar.json: OK
+docs/extension/execution-plan/execution/evidence/LF-003/snapshots/nested-paused/lf003-130cc0a49ef72f169112.passport.json: OK
+docs/extension/execution-plan/execution/evidence/LF-003/snapshots/nested-paused/lf003-fa7584fac29866671988.passport.json: OK
+docs/extension/execution-plan/execution/evidence/LF-003/snapshots/nested-paused/lf003-root.passport.json: OK
+docs/extension/execution-plan/execution/evidence/LF-003/snapshots/nested-paused/sidecar.json: OK
+docs/extension/execution-plan/execution/evidence/LF-003/snapshots/unknown-effect/lf003-130cc0a49ef72f169112.passport.json: OK
+docs/extension/execution-plan/execution/evidence/LF-003/snapshots/unknown-effect/lf003-fa7584fac29866671988.passport.json: OK
+docs/extension/execution-plan/execution/evidence/LF-003/snapshots/unknown-effect/lf003-root.passport.json: OK
+docs/extension/execution-plan/execution/evidence/LF-003/snapshots/unknown-effect/sidecar.json: OK
+docs/extension/execution-plan/execution/evidence/LF-003/upstream-unittest.log: OK
+docs/extension/execution-plan/execution/results/LF-003.md: OK
+docs/extension/m0-decision-report.md: OK
+authorization: {'scope': 'M1', 'source': '本会话维护者授权「根据@docs/extension/execution-plan/Execution_Orchestration.md 文档中M1计划,完成开发.」', 'baseline_use': 'V1.0 需求设计基线已获 G0 批准'}
+LF-003 DONE revision 13
+LF-004 RUNNING revision 16
+LF-005 PENDING revision 0
+G0: APPROVED

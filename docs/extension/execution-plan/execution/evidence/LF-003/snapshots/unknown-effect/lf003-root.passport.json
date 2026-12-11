@@ -1,0 +1,26 @@
+{
+  "passport_version": 1,
+  "payload": {
+    "_lf003_binding": {
+      "root_id": "lf003-root",
+      "instance_id": "lf003-root",
+      "input_digest": "4f2d7c6dace6a5933445ccd048361e825d43014a80041cd577d69fdbaf2bd3cd",
+      "definition_digest": "2927b7941cf0573e523d048ccb7b92856f28badd0deafe677ed46c3a21974c1b"
+    }
+  },
+  "stamps": [
+    {
+      "stage_name": "call",
+      "status": "PENDING",
+      "timestamp": "2026-12-10T14:12:53.504629Z"
+    },
+    {
+      "stage_name": "call",
+      "status": "PAUSED",
+      "timestamp": "2026-12-10T14:12:53.505005Z",
+      "message": "LF-003 WAITING_CHILD"
+    }
+  ],
+  "lightflow_name": "lf003_root",
+  "lightflow_path": "/private/tmp/lf003-wj8e_au7/definitions/2927b7941cf0573e523d048ccb7b92856f28badd0deafe677ed46c3a21974c1b.json"
+}

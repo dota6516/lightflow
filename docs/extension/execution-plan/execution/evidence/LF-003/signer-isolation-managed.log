@@ -1,0 +1,6 @@
+$ /usr/bin/sandbox-exec -p '(version 1) (allow default)' /usr/bin/true
+sandbox-exec: sandbox_apply: Operation not permitted
+exit_code=71
+NOT_RUN: execution environment cannot apply a nested Seatbelt profile
+
+process_exit_code=2

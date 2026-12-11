@@ -1,0 +1,9 @@
+{
+  "definition_id": "child",
+  "definition_digest": "sha256:fcad7ec1d773cb66d5356133beff417ec52c4320697df78518b8a4cc24fe16c7",
+  "manifest_digest": "sha256:a4501cee80b73da35fed2d1d6f8a36a8d6c83607198e85baa1f7ccef71849115",
+  "registry_digest": "sha256:4b782f737a0f856b1b6c485613bb8c895aff7c6466ec101a2a61d25448d4d1be",
+  "policy_digest": "sha256:cda85f36ccc63f2ba34dc37f1762f6d8302942c9e5f7ed081ae4e6b6b8860897",
+  "compiler_version": "1.0.0",
+  "handle_version": 1
+}

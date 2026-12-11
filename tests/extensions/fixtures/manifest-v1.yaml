@@ -1,0 +1,40 @@
+name: project_design
+extension_version: 1
+strict_expressions: true
+actions:
+  collect: lf004_contract_sentinel.collect
+input_schema:
+  type: object
+  required: [project_id]
+  properties:
+    project_id: {type: string, minLength: 1}
+  additionalProperties: false
+output_schema:
+  type: object
+  required: [requirements_ref]
+  properties:
+    requirements_ref: {type: string}
+  additionalProperties: false
+output_mapping:
+  requirements_ref: {from: stage_output, stage: requirements, key: requirements_ref}
+stages:
+  - name: prepare
+    python_action: collect
+  - name: requirements
+    run_after: [prepare]
+    workflow_action:
+      workflow: {id: requirements_analysis, version: '1.0.0'}
+      input_mapping:
+        project_id: {from: input, key: project_id}
+      output_mapping:
+        requirements_ref: {from: child_output, key: requirements_ref}
+  - name: review
+    run_after: [requirements]
+    operator_action:
+      instructions: "'Review the requirements'"
+      json_schema: {type: object, additionalProperties: false}
+    x_review: {role: human, scope: review_requirements}
+  - name: execute
+    run_after: [prepare, review]
+    workflow_action:
+      workflow_ref: {from: stage_output, stage: prepare, key: definition_handle}
